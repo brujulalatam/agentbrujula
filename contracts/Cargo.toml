@@ -1,5 +1,5 @@
 [workspace]
-members = ["tool-registry", "compression-compliance", "usdc-escrow", "evidence-attestation"]
+members = ["tool-registry", "compression-compliance", "usdc-escrow", "evidence-attestation", "boveda"]
 resolver = "2"
 
 [profile.release]
