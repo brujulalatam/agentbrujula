@@ -112,13 +112,13 @@ export default function TestAgentPage({ params }: { params: Promise<{ name: stri
 
   return (
     <div className="max-w-3xl mx-auto">
-      <a href="/deploy" className="text-sm text-neutral-400 hover:text-neutral-700 mb-4 block">
+      <a href="/deploy" className="text-sm text-[var(--dim)] hover:text-neutral-700 mb-4 block">
         ← Back to deploy
       </a>
 
       <h1 className="text-xl font-medium text-neutral-800 mb-1">Test: {name}</h1>
       {agent && (
-        <p className="text-sm text-neutral-400 mb-6">
+        <p className="text-sm text-[var(--dim)] mb-6">
           {agent.language} · {agent.tools} tools · {agent.skills} skills
         </p>
       )}
@@ -129,10 +129,10 @@ export default function TestAgentPage({ params }: { params: Promise<{ name: stri
             <button
               key={t}
               onClick={() => setSelectedTool(t)}
-              className={`text-xs px-3 py-1 rounded-lg border transition-colors ${
+              className={`text-xs px-3 py-1  border transition-colors ${
                 selectedTool === t
-                  ? "bg-neutral-900 text-white border-neutral-900"
-                  : "bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400"
+                  ? "bg-[var(--text)] text-white border-neutral-900"
+                  : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:border-neutral-400"
               }`}
             >
               {t.split(".").pop()}
@@ -142,7 +142,7 @@ export default function TestAgentPage({ params }: { params: Promise<{ name: stri
       )}
 
       {selectedTool && (
-        <p className="text-xs text-neutral-400 mb-2">
+        <p className="text-xs text-[var(--dim)] mb-2">
           Calling: <span className="font-mono">{selectedTool}</span>
         </p>
       )}
@@ -152,19 +152,19 @@ export default function TestAgentPage({ params }: { params: Promise<{ name: stri
       </div>
 
       {loading && (
-        <div className="bg-white border border-neutral-200 rounded-xl p-6 text-center text-neutral-400">
-          <span className="animate-pulse">● </span>Calling {selectedTool}...
+        <div className="bg-[var(--surface)] border border-[var(--border)]  p-6 text-center text-[var(--dim)]">
+          <span className="animate-pulse">■ </span>Calling {selectedTool}...
         </div>
       )}
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-700">
+        <div className="bg-[var(--surface)] border border-[var(--text)] border-l-4  p-4 text-sm text-[var(--text)]">
           {error}
         </div>
       )}
 
       {result && (
-        <div className="bg-white border border-neutral-200 rounded-xl p-6">
+        <div className="bg-[var(--surface)] border border-[var(--border)]  p-6">
           <div className="prose prose-neutral prose-sm max-w-none break-words">
             <Markdown>{displayText}</Markdown>
           </div>

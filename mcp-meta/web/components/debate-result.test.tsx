@@ -44,9 +44,9 @@ describe("DebateResultView", () => {
   test("renders two panels", () => {
     render(<DebateResultView output={SAMPLE_OUTPUT} />);
     // Left panel: conversation/decision
-    expect(screen.getByText("// decision")).toBeInTheDocument();
+    expect(screen.getByText("[ ] decision")).toBeInTheDocument();
     // Right panel: ADR document
-    expect(screen.getByText("// adr document")).toBeInTheDocument();
+    expect(screen.getByText("[ ] adr document")).toBeInTheDocument();
   });
 
   test("extracts and renders ADR in right panel", () => {

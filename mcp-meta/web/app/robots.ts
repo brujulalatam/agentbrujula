@@ -1,20 +1,33 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
-// Generated as /robots.txt at the site root. Tells crawlers what to index.
-// We want everything indexable — Brújula is a public product. Authenticated
-// helper routes (/explore, /knowledge, /debate, /deploy) are kept out of the
-// crawl because they have no SEO value and would dilute the landing's PageRank.
-
+/**
+ * /robots.txt — everything public is open; the screens behind the login and
+ * the API are not. They have nothing a search result could send someone to.
+ */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/explore", "/knowledge", "/debate", "/deploy", "/auth/", "/task/"],
+        disallow: [
+          "/api/",
+          "/hire",
+          "/pm",
+          "/escrows",
+          "/verify",
+          "/explore",
+          "/knowledge",
+          "/debate",
+          "/deploy",
+          "/test/",
+          "/auth/",
+          "/task/",
+        ],
       },
     ],
-    sitemap: "https://agentbrujula.com/sitemap.xml",
-    host: "https://agentbrujula.com",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

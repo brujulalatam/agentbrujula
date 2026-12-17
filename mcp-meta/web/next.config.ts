@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9876";
 const marketplaceUrl = process.env.NEXT_PUBLIC_MARKETPLACE_URL || "http://localhost:5050";
 const horizonUrl = process.env.NEXT_PUBLIC_HORIZON_URL || "https://horizon-testnet.stellar.org";
+// Social sign-in (lib/cosmos-auth.ts) talks to CosmosPay from the browser,
+// and a new test-network wallet is funded through Friendbot.
+const cosmosOrigin = new URL(process.env.NEXT_PUBLIC_COSMOS_API || "https://api.cosmospay.lat/cosmos-api").origin;
+const friendbotUrl = "https://friendbot.stellar.org";
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -22,11 +26,10 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              `connect-src 'self' ${apiUrl} ${marketplaceUrl} ${horizonUrl}`.trim(),
+              `connect-src 'self' ${apiUrl} ${marketplaceUrl} ${horizonUrl} ${cosmosOrigin} ${friendbotUrl}`.trim(),
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-              // Google Fonts: the Cinzel wordmark is @import-ed from inside
-              // components/logo/*. Without these two the brand font silently
-              // falls back to a serif default on every page.
+              // Geist is self-hosted by next/font; these two stay for any
+              // stylesheet that still pulls from Google Fonts.
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https://stellar.creit.tech https://uni.onekey-asset.com",

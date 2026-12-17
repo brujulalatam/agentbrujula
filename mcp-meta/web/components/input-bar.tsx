@@ -28,7 +28,7 @@ export function InputBar({ onSubmit, placeholder, defaultValue, compact }: Input
         alignItems: "center",
         background: "var(--surface)",
         border: "1px solid var(--border2)",
-        borderRadius: "var(--r)",
+        borderRadius: 0,
         padding: compact ? "8px 12px" : "12px 16px",
         transition: "border 0.15s",
       }}>
@@ -60,7 +60,7 @@ export function InputBar({ onSubmit, placeholder, defaultValue, compact }: Input
             background: value.trim() ? "var(--accent)" : "transparent",
             color: value.trim() ? "white" : "var(--dim)",
             border: "none",
-            borderRadius: 5,
+            borderRadius: 0,
             fontSize: 14,
             cursor: value.trim() ? "pointer" : "default",
             transition: "all 0.15s",

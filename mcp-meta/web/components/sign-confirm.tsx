@@ -94,7 +94,7 @@ export function SignConfirm({
         {/* The gap between ceiling and estimate, said plainly rather than
             discovered later in a wallet. */}
         {differs && (
-          <p className="t-small" style={{ color: "var(--amber)", margin: "0 0 14px" }}>
+          <p className="t-small" style={{ color: "var(--text)", margin: "0 0 14px" }}>
             {t("sign.ceilingNote", { amount: details.amount, estimated: details.estimated! })}
           </p>
         )}

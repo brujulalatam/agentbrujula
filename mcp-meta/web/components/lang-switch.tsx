@@ -1,11 +1,11 @@
 "use client"
 
 /**
- * ES / EN, in the header.
+ * ES / EN, as a square two-state switch — the landing's toggle.
  *
- * A two-state segmented control rather than a dropdown: with two options a
- * select costs a click to show the user what they already know, and the
- * current language is worth seeing without opening anything.
+ * A segmented control rather than a dropdown: with two options a select
+ * costs a click to show the user what they already know. The active one is
+ * filled; on a dark panel the tokens invert, so it needs no dark variant.
  */
 
 import { LANGS, useI18n, type Lang } from "@/lib/i18n"
@@ -20,13 +20,7 @@ export function LangSwitch() {
     <div
       role="group"
       aria-label={t("common.language")}
-      style={{
-        display: "flex",
-        border: "1px solid var(--border2)",
-        borderRadius: "var(--radius-pill)",
-        overflow: "hidden",
-        flexShrink: 0,
-      }}
+      style={{ display: "flex", border: "1px solid var(--border2)", flexShrink: 0 }}
     >
       {LANGS.map((l) => {
         const active = l === lang
@@ -37,20 +31,20 @@ export function LangSwitch() {
             onClick={() => setLang(l)}
             aria-pressed={active}
             // The short label is what people read; the full language name is
-            // what a screen reader announces, because "EN" on its own is a
-            // guess for anyone who cannot see which one is highlighted.
+            // what a screen reader announces.
             aria-label={FULL[l]}
             title={FULL[l]}
             style={{
               fontFamily: "var(--mono)",
               fontSize: 11,
-              letterSpacing: ".04em",
-              padding: "5px 10px",
+              letterSpacing: ".06em",
+              padding: "5px 9px",
               border: "none",
+              borderRadius: 0,
               cursor: "pointer",
-              background: active ? "var(--surface2)" : "transparent",
-              color: active ? "var(--text)" : "var(--dim)",
-              transition: "color .15s, background .15s",
+              background: active ? "var(--text)" : "transparent",
+              color: active ? "var(--surface)" : "var(--dim)",
+              transition: "color .15s, background-color .15s",
             }}
           >
             {NAMES[l]}

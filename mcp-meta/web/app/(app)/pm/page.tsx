@@ -229,7 +229,7 @@ export default function PmPage() {
         <DemoNotice short />
         <ContractState contract={contract} />
         <section style={{ paddingBottom: 22 }}>
-          <div className="section-label">{`// ${t("pm.wsKicker")}`}</div>
+          <div className="section-label">{`[ ] ${t("pm.wsKicker")}`}</div>
           <h1 className="t-hero">{t("pm.title")}</h1>
           <p className="t-intro">{t("pm.intro")}</p>
         </section>
@@ -270,7 +270,7 @@ export default function PmPage() {
                   style={{ fontSize: 13, color: "var(--muted)", maxWidth: "100%" }}
                 />
                 {files.length > 0 && (
-                  <p className="t-small" style={{ color: "var(--green)", margin: "8px 0 0" }}>
+                  <p className="t-small" style={{ color: "var(--text)", margin: "8px 0 0" }}>
                     {t(files.length === 1 ? "pm.contextCount" : "pm.contextCountPlural", { n: files.length })}
                   </p>
                 )}
@@ -321,7 +321,7 @@ export default function PmPage() {
     <div className="page">
       <DemoNotice short />
       <section style={{ paddingBottom: 20 }}>
-        <div className="section-label">{`// ${t("pm.reviewKicker")}`}</div>
+        <div className="section-label">{`[ ] ${t("pm.reviewKicker")}`}</div>
         <h1 className="t-h2">{t("pm.docTitle")}</h1>
         <p className="t-intro">{t("pm.reviewIntro")}</p>
       </section>
@@ -356,8 +356,8 @@ export default function PmPage() {
           )}
 
           {contract.stage === "released" && (
-            <div className="decide-card" style={{ background: "rgba(34,197,94,.06)", borderColor: "rgba(34,197,94,.28)" }}>
-              <strong style={{ fontSize: 14, display: "block", color: "var(--green)" }}>
+            <div className="decide-card" style={{ background: "var(--surface2)", borderColor: "var(--border2)" }}>
+              <strong style={{ fontSize: 14, display: "block", color: "var(--text)" }}>
                 ✓ {t("contract.released")}
               </strong>
               <p className="t-small" style={{ margin: "7px 0 0" }}>
@@ -380,8 +380,8 @@ export default function PmPage() {
           )}
 
           {contract.stage === "disputed" && (
-            <div className="decide-card" style={{ background: "rgba(239,68,68,.06)", borderColor: "rgba(239,68,68,.28)" }}>
-              <strong style={{ fontSize: 14, display: "block", color: "#ef4444" }}>
+            <div className="decide-card" style={{ background: "var(--surface2)", borderColor: "var(--border2)" }}>
+              <strong style={{ fontSize: 14, display: "block", color: "var(--text)" }}>
                 {t("contract.disputed")}
               </strong>
               <p className="t-small" style={{ margin: "7px 0 0" }}>{t("contract.disputedDetail")}</p>
@@ -428,7 +428,7 @@ export default function PmPage() {
           )}
 
           {!isLatest && (
-            <p className="t-small" style={{ color: "var(--amber)", margin: "0 0 14px" }}>
+            <p className="t-small" style={{ color: "var(--text)", margin: "0 0 14px" }}>
               {t("pm.viewingOld")}{" "}
               <button
                 onClick={() => setShown(plans.length - 1)}
@@ -490,8 +490,8 @@ function SkippedFiles({
   compact?: boolean
 }) {
   return (
-    <section className="card" style={{ marginTop: compact ? 0 : 20, borderColor: "rgba(245,158,11,.3)" }}>
-      <div className="field-label" style={{ color: "var(--amber)" }}>{t("pm.skippedTitle")}</div>
+    <section className="card" style={{ marginTop: compact ? 0 : 20, borderColor: "var(--border2)" }}>
+      <div className="field-label" style={{ color: "var(--text)" }}>{t("pm.skippedTitle")}</div>
       <ul style={{ margin: 0, paddingLeft: 18 }}>
         {skipped.map((s) => (
           <li key={s.name} className="t-small t-wrap">
@@ -522,10 +522,10 @@ function FieldError({ id, message }: { id: string; message: string }) {
       style={{
         margin: "12px 0 0",
         padding: "10px 12px",
-        borderRadius: "var(--r)",
-        background: "rgba(239,68,68,0.08)",
-        border: "1px solid rgba(239,68,68,.28)",
-        color: "#ef4444",
+        borderRadius: 0,
+        background: "var(--surface2)",
+        border: "1px solid var(--border2)",
+        color: "var(--text)",
       }}
     >
       {message}
@@ -645,10 +645,10 @@ function PlanDocument({
 
         {/* Never collapsed and never last-but-forgotten: a plan that hides
             what it does not know reads as more certain than it is. */}
-        <h3 style={{ color: "var(--amber)", borderColor: "rgba(245,158,11,.3)" }}>
+        <h3 style={{ color: "var(--text)", borderColor: "var(--border2)" }}>
           {t("pm.openQuestions")}
         </h3>
-        <ul style={{ color: "var(--amber)" }}>
+        <ul style={{ color: "var(--text)" }}>
           {plan.openQuestions.map((q, i) => <li key={i} className="t-wrap">{q}</li>)}
         </ul>
 

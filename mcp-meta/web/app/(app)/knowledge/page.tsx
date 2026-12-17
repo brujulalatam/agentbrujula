@@ -37,12 +37,18 @@ interface GraphData {
   total_edges: number;
 }
 
-const NODE_COLORS: Record<string, string> = {
-  fact: "#3b82f6",
-  finding: "#10b981",
-  episode: "#f59e0b",
-  concept: "#8b5cf6",
+/**
+ * Node types, told apart without hue — the brand has none. Fill, line and
+ * dash carry the difference, and the legend names each one.
+ */
+const NODE_STYLES: Record<string, { fill: string; stroke: string; dash?: string }> = {
+  fact: { fill: "var(--text)", stroke: "var(--text)" },
+  finding: { fill: "var(--surface)", stroke: "var(--text)" },
+  episode: { fill: "var(--surface)", stroke: "var(--text)", dash: "3 2" },
+  concept: { fill: "var(--dim)", stroke: "var(--text)" },
 };
+const NODE_FALLBACK = { fill: "var(--surface2)", stroke: "var(--border2)" };
+const side = (d: { importance: number }) => 14 + d.importance * 20;
 
 /** Node types, in the order the legend shows them. */
 const TYPE_LABELS: Record<string, Key> = {
@@ -141,13 +147,15 @@ export default function KnowledgePage() {
     // Nodes
     const node = g
       .append("g")
-      .selectAll("circle")
+      .selectAll("rect")
       .data(nodes)
-      .join("circle")
-      .attr("r", (d) => 8 + d.importance * 12)
-      .attr("fill", (d) => NODE_COLORS[d.type] || "#6b7280")
-      .attr("stroke", "var(--border)")
-      .attr("stroke-width", 2)
+      .join("rect")
+      .attr("width", side)
+      .attr("height", side)
+      .attr("fill", (d) => (NODE_STYLES[d.type] ?? NODE_FALLBACK).fill)
+      .attr("stroke", (d) => (NODE_STYLES[d.type] ?? NODE_FALLBACK).stroke)
+      .attr("stroke-dasharray", (d) => NODE_STYLES[d.type]?.dash ?? null)
+      .attr("stroke-width", 1.5)
       .attr("cursor", "pointer")
       .on("click", (_, d) => setSelectedNode(d))
       .call(
@@ -192,7 +200,7 @@ export default function KnowledgePage() {
         .attr("x", (d) => (((d.source as GraphNode).x || 0) + ((d.target as GraphNode).x || 0)) / 2)
         .attr("y", (d) => (((d.source as GraphNode).y || 0) + ((d.target as GraphNode).y || 0)) / 2);
 
-      node.attr("cx", (d) => d.x || 0).attr("cy", (d) => d.y || 0);
+      node.attr("x", (d) => (d.x || 0) - side(d) / 2).attr("y", (d) => (d.y || 0) - side(d) / 2);
       label.attr("x", (d) => d.x || 0).attr("y", (d) => d.y || 0);
     });
 
@@ -252,9 +260,17 @@ export default function KnowledgePage() {
           colours of a graph that had failed to load. */}
       {state === "ready" && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14, marginBottom: 16 }}>
-          {Object.entries(NODE_COLORS).map(([type, color]) => (
+          {Object.entries(NODE_STYLES).map(([type, look]) => (
             <div key={type} className="t-small" style={{ display: "flex", alignItems: "center", gap: 6, margin: 0 }}>
-              <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: color }} aria-hidden="true" />
+              <span
+                style={{
+                  width: 10,
+                  height: 10,
+                  background: look.fill,
+                  border: `1.5px ${look.dash ? "dashed" : "solid"} ${look.stroke}`,
+                }}
+                aria-hidden="true"
+              />
               {TYPE_LABELS[type] ? t(TYPE_LABELS[type]) : type}
             </div>
           ))}

@@ -130,7 +130,7 @@ export default function HomePage() {
   return (
     <div className="page">
       <section style={{ paddingTop: 36, paddingBottom: 24 }}>
-        <div className="section-label">{`// ${t("home.kicker")}`}</div>
+        <div className="section-label">{`[ ] ${t("home.kicker")}`}</div>
         <h1 className="t-hero">
           {t("home.titleA")}
           <br />
@@ -183,7 +183,7 @@ export default function HomePage() {
           {rest.length > 0 && (
             <section style={{ paddingBottom: 60 }}>
               <div className="section-label" style={{ marginBottom: 14 }}>
-                {`// ${t("home.also")}`}
+                {`[ ] ${t("home.also")}`}
               </div>
               <div className="grid-auto">
                 {rest.map((s) => (
@@ -223,8 +223,8 @@ function FeaturedCard({
         className="card"
         style={{
           marginBottom: 32,
-          background: "rgba(59,130,246,.06)",
-          borderColor: "rgba(59,130,246,.25)",
+          background: "var(--surface2)",
+          borderColor: "var(--border2)",
         }}
       >
         <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 10 }}>
@@ -258,7 +258,7 @@ function FeaturedCard({
           </div>
         )}
 
-        <div className="card-foot" style={{ borderTopColor: "rgba(59,130,246,.2)" }}>
+        <div className="card-foot" style={{ borderTopColor: "var(--border2)" }}>
           {/* Priced like the rest of the catalogue, and labelled for what it
               is: the other agents take their rate from the registry on
               chain, and the PM has no entry there. */}

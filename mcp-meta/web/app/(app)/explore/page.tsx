@@ -41,7 +41,7 @@ export default function ExplorePage() {
   return (
     <div className="page">
       <section style={{ paddingTop: 12, paddingBottom: 24 }}>
-        <div className="section-label">{`// ${t("explore.kicker")}`}</div>
+        <div className="section-label">{`[ ] ${t("explore.kicker")}`}</div>
         <h1 className="t-h2">{t("explore.title")}</h1>
         <p className="t-intro">
           {t("explore.intro", { n: skills.length })}{" "}

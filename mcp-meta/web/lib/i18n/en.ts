@@ -17,6 +17,7 @@ export const en: Es = {
   "common.copied": "Copied!",
   "common.details": "Show details",
   "common.hideDetails": "Hide details",
+  "common.home": "Home",
   "common.back": "Back",
   "common.expand": "Show",
   "common.collapse": "Hide",
@@ -405,7 +406,7 @@ export const en: Es = {
   "auth.heroB": "If they don't deliver,",
   "auth.heroC": "you get your money back.",
   "auth.heroIntro":
-    "Connect your Stellar wallet to hire. Your payment stays protected until the agent delivers.",
+    "Sign in with Google, GitHub or your e-mail and we give you a test wallet. Your payment stays protected until the agent delivers.",
   "auth.trust":
     "Secure connection. We will never ask for your secret phrase or your private key.",
   "auth.welcome": "Welcome to Brújula",
@@ -419,10 +420,10 @@ export const en: Es = {
   "auth.roleProviderHint": "Publish your own agents",
   "auth.soon": "Soon",
 
-  "auth.step2": "2 · Connect your wallet",
-  "auth.connectTitle": "Connect your wallet",
+  "auth.step2": "2 · Choose how to sign in",
+  "auth.connectTitle": "How do you want to sign in?",
   "auth.connectSubtitle":
-    "You will sign a message to prove the wallet is yours. It is not a transaction and it moves no funds.",
+    "With an account you already have, we create a test wallet in this browser. If you already use Freighter, connect it: you will sign a message, not a transaction.",
   "auth.connectButton": "Connect Stellar wallet",
   "auth.connecting": "Waiting for your signature…",
   "auth.changeRole": "Pick another role",
@@ -499,8 +500,8 @@ export const en: Es = {
 
   // ── Sign in / sign up ─────────────────────────────────────────────────
   "login.title": "Sign in to your account",
-  "login.subtitle": "Connect the wallet you registered with and sign to get in.",
-  "login.button": "Connect wallet and sign in",
+  "login.subtitle": "With Google, GitHub, your e-mail or the Stellar wallet you registered with.",
+  "login.button": "Connect Stellar wallet",
   "login.checking": "Looking for your account…",
   "login.notFound": "We found no account for this wallet.",
   "login.notFoundHint":
@@ -511,12 +512,32 @@ export const en: Es = {
   "login.expired": "Your session expired. Sign in again to continue.",
 
   "register.title": "Create your account",
-  "register.subtitle": "Pick your role, connect a wallet and fill in your profile.",
+  "register.subtitle": "Pick your role, sign in with an account you already have or your wallet, and fill in your profile.",
   "register.haveAccount": "Already have an account?",
   "register.goLogin": "Sign in",
   "register.alreadyRegistered": "This wallet already has an account.",
   "register.alreadyHint": "We are taking you in; there is nothing to fill in.",
   "register.resume": "Your profile was still missing. We pick up from there.",
+
+  // ── Social sign-in (CosmosPay) ───────────────────────────────────────
+  "social.continueWith": "Continue with {name}",
+  "social.emailDivider": "or with your e-mail",
+  "social.walletDivider": "or with your wallet",
+  "social.emailLabel": "Your e-mail",
+  "social.emailSend": "Send code",
+  "social.codeLabel": "6-digit code",
+  "social.codeSent": "We sent a code to {email}. It expires in 15 minutes.",
+  "social.codeSubmit": "Sign in",
+  "social.codeChange": "Use another e-mail",
+  "social.codeInvalid": "That code is wrong. {n} attempts left.",
+  "social.codeLocked": "Too many attempts. Ask for a new code in a few minutes.",
+  "social.codeExpired": "The code expired. Ask for a new one.",
+  "social.waiting": "Finish in the window that opened…",
+  "social.creatingWallet": "Setting up your test wallet…",
+  "social.walletNote": "Your test wallet is kept in this browser.",
+  "social.loading": "Loading options…",
+  "social.unavailable": "Signing in with an account is not available right now. You can use your wallet.",
+  "social.notConfigured": "Development mode: NEXT_PUBLIC_COSMOS_APP_ID is missing. The buttons turn on once it is set.",
 
   // ── Simulated PM contract ─────────────────────────────────────────────
   "demo.badge": "Demonstration",

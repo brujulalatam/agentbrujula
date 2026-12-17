@@ -34,8 +34,8 @@ function stripCodeFences(text: string): string {
 }
 
 const AGENT_COLORS: Record<string, { border: string; bg: string }> = {
-  advocate: { border: "rgba(59,130,246,0.3)", bg: "rgba(59,130,246,0.08)" },
-  skeptic: { border: "rgba(245,158,11,0.3)", bg: "rgba(245,158,11,0.08)" },
+  advocate: { border: "var(--border2)", bg: "var(--surface2)" },
+  skeptic: { border: "var(--border2)", bg: "var(--surface2)" },
 };
 
 /** Keys, resolved at render. Two agents, which is what actually runs. */
@@ -211,7 +211,7 @@ export default function DebatePage() {
 
       {/* Payment required */}
       {paymentInfo && !loading && !result && (
-        <div className="rounded-xl p-6 mb-6 border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+        <div className="p-6 mb-6 border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
           <h2 className="field-label">{t("debate.paymentTitle")}</h2>
           <div className="space-y-3 mb-6">
             <div className="flex justify-between">
@@ -230,7 +230,7 @@ export default function DebatePage() {
               {t("debate.network")}: {paymentInfo.network} · {t("debate.escrow")}: {paymentInfo.payTo.slice(0, 8)}…{paymentInfo.payTo.slice(-4)}
             </div>
           </div>
-          <div className="rounded-lg p-3 text-xs mb-4" style={{ background: "rgba(59,130,246,0.08)", borderColor: "rgba(59,130,246,0.3)", color: "var(--accent)" }}>
+          <div className="p-3 text-xs mb-4" style={{ background: "var(--surface2)", borderColor: "var(--border2)", color: "var(--accent)" }}>
             {t("debate.escrowNote")}
           </div>
           <div className="flex gap-3">
@@ -292,7 +292,7 @@ export default function DebatePage() {
           <div className="flex gap-1 mb-4">
             <button
               onClick={() => setActiveTab("debate")}
-              className="px-4 py-2 text-sm rounded-lg transition-colors"
+              className="px-4 py-2 text-sm  transition-colors"
               style={
                 activeTab === "debate"
                   ? { background: "var(--text)", color: "var(--bg)" }
@@ -303,7 +303,7 @@ export default function DebatePage() {
             </button>
             <button
               onClick={() => setActiveTab("adr")}
-              className="px-4 py-2 text-sm rounded-lg transition-colors"
+              className="px-4 py-2 text-sm  transition-colors"
               style={
                 activeTab === "adr"
                   ? { background: "var(--text)", color: "var(--bg)" }
@@ -322,7 +322,7 @@ export default function DebatePage() {
                 return (
                   <div
                     key={i}
-                    className="border rounded-xl p-4"
+                    className="border  p-4"
                     style={
                       agentStyle
                         ? { borderColor: agentStyle.border, background: agentStyle.bg }
@@ -342,7 +342,7 @@ export default function DebatePage() {
                 );
               }) : (
                 /* No structured transcript — show the full output as markdown */
-                <div className="border rounded-xl p-6" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+                <div className="border  p-6" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                   <div className="prose prose-sm max-w-none break-words" style={{ color: "var(--text)" }}>
                     <Markdown>{stripCodeFences(result.adr || "")}</Markdown>
                   </div>
@@ -351,9 +351,9 @@ export default function DebatePage() {
 
               {/* Decision (if available) */}
               {result.decision && (
-                <div className="border-2 rounded-xl p-4" style={{ borderColor: "rgba(34,197,94,0.3)", background: "rgba(34,197,94,0.08)" }}>
+                <div className="border-2  p-4" style={{ borderColor: "var(--border2)", background: "var(--surface2)" }}>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--green)" }}>
+                    <span className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text)" }}>
                       Decision
                     </span>
                   </div>
@@ -367,7 +367,7 @@ export default function DebatePage() {
 
           {/* ADR document */}
           {activeTab === "adr" && (
-            <div className="rounded-xl p-8 overflow-hidden border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+            <div className="p-8 overflow-hidden border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
               <div className="prose prose-sm max-w-none
                 prose-headings:font-semibold
                 prose-h1:text-xl prose-h1:pb-3 prose-h1:mb-4
@@ -383,7 +383,7 @@ export default function DebatePage() {
                   onClick={() => {
                     navigator.clipboard.writeText(result.adr);
                   }}
-                  className="text-xs border rounded-lg px-4 py-2 transition-colors"
+                  className="text-xs border  px-4 py-2 transition-colors"
                   style={{ color: "var(--muted)", borderColor: "var(--border)" }}
                 >
                   Copy markdown
@@ -397,7 +397,7 @@ export default function DebatePage() {
                     a.download = `adr-${Date.now()}.md`;
                     a.click();
                   }}
-                  className="text-xs border rounded-lg px-4 py-2 transition-colors"
+                  className="text-xs border  px-4 py-2 transition-colors"
                   style={{ color: "var(--muted)", borderColor: "var(--border)" }}
                 >
                   Download .md
@@ -409,7 +409,7 @@ export default function DebatePage() {
           {/* Settlement info */}
           <div className="mt-6 pt-4 space-y-2" style={{ borderTop: "1px solid var(--border)" }}>
             {result._settlement && (
-              <div className="rounded-xl p-4 border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+              <div className="p-4 border" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                 <div className="field-label">{t("debate.settlement")}</div>
                 <div className="text-sm space-y-1">
                   <div className="flex justify-between">

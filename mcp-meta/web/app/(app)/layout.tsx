@@ -22,7 +22,11 @@
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { SESSION_COOKIE, verifySession } from "@/lib/session"
+import type { Metadata } from "next"
 import { AppShell } from "@/components/app-shell"
+
+/** Screens behind the login: nothing here belongs in a search result. */
+export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 const MARKETPLACE_API =
   process.env.NEXT_PUBLIC_MARKETPLACE_URL || "http://localhost:5050"

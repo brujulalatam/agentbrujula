@@ -33,20 +33,26 @@ export function FaqView() {
   const { t } = useI18n()
   return (
     <PublicPage label={t("faq.label")} title={t("faq.title")} intro={t("faq.intro")}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-        {QUESTIONS.map(({ q, a, more }) => (
-          <section key={q} style={{ borderTop: "1px solid var(--border)", paddingTop: 20 }}>
-            <h2 style={{ fontSize: 17, fontWeight: 600, color: "var(--text)", margin: "0 0 8px" }}>{t(q)}</h2>
-            <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.7, margin: 0 }}>{t(a)}</p>
-            {more && (
-              <Link
-                href={more}
-                style={{ fontSize: 13, color: "var(--accent)", textDecoration: "none", display: "inline-block", marginTop: 8 }}
-              >
-                {t("faq.more")} →
-              </Link>
-            )}
-          </section>
+      <div className="border-b border-[var(--lb-ink)]/10">
+        {QUESTIONS.map(({ q, a, more }, i) => (
+          <details key={q} className="group border-t border-[var(--lb-ink)]/10" open={i === 0}>
+            <summary className="flex cursor-pointer list-none items-start gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <span className="lb-mono mt-1 w-7 shrink-0 text-[11px] tabular-nums text-[var(--lb-ink)]/40">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h2 className="flex-1 text-[17px] font-medium leading-snug tracking-[-0.01em]">{t(q)}</h2>
+              <span className="lb-mono mt-0.5 text-[16px] leading-none text-[var(--lb-ink)]/50 group-open:hidden" aria-hidden="true">+</span>
+              <span className="lb-mono mt-0.5 hidden text-[16px] leading-none text-[var(--lb-ink)]/50 group-open:inline" aria-hidden="true">−</span>
+            </summary>
+            <div className="pb-6 pl-11 pr-8">
+              <p className="text-[15px] leading-[1.7] text-[var(--lb-ink)]/70">{t(a)}</p>
+              {more && (
+                <Link href={more} className="lb-mono mt-3 inline-block text-[12.5px] underline underline-offset-4 hover:no-underline">
+                  {t("faq.more")} →
+                </Link>
+              )}
+            </div>
+          </details>
         ))}
       </div>
     </PublicPage>

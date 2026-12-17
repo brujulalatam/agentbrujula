@@ -27,6 +27,8 @@ import { getWalletAuthHeader } from "@/lib/wallet-auth"
 import { getAccountState, saveProfile } from "@/lib/account"
 import { useI18n } from "@/lib/i18n"
 import { AuthFrame } from "@/components/auth-frame"
+import { Divider, SOCIAL_IDENTITY_KEY, SocialSignIn } from "@/components/social-sign-in"
+import type { SignedIn } from "@/lib/cosmos-auth"
 import { ErrorState, Loading } from "@/components/ui/states"
 
 type Step = "checking" | "role" | "wallet" | "profile" | "review" | "already"
@@ -61,7 +63,18 @@ export default function RegisterPage() {
         setName(state.profile.display_name)
         setStep("already")
       } else {
-        // Signed, no profile: resume rather than restart.
+        // Signed, no profile: resume rather than restart. Someone who came
+        // through Google or the e-mailed code gets their name and e-mail
+        // filled in from that account.
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(SOCIAL_IDENTITY_KEY) || "null") as
+            | { email?: string; name?: string | null }
+            | null
+          if (saved?.name) setName(saved.name)
+          if (saved?.email) setEmail(saved.email)
+        } catch {
+          // Nothing saved, or storage refused: the form starts empty.
+        }
         setResumed(true)
         setStep("profile")
       }
@@ -97,6 +110,20 @@ export default function RegisterPage() {
     }
   }, [t])
 
+  /** After Google, GitHub or the e-mailed code: the profile, filled in. */
+  const afterSocial = useCallback(async (result: SignedIn) => {
+    setAddress(result.address)
+    const state = await getAccountState()
+    if (state.kind === "registered") {
+      setName(state.profile.display_name)
+      setStep("already")
+      return
+    }
+    if (result.identity.name) setName(result.identity.name)
+    setEmail(result.identity.email)
+    setStep("profile")
+  }, [])
+
   function submitProfile(event: React.FormEvent) {
     event.preventDefault()
     setError(null)
@@ -131,7 +158,6 @@ export default function RegisterPage() {
 
       {step !== "checking" && step !== "already" && (
         <>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("register.title")}</h1>
           <p className="t-small" style={{ margin: "0 0 26px" }}>{t("register.subtitle")}</p>
         </>
@@ -170,7 +196,9 @@ export default function RegisterPage() {
           <p className="step-label">{t("auth.step2")}</p>
           <h2 className="t-h3" style={{ fontSize: 18 }}>{t("auth.connectTitle")}</h2>
           <p className="t-small" style={{ margin: "0 0 18px" }}>{t("auth.connectSubtitle")}</p>
-          <button className="btn-primary" onClick={connect} disabled={busy} style={{ width: "100%" }}>
+          <SocialSignIn onDone={afterSocial} />
+          <Divider>{t("social.walletDivider")}</Divider>
+          <button className="btn-ghost" onClick={connect} disabled={busy} style={{ width: "100%" }}>
             {busy ? (
               <>
                 <span className="spinner" aria-hidden="true" />
@@ -194,7 +222,7 @@ export default function RegisterPage() {
             </button>
           )}
           {resumed && (
-            <p className="t-small" style={{ color: "var(--accent)", margin: "0 0 14px" }}>
+            <p className="t-small" style={{ color: "var(--text)", margin: "0 0 14px", borderLeft: "2px solid var(--text)", paddingLeft: 10 }}>
               {t("register.resume")}
             </p>
           )}
@@ -271,7 +299,6 @@ export default function RegisterPage() {
 
       {step === "already" && (
         <div>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("register.alreadyRegistered")}</h1>
           <p className="t-small" style={{ margin: "0 0 4px" }}>{t("register.alreadyHint")}</p>
           <div className="review-card">
@@ -295,7 +322,7 @@ export default function RegisterPage() {
       {step !== "checking" && step !== "already" && (
         <p className="t-small" style={{ marginTop: 22, textAlign: "center" }}>
           {t("register.haveAccount")}{" "}
-          <Link href="/login" style={{ color: "var(--accent)" }}>
+          <Link href="/login" style={{ color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
             {t("register.goLogin")}
           </Link>
         </p>

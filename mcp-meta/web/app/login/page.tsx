@@ -24,6 +24,7 @@ import { getAccountState } from "@/lib/account"
 import { safeReturnTo } from "@/lib/session"
 import { useI18n } from "@/lib/i18n"
 import { AuthFrame } from "@/components/auth-frame"
+import { Divider, SocialSignIn } from "@/components/social-sign-in"
 import { ErrorState, Loading } from "@/components/ui/states"
 
 type View = "checking" | "ready" | "no-account"
@@ -80,27 +81,40 @@ export default function LoginPage() {
     }
   }, [router, destination, t])
 
+  /** After Google, GitHub or the e-mailed code: same fork as the wallet. */
+  const afterSocial = useCallback(async () => {
+    const state = await getAccountState()
+    if (state.kind === "registered") router.replace(destination)
+    else router.replace("/register")
+  }, [router, destination])
+
   return (
     <AuthFrame>
       {view === "checking" && <Loading title={t("login.checking")} />}
 
       {view === "ready" && (
         <>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("login.title")}</h1>
-          <p className="t-small" style={{ margin: "0 0 10px" }}>{t("login.subtitle")}</p>
+          <p className="t-small" style={{ margin: "0 0 22px" }}>{t("login.subtitle")}</p>
 
           {expired && (
-            <p className="t-small" style={{ color: "var(--amber)", margin: "0 0 18px" }}>
+            <p
+              className="t-small"
+              style={{ color: "var(--text)", margin: "0 0 18px", borderLeft: "2px solid var(--text)", paddingLeft: 10 }}
+            >
               {t("login.expired")}
             </p>
           )}
 
+          <SocialSignIn onDone={afterSocial} />
+
+          <Divider>{t("social.walletDivider")}</Divider>
+
           <button
-            className="btn-primary"
+            className="btn-ghost"
             onClick={signIn}
             disabled={busy}
-            style={{ width: "100%", marginTop: 14 }}
+            style={{ width: "100%" }}
           >
             {busy ? (
               <>
@@ -112,9 +126,9 @@ export default function LoginPage() {
             )}
           </button>
 
-          <p className="t-small" style={{ marginTop: 22, textAlign: "center" }}>
+          <p className="t-small" style={{ marginTop: 26, textAlign: "center" }}>
             {t("login.firstTime")}{" "}
-            <Link href="/register" style={{ color: "var(--accent)" }}>
+            <Link href="/register" style={{ color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
               {t("login.goRegister")}
             </Link>
           </p>
@@ -123,7 +137,6 @@ export default function LoginPage() {
 
       {view === "no-account" && (
         <>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("login.notFound")}</h1>
           <p className="t-small" style={{ margin: "0 0 18px" }}>{t("login.notFoundHint")}</p>
           <button

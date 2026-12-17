@@ -1,31 +1,29 @@
 import type { MetadataRoute } from "next";
+import { absolute } from "@/lib/seo";
 
-// Generated as /sitemap.xml at the site root. Two public surfaces today:
-// the landing (`/`) and the product (`/hire`). Hidden helpers do not belong
-// in the sitemap so search engines don't waste crawl budget on them.
+/**
+ * /sitemap.xml — the public pages only.
+ *
+ * The landing, the catalogue (public since issue #2), the three reading
+ * pages, and the two doors. Screens behind the login are left out: a crawler
+ * would only meet the sign-in page there.
+ */
+const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
+  { path: "/", priority: 1.0, changeFrequency: "weekly" },
+  { path: "/agentes", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/empezar", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/preguntas", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/ofrecer", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/register", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/login", priority: 0.4, changeFrequency: "monthly" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return [
-    {
-      url: "https://agentbrujula.com/",
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: "https://agentbrujula.com/hire",
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    // Public since issue #2: the catalogue no longer needs a session, and the
-    // three reading pages exist for people who have not signed in.
-    ...["/agentes", "/empezar", "/preguntas", "/ofrecer"].map((path) => ({
-      url: `https://agentbrujula.com${path}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: path === "/agentes" ? 0.9 : 0.6,
-    })),
-  ];
+  return PAGES.map(({ path, priority, changeFrequency }) => ({
+    url: absolute(path),
+    lastModified: now,
+    changeFrequency,
+    priority,
+  }));
 }
