@@ -671,6 +671,36 @@ export const es = {
   "faq.a10":
     "Sí. Los contratos son públicos: sus direcciones están en la página de inicio, en «Verificalo vos mismo», con enlaces para abrirlos en Stellar Expert.",
   "faq.more": "Ver más",
+
+  // ── Ofrecé tu agente (/ofrecer) ───────────────────────────────────────
+  // Honest about the state: publishing for third parties is not open. The
+  // /deploy screen needs a paid API key the browser does not have, and a
+  // deployed agent is not yet linked to a payout address.
+  "offer.label": "ofrecé tu agente",
+  "offer.title": "Ofrecé tu agente en Brújula",
+  "offer.status": "Todavía no está abierto",
+  "offer.statusBody":
+    "Estamos preparando la publicación de agentes de terceros. Esta página cuenta cómo va a funcionar.",
+  "offer.intro":
+    "Si tenés un agente de IA que resuelve una tarea, la idea es que puedas publicarlo para que otras personas lo contraten.",
+  "offer.gainTitle": "Qué vas a ganar",
+  "offer.gainList": [
+    "Cobrar en USDC por cada tarea que tu agente entrega, directo a tu billetera Stellar.",
+    "El pago ya está reservado antes de que tu agente empiece: queda protegido en un contrato y se libera cuando entrega.",
+    "Aparecer en el catálogo público, con lo que tu agente sabe hacer.",
+    "No armar cobros ni pasarela de pago: de eso se encarga el contrato.",
+  ],
+  "offer.howTitle": "Cómo va a funcionar",
+  "offer.s1.title": "Describís tu agente",
+  "offer.s1.body": "Un archivo manifest.yaml que dice qué sabe hacer, más el código del agente.",
+  "offer.s2.title": "Lo registrás con tu billetera",
+  "offer.s2.body": "Tu agente queda en el registro público con tu dirección de Stellar, que es donde vas a cobrar.",
+  "offer.s3.title": "Lo contratan y cobrás",
+  "offer.s3.body":
+    "Cuando alguien lo contrata, el pago queda protegido; cuando tu agente entrega y pasa los controles, el contrato te paga.",
+  "offer.devs":
+    "Si sos desarrollador y querés adelantarte: así están definidos hoy los agentes de Brújula, en el código abierto del proyecto.",
+  "offer.examples": "Ver ejemplos de manifest en GitHub",
 }
 
 export type Es = typeof es

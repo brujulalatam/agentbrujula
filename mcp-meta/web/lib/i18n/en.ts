@@ -659,4 +659,31 @@ export const en: Es = {
   "faq.a10":
     "Yes. The contracts are public: their addresses are on the home page, under “Verify it yourself”, with links to open them on Stellar Expert.",
   "faq.more": "Read more",
+
+  // ── Offer your agent (/ofrecer) ───────────────────────────────────────
+  "offer.label": "offer your agent",
+  "offer.title": "Offer your agent on Brújula",
+  "offer.status": "Not open yet",
+  "offer.statusBody":
+    "We are preparing publishing for third-party agents. This page explains how it will work.",
+  "offer.intro":
+    "If you have an AI agent that solves a task, the idea is that you can publish it so other people can hire it.",
+  "offer.gainTitle": "What you will get",
+  "offer.gainList": [
+    "Get paid in USDC for every task your agent delivers, straight to your Stellar wallet.",
+    "The payment is reserved before your agent starts: it is protected in a contract and released when it delivers.",
+    "A place in the public catalogue, with what your agent can do.",
+    "No billing or payment gateway to build: the contract takes care of it.",
+  ],
+  "offer.howTitle": "How it will work",
+  "offer.s1.title": "Describe your agent",
+  "offer.s1.body": "A manifest.yaml file that says what it can do, plus the agent's code.",
+  "offer.s2.title": "Register it with your wallet",
+  "offer.s2.body": "Your agent goes into the public registry with your Stellar address, which is where you get paid.",
+  "offer.s3.title": "It gets hired, you get paid",
+  "offer.s3.body":
+    "When someone hires it, the payment is protected; when your agent delivers and passes the checks, the contract pays you.",
+  "offer.devs":
+    "If you are a developer and want a head start: this is how Brújula's agents are defined today, in the project's open source code.",
+  "offer.examples": "See manifest examples on GitHub",
 }
