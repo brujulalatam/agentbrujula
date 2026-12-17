@@ -3,10 +3,9 @@
 /**
  * The application frame: sidebar, topbar, content.
  *
- * Layout from the marketplace prototype — a fixed 248px rail, the account
- * block pinned to its bottom, a 68px topbar with breadcrumb and avatar. The
- * palette is this project's, not the prototype's: the prototype is lime on
- * paper and Brújula is dark.
+ * A fixed 248px rail with the account block pinned to its bottom, and a
+ * topbar with breadcrumb and avatar. The brand's board: white surfaces on
+ * paper, ink for what is active, hairlines, square corners, pixel icons.
  *
  * Sections that do not exist yet are shown and disabled, marked "Pronto",
  * exactly as the prototype does. It is more honest than hiding them and it
@@ -17,6 +16,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState, type ReactNode } from "react"
 import { BrujulaWordmark } from "@/components/logo/BrujulaWordmark"
+import { Px, type IconName } from "@/components/landing/ui"
 import { LangSwitch } from "@/components/lang-switch"
 import { EscrowBar } from "@/components/escrow-bar"
 import { getProfile, signOut } from "@/lib/account"
@@ -24,16 +24,20 @@ import { prepareWallet } from "@/lib/marketplace"
 import { useI18n, type Key } from "@/lib/i18n"
 
 /** Built sections. Each one is a real screen. */
-const SECTIONS: { href: string; key: Key; icon: string }[] = [
-  { href: "/agentes", key: "nav.agents", icon: "▦" },
-  { href: "/pm", key: "nav.pm", icon: "◈" },
-  { href: "/escrows", key: "nav.escrows", icon: "▤" },
-  { href: "/verify", key: "nav.verify", icon: "⛊" },
-  { href: "/hire", key: "nav.hire", icon: "↗" },
+const SECTIONS: { href: string; key: Key; icon: IconName }[] = [
+  { href: "/agentes", key: "nav.agents", icon: "user" },
+  { href: "/pm", key: "nav.pm", icon: "list" },
+  { href: "/escrows", key: "nav.escrows", icon: "lock" },
+  { href: "/verify", key: "nav.verify", icon: "shield" },
+  { href: "/hire", key: "nav.hire", icon: "spark" },
 ]
 
-/** Named in the prototype's menu, not built. Shown so the shape is legible. */
-const COMING: Key[] = ["nav.myAgents", "nav.wallet", "nav.help"]
+/** Named in the menu, not built. Shown so the shape is legible. */
+const COMING: { key: Key; icon: IconName }[] = [
+  { key: "nav.myAgents", icon: "code" },
+  { key: "nav.wallet", icon: "coin" },
+  { key: "nav.help", icon: "chat" },
+]
 
 const EXPLORER =
   (process.env.NEXT_PUBLIC_STELLAR_NETWORK || "TESTNET").toUpperCase() === "PUBLIC"
@@ -116,8 +120,8 @@ export function AppShell({ address, children }: { address: string | null; childr
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
-        <Link href="/agentes" style={{ textDecoration: "none", color: "inherit", padding: "0 10px" }}>
-          <BrujulaWordmark height={24} />
+        <Link href="/agentes" style={{ textDecoration: "none", color: "var(--text)", padding: "0 10px" }}>
+          <BrujulaWordmark height={18} />
         </Link>
 
         <div>
@@ -125,7 +129,7 @@ export function AppShell({ address, children }: { address: string | null; childr
           <nav className="side-nav" aria-label={t("nav.label")}>
             {SECTIONS.map((s) => (
               <Link key={s.href} href={s.href} aria-current={pathname === s.href ? "page" : undefined}>
-                <span className="side-ico" aria-hidden="true">{s.icon}</span>
+                <span className="side-ico" aria-hidden="true"><Px name={s.icon} size={13} /></span>
                 {t(s.key)}
               </Link>
             ))}
@@ -135,9 +139,9 @@ export function AppShell({ address, children }: { address: string | null; childr
         <div>
           <div className="side-label">{t("nav.account")}</div>
           <nav className="side-nav">
-            {COMING.map((key) => (
+            {COMING.map(({ key, icon }) => (
               <button key={key} disabled>
-                <span className="side-ico" aria-hidden="true">◇</span>
+                <span className="side-ico" aria-hidden="true"><Px name={icon} size={13} /></span>
                 {t(key)}
                 <span className="badge-soon">{t("auth.soon")}</span>
               </button>
@@ -158,7 +162,7 @@ export function AppShell({ address, children }: { address: string | null; childr
 
             <div className="side-wallet-row">
               <span style={{ color: "var(--muted)" }}>{t("header.balance")}</span>
-              <span style={{ color: "var(--green)" }} aria-hidden="true">●</span>
+              <span style={{ color: "var(--text)", fontSize: 9 }} aria-hidden="true">■</span>
             </div>
             <div style={{ marginTop: 4, marginBottom: 10 }}>
               {balance === null && (
@@ -184,7 +188,7 @@ export function AppShell({ address, children }: { address: string | null; childr
                 display: "flex", alignItems: "center", gap: 7, width: "100%",
                 background: "transparent", border: 0, padding: 0,
                 cursor: "pointer", textAlign: "left",
-                color: copied ? "var(--green)" : "var(--muted)",
+                color: copied ? "var(--text)" : "var(--muted)",
               }}
             >
               <span className="mono-id" style={{ fontSize: 11 }}>{short}</span>
@@ -198,7 +202,7 @@ export function AppShell({ address, children }: { address: string | null; childr
               target="_blank"
               rel="noreferrer noopener"
               className="t-small"
-              style={{ display: "block", marginTop: 9, color: "var(--accent)", textDecoration: "none" }}
+              style={{ display: "block", marginTop: 9, color: "var(--text)", fontFamily: "var(--mono)", fontSize: 11, textDecoration: "underline", textUnderlineOffset: 3 }}
             >
               {t("header.explorer")} ↗
             </a>
@@ -219,7 +223,7 @@ export function AppShell({ address, children }: { address: string | null; childr
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <LangSwitch />
-            <span className="status-pill">● {NETWORK}</span>
+            <span className="status-pill"><span aria-hidden="true">■</span> {NETWORK}</span>
             {address ? (
               <span className="avatar" title={name || short}>{initial}</span>
             ) : (
@@ -272,7 +276,7 @@ function GuestBox({ pathname }: { pathname: string }) {
       <Link
         href="/empezar"
         className="t-small"
-        style={{ display: "block", marginTop: 10, color: "var(--accent)", textDecoration: "none" }}
+        style={{ display: "block", marginTop: 10, color: "var(--text)", fontFamily: "var(--mono)", fontSize: 11, textDecoration: "underline", textUnderlineOffset: 3 }}
       >
         {t("shell.guestStart")} →
       </Link>

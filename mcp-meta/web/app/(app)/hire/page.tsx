@@ -470,10 +470,10 @@ export default function HirePage() {
             gap: 12,
             marginTop: 24,
             padding: "12px 16px",
-            background: "rgba(34, 197, 94, 0.08)",
-            border: "1px solid rgba(34, 197, 94, 0.25)",
-            borderRadius: "var(--radius-md)",
-            color: "var(--green)",
+            background: "var(--surface2)",
+            border: "1px solid var(--border2)",
+            borderRadius: 0,
+            color: "var(--text)",
             fontSize: 13,
           }}
         >
@@ -482,8 +482,8 @@ export default function HirePage() {
               style={{
                 width: 8,
                 height: 8,
-                borderRadius: "50%",
-                background: "var(--green)",
+                borderRadius: 0,
+                background: "var(--text)",
               }}
             />
             {t("hire.welcomeBack")}
@@ -495,7 +495,7 @@ export default function HirePage() {
             style={{
               background: "transparent",
               border: "none",
-              color: "var(--green)",
+              color: "var(--text)",
               cursor: "pointer",
               fontSize: 16,
               lineHeight: 1,
@@ -610,11 +610,11 @@ export default function HirePage() {
                   style={{
                     width: 6,
                     height: 6,
-                    borderRadius: "50%",
+                    borderRadius: 0,
                     background: isCurrent
                       ? "var(--accent)"
                       : isPast
-                        ? "var(--green)"
+                        ? "var(--text)"
                         : "var(--border2)",
                   }}
                 />
@@ -666,7 +666,7 @@ export default function HirePage() {
               fontSize: 15,
               lineHeight: 1.6,
               padding: 16,
-              borderRadius: "var(--radius-md)",
+              borderRadius: 0,
               outline: "none",
               resize: "vertical",
               fontFamily: "var(--sans)",
@@ -694,7 +694,7 @@ export default function HirePage() {
                   style={{
                     fontSize: 12,
                     padding: "8px 14px",
-                    borderRadius: "var(--radius-pill)",
+                    borderRadius: 0,
                     border: "1px solid var(--border2)",
                     background: "var(--surface)",
                     color: "var(--muted)",
@@ -728,9 +728,9 @@ export default function HirePage() {
                 alignItems: "center",
                 gap: 8,
                 padding: "8px 14px",
-                background: "rgba(59, 130, 246, 0.08)",
-                border: "1px solid rgba(59, 130, 246, 0.25)",
-                borderRadius: "var(--radius-pill)",
+                background: "var(--surface2)",
+                border: "1px solid var(--border2)",
+                borderRadius: 0,
                 fontSize: 12,
                 fontFamily: "var(--mono)",
                 color: "var(--accent)",
@@ -778,7 +778,7 @@ export default function HirePage() {
                 marginTop: 16,
                 padding: 20,
                 border: "1px solid var(--border)",
-                borderRadius: "var(--radius-md)",
+                borderRadius: 0,
                 background: "var(--surface)",
               }}
             >
@@ -798,7 +798,7 @@ export default function HirePage() {
                         style={{
                           fontSize: 12,
                           padding: "6px 14px",
-                          borderRadius: "var(--radius-pill)",
+                          borderRadius: 0,
                           border: `1px solid ${active ? "var(--accent)" : "var(--border2)"}`,
                           background: active ? "var(--accent)" : "transparent",
                           color: active ? "white" : "var(--muted)",
@@ -829,7 +829,7 @@ export default function HirePage() {
                     width: 120,
                     marginTop: 6,
                     padding: "8px 12px",
-                    borderRadius: "var(--radius-sm)",
+                    borderRadius: 0,
                     border: "1px solid var(--border2)",
                     background: "var(--bg)",
                     color: "var(--text)",
@@ -894,9 +894,9 @@ export default function HirePage() {
                       position: "relative",
                       width: "100%",
                       textAlign: "left",
-                      border: `1px solid ${isBestMatch ? "rgba(59, 130, 246, 0.4)" : "var(--border)"}`,
-                      borderRadius: "var(--radius-md)",
-                      background: isBestMatch ? "rgba(59, 130, 246, 0.04)" : "var(--surface)",
+                      border: `1px solid ${isBestMatch ? "var(--border2)" : "var(--border)"}`,
+                      borderRadius: 0,
+                      background: isBestMatch ? "var(--surface2)" : "var(--surface)",
                       padding: 20,
                       cursor: "pointer",
                       transition: "border-color 0.15s, transform 0.15s",
@@ -908,7 +908,7 @@ export default function HirePage() {
                     onMouseLeave={(e) => {
                       e.currentTarget.style.transform = "translateY(0)";
                       e.currentTarget.style.borderColor = isBestMatch
-                        ? "rgba(59, 130, 246, 0.4)"
+                        ? "var(--border2)"
                         : "var(--border)";
                     }}
                   >
@@ -925,7 +925,7 @@ export default function HirePage() {
                           background: "var(--accent)",
                           color: "white",
                           padding: "3px 10px",
-                          borderRadius: "var(--radius-pill)",
+                          borderRadius: 0,
                         }}
                       >
                         ⭐ {t("hire.bestMatch")}
@@ -971,7 +971,7 @@ export default function HirePage() {
                           style={{
                             fontSize: 10,
                             padding: "3px 10px",
-                            borderRadius: "var(--radius-pill)",
+                            borderRadius: 0,
                             background: "var(--surface2)",
                             color: "var(--muted)",
                             fontFamily: "var(--mono)",
@@ -1030,7 +1030,7 @@ export default function HirePage() {
       {step === "payment" && (
         <section style={{
           border: "1px solid var(--border)",
-          borderRadius: "var(--radius-md)",
+          borderRadius: 0,
           padding: 28,
           background: "var(--surface)",
         }}>
@@ -1090,9 +1090,9 @@ export default function HirePage() {
           )}
 
           <div style={{
-            background: "rgba(59,130,246,0.08)",
-            border: "1px solid rgba(59,130,246,0.2)",
-            borderRadius: "var(--radius-sm)",
+            background: "var(--surface2)",
+            border: "1px solid var(--border2)",
+            borderRadius: 0,
             padding: 12,
             fontSize: 12,
             color: "var(--accent)",
@@ -1132,10 +1132,10 @@ export default function HirePage() {
       {/* Network mismatch — keeps form state, just prompts user to switch */}
       {step === "network_mismatch" && (
         <div
-          className="border rounded-xl p-6"
-          style={{ borderColor: "var(--amber, #f59e0b)" }}
+          className="border  p-6"
+          style={{ borderColor: "var(--amber, var(--text))" }}
         >
-          <h2 className="text-sm font-medium mb-3" style={{ color: "var(--amber, #f59e0b)" }}>
+          <h2 className="text-sm font-medium mb-3" style={{ color: "var(--amber, var(--text))" }}>
             {t("hire.wrongNetwork")}
           </h2>
           <p className="text-sm mb-4" style={{ color: "var(--muted)" }}>
@@ -1158,7 +1158,7 @@ export default function HirePage() {
           <div className="flex gap-3">
             <button
               onClick={reset}
-              className="px-4 py-2 border rounded-lg text-sm"
+              className="px-4 py-2 border  text-sm"
               style={{ borderColor: "var(--border)", color: "var(--muted)" }}
             >
               Cancel
@@ -1169,7 +1169,7 @@ export default function HirePage() {
                 setStep("payment");
                 handlePayAndExecute();
               }}
-              className="px-6 py-2 rounded-lg text-sm font-medium"
+              className="px-6 py-2  text-sm font-medium"
               style={{ background: "var(--text)", color: "var(--bg)" }}
             >
               {t("hire.networkRetry")}
@@ -1216,7 +1216,7 @@ export default function HirePage() {
               style={{
                 width: 8,
                 height: 8,
-                borderRadius: "50%",
+                borderRadius: 0,
                 background: "var(--accent)",
                 animation: "pulse-dot 1.4s ease-in-out infinite",
               }}
@@ -1231,7 +1231,7 @@ export default function HirePage() {
           <div
             ref={eventsRef}
             style={{
-              borderRadius: "var(--radius-md)",
+              borderRadius: 0,
               border: "1px solid var(--border)",
               background: "var(--surface)",
               padding: 16,
@@ -1241,8 +1241,8 @@ export default function HirePage() {
           >
             {events.map((evt, i) => {
               const friendly = humaniseEventMessage(evt.message, evt.type);
-              const color = evt.type === "error" ? "#f87171"
-                : evt.type === "complete" ? "var(--green)"
+              const color = evt.type === "error" ? "var(--text)"
+                : evt.type === "complete" ? "var(--text)"
                 : evt.type === "tool_call" ? "var(--accent)"
                 : "var(--text)";
               return (
@@ -1278,7 +1278,7 @@ export default function HirePage() {
       {/* Done */}
       {step === "done" && (
         <div className="space-y-4">
-          <div className="font-medium" style={{ color: "var(--green)" }}>{t("hire.complete")}</div>
+          <div className="font-medium" style={{ color: "var(--text)" }}>{t("hire.complete")}</div>
 
           {result && (
             <>
@@ -1314,9 +1314,9 @@ export default function HirePage() {
                       alignItems: "flex-start",
                       gap: 12,
                       padding: "14px 16px",
-                      borderRadius: "var(--radius-md)",
-                      background: "rgba(59,130,246,0.06)",
-                      border: "1px solid rgba(59,130,246,0.22)",
+                      borderRadius: 0,
+                      background: "var(--surface2)",
+                      border: "1px solid var(--border2)",
                     }}
                   >
                     <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>💭</span>
@@ -1345,7 +1345,7 @@ export default function HirePage() {
                   {Object.entries((result as any).results as Record<string, string>).map(([subtaskId, output]) => {
                     const st = ((result as any).sub_tasks || []).find((s: any) => s.id === subtaskId);
                     return (
-                      <div key={subtaskId} className="border rounded-xl p-6 overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                      <div key={subtaskId} className="border  p-6 overflow-hidden" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                         <div className="text-xs mb-3 font-mono" style={{ color: "var(--dim)" }}>
                           [{st?.agent_handle || subtaskId}] {st?.action?.slice(0, 80)}
                         </div>
@@ -1359,7 +1359,7 @@ export default function HirePage() {
               )}
 
               {(result as any).settlement && (
-                <div className="border rounded-xl p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
+                <div className="border  p-4" style={{ background: "var(--surface)", borderColor: "var(--border)" }}>
                   <div className="text-xs mb-2" style={{ color: "var(--dim)" }}>{t("hire.settlement")}</div>
                   <div className="text-sm space-y-1">
                     <div className="flex justify-between">
@@ -1392,7 +1392,7 @@ export default function HirePage() {
             </>
           )}
 
-          <button onClick={reset} className="px-6 py-2 rounded-lg text-sm font-medium" style={{ background: "var(--text)", color: "var(--bg)" }}>
+          <button onClick={reset} className="px-6 py-2  text-sm font-medium" style={{ background: "var(--text)", color: "var(--bg)" }}>
             {t("hire.newTask")}
           </button>
         </div>
@@ -1401,8 +1401,8 @@ export default function HirePage() {
       {/* Error */}
       {step === "error" && (
         <div className="text-center py-8">
-          <div className="text-sm mb-4" style={{ color: "#ef4444" }}>{error}</div>
-          <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: "var(--text)", color: "var(--bg)" }}>
+          <div className="text-sm mb-4" style={{ color: "var(--text)" }}>{error}</div>
+          <button onClick={reset} className="px-4 py-2  text-sm" style={{ background: "var(--text)", color: "var(--bg)" }}>
             {t("hire.tryAgain")}
           </button>
         </div>

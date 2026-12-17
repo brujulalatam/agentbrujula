@@ -88,7 +88,7 @@ export function DebateResultView({ output }: DebateResultViewProps) {
           <span style={{ color: "var(--dim)" }}>{parsed.rounds} rounds</span>
         )}
         {parsed.concession !== null && (
-          <span style={{ color: parsed.concession ? "var(--green)" : "var(--dim)" }}>
+          <span style={{ color: parsed.concession ? "var(--text)" : "var(--dim)" }}>
             concession: {parsed.concession ? "yes" : "no"}
           </span>
         )}
@@ -98,7 +98,7 @@ export function DebateResultView({ output }: DebateResultViewProps) {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         {/* Left: Decision */}
         <div className="card" style={{ overflow: "auto", maxHeight: 700 }}>
-          <div className="section-label" style={{ marginBottom: 16 }}>// decision</div>
+          <div className="section-label" style={{ marginBottom: 16 }}>[ ] decision</div>
           <div className="prose prose-sm max-w-none break-words" style={{ color: "var(--muted)" }}>
             <Markdown>{parsed.decision || ""}</Markdown>
           </div>
@@ -106,7 +106,7 @@ export function DebateResultView({ output }: DebateResultViewProps) {
 
         {/* Right: ADR Document */}
         <div className="card" style={{ overflow: "auto", maxHeight: 700 }}>
-          <div className="section-label" style={{ marginBottom: 16 }}>// adr document</div>
+          <div className="section-label" style={{ marginBottom: 16 }}>[ ] adr document</div>
           {parsed.adr ? (
             <div className="prose prose-sm max-w-none break-words" style={{ color: "var(--muted)" }}>
               <Markdown>{parsed.adr}</Markdown>

@@ -75,8 +75,8 @@ export default function DeployPage() {
         }}
         style={{
           border: `2px dashed ${dragOver ? "var(--accent)" : "var(--border2)"}`,
-          background: dragOver ? "rgba(59,130,246,0.08)" : "transparent",
-          borderRadius: "var(--r2)",
+          background: dragOver ? "var(--surface2)" : "transparent",
+          borderRadius: 0,
           padding: "clamp(32px, 8vw, 56px) 24px",
           textAlign: "center",
           cursor: "pointer",
@@ -109,7 +109,7 @@ export default function DeployPage() {
         <div className="card" style={{ marginTop: 24 }}>
           <div
             className="t-h3"
-            style={{ color: result.status === "success" ? "var(--green)" : "#ef4444", marginBottom: 16 }}
+            style={{ color: result.status === "success" ? "var(--text)" : "var(--text)", marginBottom: 16 }}
           >
             {result.status === "success"
               ? t("deploy.live", { agent: result.agent })
@@ -119,7 +119,7 @@ export default function DeployPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {result.steps.map((step, i) => (
               <div key={i} className="t-small" style={{ display: "flex", alignItems: "center", gap: 12, margin: 0 }}>
-                <span aria-hidden="true" style={{ color: step.status === "pass" ? "var(--green)" : "#ef4444" }}>
+                <span aria-hidden="true" style={{ color: step.status === "pass" ? "var(--text)" : "var(--text)" }}>
                   {step.status === "pass" ? "✓" : "✗"}
                 </span>
                 <span className="t-wrap" style={{ color: "var(--text)" }}>{step.step}</span>

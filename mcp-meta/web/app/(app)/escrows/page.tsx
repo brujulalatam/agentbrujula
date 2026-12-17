@@ -105,9 +105,9 @@ function outcome(row: EscrowRow, chain: ChainState | undefined): Outcome {
 }
 
 const TONE: Record<string, { fg: string; bg: string; border: string }> = {
-  good: { fg: "var(--green)", bg: "rgba(34,197,94,.10)", border: "rgba(34,197,94,.25)" },
-  warn: { fg: "var(--amber)", bg: "rgba(245,158,11,.10)", border: "rgba(245,158,11,.25)" },
-  live: { fg: "var(--accent)", bg: "rgba(59,130,246,.10)", border: "rgba(59,130,246,.25)" },
+  good: { fg: "var(--text)", bg: "var(--surface2)", border: "var(--border2)" },
+  warn: { fg: "var(--text)", bg: "var(--surface2)", border: "var(--border2)" },
+  live: { fg: "var(--accent)", bg: "var(--surface2)", border: "var(--border2)" },
   idle: { fg: "var(--dim)", bg: "transparent", border: "var(--border2)" },
 };
 
@@ -178,14 +178,14 @@ export default function EscrowsPage() {
   return (
     <div className="page">
       <section style={{ paddingTop: 12, paddingBottom: 20 }}>
-        <div className="section-label">{`// ${t("escrows.kicker")}`}</div>
+        <div className="section-label">{`[ ] ${t("escrows.kicker")}`}</div>
         <h1 className="t-hero">{t("escrows.title")}</h1>
         <p className="t-intro">{t("escrows.intro")}</p>
       </section>
 
       <section
         className="card"
-        style={{ marginBottom: 24, background: "rgba(59,130,246,.06)", borderColor: "rgba(59,130,246,.2)" }}
+        style={{ marginBottom: 24, background: "var(--surface2)", borderColor: "var(--border2)" }}
       >
         <div className="t-small t-wrap" style={{ color: "var(--accent)", margin: 0 }}>
           <strong style={{ fontWeight: 600 }}>{t("escrows.whoTitle")}</strong>{" "}
@@ -255,7 +255,7 @@ export default function EscrowsPage() {
                     color: tone.fg,
                     background: tone.bg,
                     border: `1px solid ${tone.border}`,
-                    borderRadius: 999,
+                    borderRadius: 0,
                     padding: "3px 10px",
                   }}
                 >
@@ -288,7 +288,7 @@ export default function EscrowsPage() {
                 )}
                 <span>
                   {confirmed ? (
-                    <span style={{ color: "var(--green)" }}>✓ {t("escrows.confirmed")}</span>
+                    <span style={{ color: "var(--text)" }}>✓ {t("escrows.confirmed")}</span>
                   ) : rowChain?.status === "not_found" ? (
                     // Soroban evicts persistent entries once their TTL runs out,
                     // so an old escrow stops being readable even though its
@@ -311,17 +311,17 @@ export default function EscrowsPage() {
                   style={{
                     marginTop: 10,
                     padding: "10px 12px",
-                    borderRadius: "var(--r)",
-                    border: "1px solid rgba(245,158,11,.3)",
-                    background: "rgba(245,158,11,.08)",
+                    borderRadius: 0,
+                    border: "1px solid var(--border2)",
+                    background: "var(--surface2)",
                   }}
                 >
                   <summary>
-                    <span className="t-small" style={{ color: "var(--amber)", margin: 0, fontWeight: 600 }}>
+                    <span className="t-small" style={{ color: "var(--text)", margin: 0, fontWeight: 600 }}>
                       {t("escrows.mismatch")}
                     </span>
                   </summary>
-                  <p className="t-small t-wrap" style={{ margin: "10px 0 0", color: "var(--amber)" }}>
+                  <p className="t-small t-wrap" style={{ margin: "10px 0 0", color: "var(--text)" }}>
                     {t("escrows.mismatchDetail", {
                       chain: label,
                       local: result.local.key ? t(result.local.key) : result.local.raw ?? "—",
@@ -346,7 +346,7 @@ export default function EscrowsPage() {
                     href={`https://stellar.expert/explorer/${data.network === "public" ? "public" : "testnet"}/tx/${row.refund_tx_hash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--green)" }}
+                    style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--text)" }}
                   >
                     {t("escrows.refundTx")} ↗
                   </a>

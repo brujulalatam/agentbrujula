@@ -50,10 +50,10 @@ function Verdict({ value, fallback }: { value?: string; fallback: string }) {
         textTransform: "uppercase",
         letterSpacing: ".06em",
         padding: "3px 8px",
-        borderRadius: 4,
-        color: pass ? "#16a34a" : "#dc2626",
-        background: pass ? "rgba(22,163,74,.1)" : "rgba(220,38,38,.1)",
-        border: `1px solid ${pass ? "rgba(22,163,74,.3)" : "rgba(220,38,38,.3)"}`,
+        borderRadius: 0,
+        color: pass ? "var(--text)" : "var(--text)",
+        background: pass ? "var(--surface2)" : "var(--surface2)",
+        border: `1px solid ${pass ? "var(--border2)" : "var(--border2)"}`,
       }}
     >
       {value ?? fallback}
@@ -127,7 +127,7 @@ export default function VerifyPage() {
   return (
     <div className="page">
       <section style={{ paddingTop: 12, paddingBottom: 20 }}>
-        <div className="section-label">{`// ${t("verify.kicker")}`}</div>
+        <div className="section-label">{`[ ] ${t("verify.kicker")}`}</div>
         <h1 className="t-hero">{t("verify.title")}</h1>
         <p className="t-intro">{t("verify.intro")}</p>
       </section>
@@ -136,8 +136,8 @@ export default function VerifyPage() {
         className="card"
         style={{
           marginBottom: 24,
-          background: "rgba(59,130,246,.06)",
-          borderColor: "rgba(59,130,246,.2)",
+          background: "var(--surface2)",
+          borderColor: "var(--border2)",
         }}
       >
         <div className="t-small t-wrap" style={{ color: "var(--accent)", margin: 0 }}>
@@ -249,15 +249,15 @@ export default function VerifyPage() {
                   textTransform: "uppercase",
                   letterSpacing: ".06em",
                   padding: "3px 8px",
-                  borderRadius: 4,
-                  color: comparison.matches ? "#16a34a" : "#dc2626",
+                  borderRadius: 0,
+                  color: comparison.matches ? "var(--text)" : "var(--text)",
                   background: comparison.matches
-                    ? "rgba(22,163,74,.1)"
-                    : "rgba(220,38,38,.1)",
+                    ? "var(--surface2)"
+                    : "var(--surface2)",
                   border: `1px solid ${
                     comparison.matches
-                      ? "rgba(22,163,74,.3)"
-                      : "rgba(220,38,38,.3)"
+                      ? "var(--border2)"
+                      : "var(--border2)"
                   }`,
                 }}
               >
@@ -274,7 +274,7 @@ export default function VerifyPage() {
                 margin: "0 0 18px",
                 color: comparison.matches && comparison.verdict === "passed"
                   ? "var(--fg)"
-                  : "#dc2626",
+                  : "var(--text)",
               }}
             >
               {comparison.conclusion}
@@ -349,7 +349,7 @@ export default function VerifyPage() {
                     <span
                       style={{
                         fontFamily: "var(--mono)",
-                        color: c.passed ? "#16a34a" : "#dc2626",
+                        color: c.passed ? "var(--text)" : "var(--text)",
                         minWidth: 14,
                       }}
                     >

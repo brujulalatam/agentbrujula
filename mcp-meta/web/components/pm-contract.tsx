@@ -54,7 +54,7 @@ export function PmContract({ onStart }: { onStart: () => void }) {
   return (
     <div className="page">
       <section style={{ paddingBottom: 20 }}>
-        <div className="section-label">{`// ${t("contract.kicker")}`}</div>
+        <div className="section-label">{`[ ] ${t("contract.kicker")}`}</div>
         <h1 className="t-hero">{t("contract.title")}</h1>
         <p className="t-intro">{t("contract.intro")}</p>
       </section>
@@ -131,11 +131,11 @@ export function PmContract({ onStart }: { onStart: () => void }) {
         {phase === "done" && (
           <>
             <div className="progress-head">
-              <span style={{ color: "var(--green)" }}>✓ {t("contract.depositDone")}</span>
+              <span style={{ color: "var(--text)" }}>✓ {t("contract.depositDone")}</span>
               <span style={{ fontFamily: "var(--mono)" }}>100%</span>
             </div>
             <div className="progress-track">
-              <div className="progress-bar" style={{ width: "100%", background: "var(--green)" }} />
+              <div className="progress-bar" style={{ width: "100%", background: "var(--text)" }} />
             </div>
             <p className="t-small" style={{ margin: "0 0 18px" }}>
               {t("contract.depositDoneDetail")}
