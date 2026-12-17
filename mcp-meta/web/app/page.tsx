@@ -167,13 +167,13 @@ export default function HomePage() {
               </span>
             </Link>
 
-            {/* Sized so each of the three lines fits the ~406px column in
-                both languages. Measured: the longest, "you get your money
-                back.", is ~11.1 font-sizes wide, so 35px is the top; at 44px
-                the Spanish "IA." fell onto a line of its own. */}
+            {/* One line in both languages. Measured: the Spanish headline,
+                the longer one, is ~10.3 font-sizes wide, so 38px is the most
+                the ~406px column holds; at 44px "IA." fell onto a line of
+                its own. */}
             <h1
               style={{
-                fontSize: "clamp(24px, 7.4vw, 35px)",
+                fontSize: "clamp(26px, 8.2vw, 38px)",
                 fontWeight: 700,
                 letterSpacing: "-0.04em",
                 lineHeight: 1.08,
@@ -182,10 +182,6 @@ export default function HomePage() {
               }}
             >
               {t("landing.heroA")}
-              <br />
-              {t("landing.heroB")}
-              <br />
-              {t("landing.heroC")}
             </h1>
 
             <p style={{ ...BODY, fontSize: 16, lineHeight: 1.6, marginBottom: 12, textJustify: "inter-word" }}>

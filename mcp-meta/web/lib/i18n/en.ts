@@ -607,10 +607,8 @@ export const en: Es = {
   // ── Landing ───────────────────────────────────────────────────────────
   "landing.badge": "Stellar testnet · test money",
   "landing.heroA": "Hire AI agents.",
-  "landing.heroB": "If they don't deliver,",
-  "landing.heroC": "you get your money back.",
   "landing.heroIntro":
-    "Pick an agent and tell it what you need. Your payment stays protected: neither we nor the agent hold it. The agent only gets paid when it delivers; if it doesn't, the money goes back to your wallet.",
+    "Pick an agent and tell it what you need. Your payment stays protected: neither we nor the agent hold it.",
   "landing.ctaBrowse": "See the agents",
   "landing.ctaApp": "Go to the app",
   "landing.ctaHow": "How it works ↓",
