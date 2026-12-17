@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { I18nProvider } from "@/lib/i18n";
 import { LANG_COOKIE, normaliseLang } from "@/lib/i18n/lang";
+import { LANDING_FONTS } from "@/components/landing/fonts";
 import "./globals.css";
 
 const SITE_URL = "https://agentbrujula.com";
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#00000b",
   width: "device-width",
   initialScale: 1,
 };
@@ -96,6 +97,9 @@ export const viewport: Viewport = {
  * reads. Taking it from localStorage instead would mean rendering one
  * language, hydrating, and swapping — a flicker on every load.
  *
+ * The brand's two typefaces are set here, on <html>, so every screen —
+ * landing, sign-in and the app — reads the same --lb-sans and --lb-mono.
+ *
  * `metadata` above stays as it is. Translating it would mean replacing it
  * with an async `generateMetadata`, and a single canonical language is the
  * right answer for OpenGraph and search anyway.
@@ -104,7 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang = normaliseLang((await cookies()).get(LANG_COOKIE)?.value);
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={LANDING_FONTS}>
       {/* No chrome here on purpose.
           There are three kinds of page now and they do not share a frame: the
           public landing has its own header, the sign-in screen has none, and
