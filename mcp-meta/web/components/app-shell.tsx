@@ -45,7 +45,12 @@ const NETWORK =
     ? "Mainnet"
     : "Testnet"
 
-export function AppShell({ address, children }: { address: string; children: ReactNode }) {
+/**
+ * `address` is null for a visitor with no session. Only the public catalogue
+ * renders the shell that way (`app/(catalog)/layout.tsx`); every other screen
+ * is behind the login and always passes one.
+ */
+export function AppShell({ address, children }: { address: string | null; children: ReactNode }) {
   const { t } = useI18n()
   const pathname = usePathname()
   const router = useRouter()
@@ -57,7 +62,10 @@ export function AppShell({ address, children }: { address: string; children: Rea
   // The profile is for the avatar and the greeting only, so a failure here
   // must not take the application down with it: the session is already
   // established and every screen works without a display name.
+  //
+  // A visitor has no profile to ask for, and asking would only collect a 401.
   useEffect(() => {
+    if (!address) return
     let cancelled = false
     getProfile()
       .then((p) => !cancelled && setName(p.display_name))
@@ -65,7 +73,7 @@ export function AppShell({ address, children }: { address: string; children: Rea
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [address])
 
   // The balance used to live in the header's dropdown, which no longer
   // exists. It is read once per mount rather than per dropdown-open, because
@@ -82,6 +90,7 @@ export function AppShell({ address, children }: { address: string; children: Rea
   }, [address])
 
   async function copyAddress() {
+    if (!address) return
     try {
       await navigator.clipboard.writeText(address)
     } catch {
@@ -136,6 +145,13 @@ export function AppShell({ address, children }: { address: string; children: Rea
           </nav>
         </div>
 
+        {!address && (
+          <div className="side-foot">
+            <GuestBox pathname={pathname} />
+          </div>
+        )}
+
+        {address && (
         <div className="side-foot">
           <div className="side-wallet">
             <small>{t("nav.networkLabel", { network: NETWORK })}</small>
@@ -191,10 +207,11 @@ export function AppShell({ address, children }: { address: string; children: Rea
             ← {t("auth.signOut")}
           </button>
         </div>
+        )}
       </aside>
 
       <main className="app-main">
-        <header className="app-topbar">
+        <header className={address ? "app-topbar" : "app-topbar is-guest"}>
           <div className="breadcrumb">
             {t("nav.platform")}
             <span className="sep">/</span>
@@ -203,7 +220,17 @@ export function AppShell({ address, children }: { address: string; children: Rea
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <LangSwitch />
             <span className="status-pill">● {NETWORK}</span>
-            <span className="avatar" title={name || short}>{initial}</span>
+            {address ? (
+              <span className="avatar" title={name || short}>{initial}</span>
+            ) : (
+              <Link
+                href={`/login?volver=${encodeURIComponent(pathname)}`}
+                className="btn-primary btn-sm"
+                style={{ textDecoration: "none" }}
+              >
+                {t("shell.guestConnect")}
+              </Link>
+            )}
           </div>
         </header>
 
@@ -216,6 +243,39 @@ export function AppShell({ address, children }: { address: string; children: Rea
         {/* Follows you across screens while a contract is open. */}
         <EscrowBar />
       </main>
+    </div>
+  )
+}
+
+/**
+ * What a visitor sees where the wallet would be.
+ *
+ * Says plainly that looking is free and when the wallet will be needed, so
+ * nobody has to guess whether clicking a card will cost them something.
+ */
+function GuestBox({ pathname }: { pathname: string }) {
+  const { t } = useI18n()
+  return (
+    <div className="side-wallet">
+      <small>{t("nav.networkLabel", { network: NETWORK })}</small>
+      <p className="t-small" style={{ margin: "8px 0 4px", color: "var(--text)" }}>
+        {t("shell.guestTitle")}
+      </p>
+      <p className="t-small" style={{ margin: "0 0 12px" }}>{t("shell.guestHint")}</p>
+      <Link
+        href={`/login?volver=${encodeURIComponent(pathname)}`}
+        className="btn-primary btn-sm"
+        style={{ display: "block", textAlign: "center", textDecoration: "none" }}
+      >
+        {t("shell.guestConnect")}
+      </Link>
+      <Link
+        href="/empezar"
+        className="t-small"
+        style={{ display: "block", marginTop: 10, color: "var(--accent)", textDecoration: "none" }}
+      >
+        {t("shell.guestStart")} →
+      </Link>
     </div>
   )
 }

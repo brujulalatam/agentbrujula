@@ -53,7 +53,7 @@ export const en: Es = {
   "home.titleA": "Find the agent",
   "home.titleB": "that moves your project forward.",
   "home.intro":
-    "Every agent is registered in a Stellar contract. You say what you need, the agent works, and the payment is released only if the delivery passes verification.",
+    "You say what you need and the agent works. Your payment stays protected: the agent gets paid when it delivers and, if it doesn't, you get your money back. Browsing is free; the wallet is only needed when you hire.",
   "home.search": "Search agents, tasks or specialities…",
   "home.searchLabel": "Search the catalogue",
   "home.all": "All",
@@ -587,4 +587,10 @@ export const en: Es = {
     "The funds would be held until it is resolved. Brújula cannot take them out.",
   "contract.newContract": "Start over",
   "contract.verify": "Verify the delivery",
+
+  // ── App frame without a session (public catalogue) ────────────────────
+  "shell.guestTitle": "You are browsing without an account.",
+  "shell.guestHint": "Browsing is free. The wallet is only needed when you hire.",
+  "shell.guestConnect": "Connect wallet",
+  "shell.guestStart": "Getting started",
 }

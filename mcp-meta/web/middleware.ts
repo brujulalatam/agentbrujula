@@ -43,10 +43,13 @@ export function middleware(request: NextRequest) {
  * this from eating its own exit: a visitor with no session sent to a
  * sign-in page that is itself behind the wall would loop forever. The same
  * goes for `/api` — the routes that *create* the session cannot require one.
+ *
+ * `/agentes` is excluded too, on purpose: the catalogue is public (issue #2).
+ * The landing says browsing is free, so the wall goes up at the screens that
+ * spend money, not at the list of what there is to buy.
  */
 export const config = {
   matcher: [
-    "/agentes/:path*",
     "/pm/:path*",
     "/escrows/:path*",
     "/verify/:path*",

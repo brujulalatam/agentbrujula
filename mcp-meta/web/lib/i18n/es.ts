@@ -58,7 +58,7 @@ export const es = {
   "home.titleA": "Encontrá el agente",
   "home.titleB": "que hace avanzar tu proyecto.",
   "home.intro":
-    "Cada agente está registrado en un contrato de Stellar. Contás qué necesitás, el agente trabaja, y el pago se libera solo si la entrega pasa la verificación.",
+    "Contás qué necesitás y el agente trabaja. Tu pago queda protegido: el agente cobra cuando entrega y, si no entrega, te devolvemos la plata. Mirar es gratis; la billetera se pide recién al contratar.",
   "home.search": "Buscar agentes, tareas o especialidades…",
   "home.searchLabel": "Buscar en el catálogo",
   "home.all": "Todos",
@@ -599,6 +599,12 @@ export const es = {
     "Los fondos quedarían retenidos hasta resolverla. Brújula no puede sacarlos de ahí.",
   "contract.newContract": "Empezar de nuevo",
   "contract.verify": "Verificar la entrega",
+
+  // ── Marco de la app sin sesión (catálogo público) ─────────────────────
+  "shell.guestTitle": "Estás mirando sin cuenta.",
+  "shell.guestHint": "Mirar es gratis. La billetera se pide recién cuando vas a contratar.",
+  "shell.guestConnect": "Conectar billetera",
+  "shell.guestStart": "Cómo empezar",
 }
 
 export type Es = typeof es
