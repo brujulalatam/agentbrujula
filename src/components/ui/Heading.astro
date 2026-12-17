@@ -1,0 +1,25 @@
+---
+/* A two-tone heading: first line bright, second line muted. */
+interface Props {
+  a: string;
+  b?: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { a, b, tone = 'dark', class: className = '' } = Astro.props;
+---
+
+<h2
+  class={'text-[30px] leading-[1.08] tracking-[-0.025em] md:text-[44px] ' + className}
+  style="font-family:var(--lb-sans);font-weight:400;text-wrap:balance"
+>
+  <span class={tone === 'dark' ? 'text-white' : 'text-[var(--lb-ink)]'}>{a}</span>{
+    b && (
+      <>
+        {' '}
+        <span class={tone === 'dark' ? 'text-white/40' : 'text-black/40'}>{b}</span>
+      </>
+    )
+  }
+</h2>

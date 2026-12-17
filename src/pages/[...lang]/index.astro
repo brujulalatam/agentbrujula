@@ -1,0 +1,24 @@
+---
+/**
+ * The landing, in Spanish at `/` and English at `/en`.
+ *
+ * It never redirects: a public page you cannot look at while signed in is a
+ * page you cannot show anyone.
+ */
+import Landing from '@/components/landing/Landing.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { langStaticPaths, type Lang } from '@/i18n/lang';
+import { landingJsonLd } from '@/lib/json-ld';
+
+export const getStaticPaths = langStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang} path="/" jsonLd={landingJsonLd(lang)}>
+  <Landing lang={lang} />
+</BaseLayout>

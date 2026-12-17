@@ -1,0 +1,168 @@
+---
+/* The first band: on phones a top bar with a menu, the globe, the prompt
+   and chips that open the catalogue; from md up the nav, the words with the
+   request box, the globe and the three promises. */
+import BrandLines from '@/components/logo/BrandLines.astro';
+import BrujulaMark from '@/components/logo/BrujulaMark.astro';
+import BrujulaWordmark from '@/components/logo/BrujulaWordmark.astro';
+import HalftoneGlobe from '@/components/ui/HalftoneGlobe.astro';
+import Noise from '@/components/ui/Noise.astro';
+import Px from '@/components/ui/Px.astro';
+import type { IconName } from '@/components/ui/icons';
+import ComposerCard from '@/components/landing/ComposerCard.astro';
+import Dark from '@/components/landing/Dark.astro';
+import LangToggle from '@/components/landing/LangToggle.astro';
+import { BTN, BTN_SOLID } from '@/components/landing/classes';
+import type { Chip } from '@/components/landing/types';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+  chips: Chip[];
+}
+
+const { lang, chips } = Astro.props;
+const c = landingCopy(lang);
+const H = c.headline;
+const link = (target: string): string => siteLink(target, lang);
+const home = link('/');
+/* The session lives on the dashboard's origin, so this static page cannot
+   tell a signed-in visitor apart: "Sign in" opens the dashboard, which sends
+   someone already signed in straight on. */
+const account: [string, string] = [c.nav.signIn, link('/login')];
+const MENU: [string, string][] = [
+  [c.nav.agents, '#agentes'],
+  [c.nav.how, '#como-funciona'],
+  [c.nav.faq, '#preguntas'],
+  [c.nav.offer, link('/ofrecer')],
+  account,
+];
+const PROMISES: IconName[] = ['lock', 'back', 'globe'];
+---
+
+<Dark first>
+  {/* phones: the top bar */}
+  <div class="relative z-10 flex items-center justify-between gap-2 px-4 pt-4 md:hidden" data-menu>
+    <button
+      type="button"
+      aria-label={c.nav.menu}
+      aria-expanded="false"
+      aria-controls="lb-menu"
+      data-menu-toggle
+      class="grid size-12 place-items-center border border-white/10 bg-white/[0.05] text-white"
+    >
+      <span data-menu-icon="menu"><Px name="menu" size={14} /></span>
+      <span data-menu-icon="cross" hidden><Px name="cross" size={14} /></span>
+    </button>
+    <a href={home} aria-label={c.nav.home} class="flex h-12 items-center gap-3 border border-white/10 bg-white/[0.05] pl-1.5 pr-4">
+      <span class="grid size-9 place-items-center bg-white text-[var(--lb-ink)]">
+        <BrujulaMark size={22} />
+      </span>
+      <span class="grid gap-1.5">
+        <BrujulaWordmark height={9} mark={false} />
+        <span class="lb-mono flex items-center gap-1.5 text-[10px] leading-none text-white/45">
+          <i class="size-1.5 bg-white/70" aria-hidden="true"></i>
+          {c.nav.testMode}
+        </span>
+      </span>
+    </a>
+    <a href={account[1]} aria-label={account[0]} class="grid size-12 place-items-center border border-white/10 bg-white/[0.05] text-white">
+      <Px name="user" size={14} />
+    </a>
+    <nav id="lb-menu" aria-label={c.nav.menu} hidden data-menu-panel class="lb-in absolute inset-x-4 top-[72px] z-30 grid border border-white/12 bg-[var(--lb-card)]">
+      {
+        MENU.map(([l, h], i) => (
+          <a
+            href={h}
+            data-menu-link
+            class={'lb-mono flex h-12 items-center justify-between px-4 text-[13px] text-white/85 hover:bg-white/[0.06] ' + (i ? 'border-t border-white/[0.07]' : '')}
+          >
+            {l} <Px name="right" size={10} class="text-white/35" />
+          </a>
+        ))
+      }
+      <div class="flex h-14 items-center justify-between border-t border-white/[0.07] px-4">
+        <span class="lb-mono text-[12px] text-white/45">{c.nav.language}</span>
+        <LangToggle lang={lang} path="/" />
+      </div>
+    </nav>
+  </div>
+
+  {/* md up: the nav */}
+  <nav aria-label={c.nav.main} class="relative z-10 hidden h-16 items-center justify-between gap-6 border-b border-white/[0.07] px-10 md:flex">
+    <a href={home} aria-label={c.nav.home} class="text-white">
+      <BrujulaWordmark height={24} title="" />
+    </a>
+    <div class="lb-mono hidden items-center gap-7 text-[11px] uppercase tracking-[0.16em] text-white/55 lg:flex">
+      <a href="#agentes" class="hover:text-white">{c.nav.agents}</a>
+      <a href="#como-funciona" class="hover:text-white">{c.nav.how}</a>
+      <a href="#preguntas" class="hover:text-white">{c.nav.faq}</a>
+      <a href={link('/ofrecer')} class="hover:text-white">{c.nav.offer}</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <LangToggle lang={lang} path="/" class="mr-2" />
+      <a href={account[1]} class={BTN + ' h-9 px-3.5 text-[12px] text-white/70 hover:text-white'}>{account[0]}</a>
+      <a href={link('/agentes')} class={BTN_SOLID + ' h-9 px-4 text-[12px]'}>{c.nav.browse}</a>
+    </div>
+  </nav>
+
+  <div class="relative grid md:min-h-[600px] md:grid-cols-12">
+    {/* the board's lines, kept off the words: top-left on phones, bottom-right from md up */}
+    <BrandLines corners="tl" class="text-white opacity-60 md:hidden" />
+    <BrandLines corners="br" class="hidden text-white opacity-60 md:block" />
+
+    {/* the globe */}
+    <div class="relative flex items-center justify-center px-6 pb-2 pt-6 md:col-span-5 md:order-2 md:border-l md:border-white/[0.07] md:p-10">
+      <Noise seed={3} lines={11} class="absolute left-3 top-6 md:left-8 md:top-10" />
+      <Noise seed={9} lines={11} class="absolute right-3 top-12 text-right md:right-8" />
+      <HalftoneGlobe class="relative w-[78%] max-w-[300px] text-white md:w-full md:max-w-[400px]" dots={24} />
+    </div>
+
+    {/* the words */}
+    <div class="relative px-5 pb-7 md:col-span-7 md:order-1 md:flex md:flex-col md:justify-end md:px-10 md:pb-12 md:pt-16">
+      <p class="lb-mono text-[13px] uppercase tracking-[0.08em] text-white/50">
+        &gt; {c.hero.hello}<span class="lb-caret">_</span>
+      </p>
+      <h1 class="lb-h1 mt-3 text-[33px] leading-[1.1] tracking-[-0.035em] md:mt-5 md:text-[60px] md:leading-[1.02]" style="text-wrap:balance">
+        {H.h} <span class="text-white/45 md:block">{H.h2}</span>
+      </h1>
+      <p class="mt-4 max-w-[520px] text-[15px] leading-[1.55] text-white/60 md:mt-6 md:text-[17px]">{H.sub}</p>
+
+      {/* phones: chips that open the catalogue */}
+      <div class="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:hidden">
+        {
+          chips.map((chip) => (
+            <a
+              href={link('/agentes')}
+              class="lb-mono inline-flex h-11 shrink-0 items-center gap-2 border border-white/12 bg-white/[0.04] px-4 text-[13px] text-white/85"
+            >
+              <Px name={chip.icon} size={12} /> {chip.label}
+            </a>
+          ))
+        }
+      </div>
+
+      {/* md up: the request box */}
+      <div class="mt-8 hidden max-w-[620px] md:block">
+        <ComposerCard lang={lang} chips={chips} />
+      </div>
+    </div>
+  </div>
+
+  {/* md up: the three promises under the hero */}
+  <div class="lb-mono relative hidden grid-cols-3 border-t border-white/[0.07] text-[12px] text-white/55 md:grid">
+    {
+      PROMISES.map((icon, i) => (
+        <p class={'flex items-center gap-3 px-10 py-5 ' + (i ? 'border-l border-white/[0.07]' : '')}>
+          <Px name={icon} size={13} class="shrink-0 text-white" /> {c.hero.promises[i]}
+        </p>
+      ))
+    }
+  </div>
+</Dark>
+
+<script>
+  import '@/scripts/menu';
+</script>

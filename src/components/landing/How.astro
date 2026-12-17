@@ -1,0 +1,43 @@
+---
+/* [02] How it works: four steps, the last one lit. */
+import Heading from '@/components/ui/Heading.astro';
+import Label from '@/components/ui/Label.astro';
+import Dark from '@/components/landing/Dark.astro';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = landingCopy(lang);
+const STEPS = c.how.steps.map((t, i) => ({ n: `/0${i + 1}`, t, hi: i === c.how.steps.length - 1 }));
+---
+
+<Dark id="como-funciona">
+  <div class="grid gap-10 px-5 py-12 md:grid-cols-12 md:gap-12 md:px-10 md:py-24">
+    <div class="md:col-span-5">
+      <Label n="02">{c.how.label}</Label>
+      <Heading a={c.how.a} b={c.how.b} class="mt-4" />
+      <p class="mt-5 max-w-sm text-[15px] leading-[1.6] text-white/55">{c.how.body}</p>
+      <p class="lb-mono mt-8 flex max-w-sm items-start gap-3 border-l border-white pl-4 text-[12.5px] leading-[1.6] text-white/70">{c.how.note}</p>
+    </div>
+    <ol class="grid grid-cols-2 gap-2 md:col-span-7 md:gap-3">
+      {
+        STEPS.map((s, i) => (
+          <li
+            class={
+              'flex min-h-[156px] flex-col justify-between border p-4 md:min-h-[190px] md:p-5 ' +
+              (i % 2 === 1 ? 'md:translate-y-8 ' : '') +
+              (s.hi ? 'border-white bg-white text-[var(--lb-ink)]' : 'border-white/10 bg-[var(--lb-card)]')
+            }
+          >
+            <span class={'lb-mono text-[26px] tracking-[-0.04em] ' + (s.hi ? 'text-[var(--lb-ink)]' : 'text-white/85')}>{s.n}</span>
+            <span class={'text-[13px] leading-[1.45] md:text-[14.5px] md:leading-[1.5] ' + (s.hi ? 'text-[var(--lb-ink)]/80' : 'text-white/60')}>{s.t}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Dark>

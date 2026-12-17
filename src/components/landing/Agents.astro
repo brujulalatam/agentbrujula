@@ -1,0 +1,104 @@
+---
+/* [01] The six agents live in the catalogue today, by what they do, with
+   filters that count and narrow the grid (from the 21st "Agent Roster"). */
+import Heading from '@/components/ui/Heading.astro';
+import Label from '@/components/ui/Label.astro';
+import Px from '@/components/ui/Px.astro';
+import type { IconName } from '@/components/ui/icons';
+import { FILTER_BASE, FILTER_COUNT_BASE, FILTER_COUNT_OFF, FILTER_COUNT_ON, FILTER_OFF, FILTER_ON, cx } from '@/components/landing/classes';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy, type LandingCopy } from '@/i18n/landing';
+import { count } from '@/lib/text';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+}
+
+type Cat = 'research' | 'write' | 'decide' | 'organize';
+type AgentId = keyof LandingCopy['agents']['list'];
+type Agent = { n: string; id: AgentId; icon: IconName; cat: Cat; tag?: 'start' | 'experimental'; featured?: boolean };
+
+const AGENTS: Agent[] = [
+  { n: '01', id: 'research', icon: 'search', cat: 'research', featured: true, tag: 'start' },
+  { n: '02', id: 'rivals', icon: 'eye', cat: 'research' },
+  { n: '03', id: 'writing', icon: 'pen', cat: 'write' },
+  { n: '04', id: 'trends', icon: 'bars', cat: 'research' },
+  { n: '05', id: 'decisions', icon: 'scale', cat: 'decide' },
+  { n: '06', id: 'memory', icon: 'brain', cat: 'organize', tag: 'experimental' },
+];
+const FILTERS: ('all' | Cat)[] = ['all', 'research', 'write', 'decide', 'organize'];
+
+const { lang } = Astro.props;
+const c = landingCopy(lang);
+const catalogue = siteLink('/agentes', lang);
+---
+
+<section id="agentes" class="px-4 pb-8 pt-9 md:px-0 md:py-20" data-agents data-shown={c.agents.shown}>
+  <div class="mx-auto max-w-[1200px] md:px-10">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <Label n="01" tone="light">{c.agents.label}</Label>
+        <Heading a={c.agents.a} b={c.agents.b} tone="light" class="mt-3 hidden md:block" />
+        <p class="lb-mono mt-2 text-[15px] font-medium text-[var(--lb-ink)] md:hidden">{c.agents.quick}</p>
+      </div>
+      <a href={catalogue} class="lb-mono inline-flex shrink-0 items-center gap-1.5 text-[12.5px] text-black/55 hover:text-black">
+        {c.agents.all} <Px name="right" size={10} />
+      </a>
+    </div>
+
+    <div role="group" aria-label={c.agents.filterLabel} class="-mx-4 mt-5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:mt-8 md:px-0">
+      {
+        FILTERS.map((f) => {
+          const n = f === 'all' ? AGENTS.length : AGENTS.filter((a) => a.cat === f).length;
+          const on = f === 'all';
+          return (
+            <button type="button" aria-pressed={on ? 'true' : 'false'} data-filter={f} class={cx(FILTER_BASE, on ? FILTER_ON : FILTER_OFF)}>
+              {c.agents.filters[f]} <span data-filter-count class={cx(FILTER_COUNT_BASE, on ? FILTER_COUNT_ON : FILTER_COUNT_OFF)}>{n}</span>
+            </button>
+          );
+        })
+      }
+    </div>
+    <p aria-live="polite" class="sr-only" data-agents-live>{count(c.agents.shown, AGENTS.length)}</p>
+
+    <ul class="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:grid-cols-3 md:gap-3">
+      {
+        AGENTS.map((a) => (
+          <li data-cat={a.cat}>
+            <a
+              href={catalogue}
+              class={
+                'lb-in group flex h-full min-h-[132px] flex-col justify-between border p-4 transition-colors md:min-h-[168px] md:p-5 ' +
+                (a.featured ? 'border-[var(--lb-ink)] bg-[var(--lb-ink)] text-white' : 'border-black/[0.08] bg-white text-[var(--lb-ink)] hover:border-black/25')
+              }
+            >
+              <span class="flex items-start justify-between gap-2">
+                <span class={'grid size-10 place-items-center ' + (a.featured ? 'bg-white text-[var(--lb-ink)]' : 'bg-[var(--lb-ink)] text-white')}>
+                  <Px name={a.icon} size={15} />
+                </span>
+                {a.tag ? (
+                  <span class={'lb-mono px-1.5 py-0.5 text-[9.5px] tracking-[0.06em] ' + (a.featured ? 'bg-white text-[var(--lb-ink)]' : 'bg-black/[0.06] text-black/55')}>
+                    {a.tag === 'start' ? c.agents.start : c.agents.experimental}
+                  </span>
+                ) : (
+                  <span class={'lb-mono text-[11px] ' + (a.featured ? 'text-white/40' : 'text-black/30')}>{a.n}</span>
+                )}
+              </span>
+              <span class="mt-6 block">
+                <span class="lb-mono block text-[14px] font-semibold md:text-[16px]">{c.agents.list[a.id][0]}</span>
+                <span class={'lb-mono mt-1 block text-[11.5px] leading-snug md:text-[12.5px] ' + (a.featured ? 'text-white/55' : 'text-black/50')}>
+                  {c.agents.list[a.id][1]}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/agents-filter';
+</script>
