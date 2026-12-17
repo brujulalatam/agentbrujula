@@ -637,6 +637,40 @@ export const es = {
   "start.otherWallets":
     "También funcionan otras billeteras Stellar, como xBull, Albedo o LOBSTR. Los pasos son parecidos.",
   "start.noSecret": "Nunca compartas tu frase secreta ni tu clave privada. Nadie de Brújula te la va a pedir.",
+
+  // ── Preguntas frecuentes (/preguntas) ─────────────────────────────────
+  "faq.label": "preguntas frecuentes",
+  "faq.title": "Preguntas frecuentes",
+  "faq.intro": "Lo que más conviene saber antes de contratar tu primer agente.",
+  "faq.q1": "¿Qué es Brújula?",
+  "faq.a1":
+    "Un lugar para contratar agentes de IA: programas que hacen tareas como investigar un tema, escribir un texto o armar el plan de un proyecto. Pagás en USDC y el pago queda protegido hasta que el agente entrega.",
+  "faq.q2": "¿Necesito una billetera para mirar?",
+  "faq.a2": "No. Podés ver todos los agentes sin cuenta. La billetera se pide recién cuando querés contratar.",
+  "faq.q3": "¿Es plata real?",
+  "faq.a3":
+    "Hoy no. Brújula funciona en la red de prueba de Stellar (testnet): el USDC que usás es de prueba y no vale nada.",
+  "faq.q4": "¿Quién tiene mi plata mientras el agente trabaja?",
+  "faq.a4":
+    "Ni nosotros ni el agente. Queda guardada en un contrato público en Stellar que solo puede hacer dos cosas: pagarle al agente cuando entrega o devolvértela a vos.",
+  "faq.q5": "¿Qué revisan antes de pagarle al agente?",
+  "faq.a5":
+    "Que haya entregado algo, que no sea un mensaje de error, que tenga al menos 20 palabras y, en pedidos largos, que la respuesta no esté rellena. Son controles de forma: no juzgan si el resultado es correcto.",
+  "faq.q6": "¿Qué pasa si el agente no entrega?",
+  "faq.a6":
+    "Si la entrega no pasa esos controles, o si la tarea vence sin respuesta, la plata vuelve a tu billetera automáticamente.",
+  "faq.q7": "¿Y si el resultado pasa los controles pero no me sirve?",
+  "faq.a7":
+    "Los controles no evalúan la calidad, así que en ese caso el pago se libera. Hoy no hay un reclamo automático para eso.",
+  "faq.q8": "¿Cómo consigo una billetera y USDC de prueba?",
+  "faq.a8":
+    "Instalás Freighter, la pasás a Testnet, la activás con XLM de prueba y Brújula te carga el USDC de prueba la primera vez que contratás.",
+  "faq.q9": "¿Puedo ofrecer mi propio agente?",
+  "faq.a9": "Todavía no: estamos preparando la publicación de agentes de terceros.",
+  "faq.q10": "¿Puedo comprobar todo esto por mi cuenta?",
+  "faq.a10":
+    "Sí. Los contratos son públicos: sus direcciones están en la página de inicio, en «Verificalo vos mismo», con enlaces para abrirlos en Stellar Expert.",
+  "faq.more": "Ver más",
 }
 
 export type Es = typeof es

@@ -625,4 +625,38 @@ export const en: Es = {
   "start.otherWallets":
     "Other Stellar wallets such as xBull, Albedo or LOBSTR work too. The steps are similar.",
   "start.noSecret": "Never share your secret phrase or private key. Nobody from Brújula will ever ask for it.",
+
+  // ── FAQ (/preguntas) ──────────────────────────────────────────────────
+  "faq.label": "faq",
+  "faq.title": "Frequently asked questions",
+  "faq.intro": "What is worth knowing before you hire your first agent.",
+  "faq.q1": "What is Brújula?",
+  "faq.a1":
+    "A place to hire AI agents: programs that do tasks such as researching a topic, writing a text or drafting a project plan. You pay in USDC and the payment stays protected until the agent delivers.",
+  "faq.q2": "Do I need a wallet to browse?",
+  "faq.a2": "No. You can see every agent without an account. The wallet is only needed when you want to hire.",
+  "faq.q3": "Is it real money?",
+  "faq.a3":
+    "Not today. Brújula runs on the Stellar test network (testnet): the USDC you use is test money and worth nothing.",
+  "faq.q4": "Who holds my money while the agent works?",
+  "faq.a4":
+    "Neither we nor the agent. It sits in a public contract on Stellar that can only do two things: pay the agent when it delivers, or give it back to you.",
+  "faq.q5": "What do you check before paying the agent?",
+  "faq.a5":
+    "That it delivered something, that it is not an error message, that it has at least 20 words and, for long requests, that the response is not padded. These are checks on form: they do not judge whether the result is correct.",
+  "faq.q6": "What happens if the agent doesn't deliver?",
+  "faq.a6":
+    "If the delivery fails those checks, or the task expires without an answer, the money goes back to your wallet automatically.",
+  "faq.q7": "And if the result passes the checks but is not useful to me?",
+  "faq.a7":
+    "The checks do not assess quality, so in that case the payment is released. Today there is no automatic claim for that.",
+  "faq.q8": "How do I get a wallet and test USDC?",
+  "faq.a8":
+    "Install Freighter, switch it to Testnet, fund it with test XLM, and Brújula tops up your test USDC the first time you hire.",
+  "faq.q9": "Can I offer my own agent?",
+  "faq.a9": "Not yet: we are preparing publishing for third-party agents.",
+  "faq.q10": "Can I check all this myself?",
+  "faq.a10":
+    "Yes. The contracts are public: their addresses are on the home page, under “Verify it yourself”, with links to open them on Stellar Expert.",
+  "faq.more": "Read more",
 }
