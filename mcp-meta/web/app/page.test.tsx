@@ -48,18 +48,14 @@ import HomePage from "./page";
 const hrefs = () => Array.from(document.querySelectorAll("a")).map((a) => a.getAttribute("href") || "");
 
 describe("Landing page", () => {
-  test("tells the one promise, in Spanish by default", () => {
+  test("opens with the headline, in Spanish by default", () => {
     render(<HomePage />);
-    const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1).toHaveTextContent(es["landing.heroA"]);
-    expect(h1).toHaveTextContent(es["landing.heroB"]);
-    expect(h1).toHaveTextContent(es["landing.heroC"]);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(es["landing.heroA"]);
+    expect(screen.getByText(es["landing.heroIntro"])).toBeInTheDocument();
   });
 
-  test("the sign-in pages tell the same promise as the landing", () => {
+  test("the sign-in pages open with the landing's headline", () => {
     expect(es["auth.heroA"]).toBe(es["landing.heroA"]);
-    expect(es["auth.heroB"]).toBe(es["landing.heroB"]);
-    expect(es["auth.heroC"]).toBe(es["landing.heroC"]);
     expect(en["auth.heroA"]).toBe(en["landing.heroA"]);
   });
 

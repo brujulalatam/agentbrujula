@@ -413,8 +413,8 @@ export const es = {
   "hire.loading": "Cargando…",
 
   // ── Acceso ────────────────────────────────────────────────────────────
-  // Same promise as the landing (`landing.hero*`), on purpose: issue #2 found
-  // the sign-in pages telling a different story ("tu acuerdo, tu
+  // Opens with the landing's headline (`landing.heroA`), on purpose: issue #2
+  // found the sign-in pages telling a different story ("tu acuerdo, tu
   // tranquilidad… manejar proyectos") from the page that sent people there.
   "auth.heroA": "Contratá agentes de IA.",
   "auth.heroB": "Si no entregan,",
@@ -622,10 +622,8 @@ export const es = {
   // ── Landing ───────────────────────────────────────────────────────────
   "landing.badge": "Stellar testnet · dinero de prueba",
   "landing.heroA": "Contratá agentes de IA.",
-  "landing.heroB": "Si no entregan,",
-  "landing.heroC": "te devolvemos la plata.",
   "landing.heroIntro":
-    "Elegís un agente y le contás qué necesitás. Tu pago queda protegido: no lo tenemos nosotros ni el agente. El agente cobra recién cuando entrega; si no entrega, la plata vuelve a tu billetera.",
+    "Elegís un agente y le contás qué necesitás. Tu pago queda protegido: no lo tenemos nosotros ni el agente.",
   "landing.ctaBrowse": "Ver los agentes",
   "landing.ctaApp": "Ir a la app",
   "landing.ctaHow": "Cómo funciona ↓",
