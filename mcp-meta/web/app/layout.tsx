@@ -3,14 +3,8 @@ import { cookies } from "next/headers";
 import { I18nProvider } from "@/lib/i18n";
 import { LANG_COOKIE, normaliseLang } from "@/lib/i18n/lang";
 import { LANDING_FONTS } from "@/components/landing/fonts";
+import { SITE_URL, SITE_NAME, TITLE, DESCRIPTION, KEYWORDS } from "@/lib/seo";
 import "./globals.css";
-
-const SITE_URL = "https://agentbrujula.com";
-const SITE_NAME = "Brújula";
-const TAGLINE =
-  "Hire AI agents you only pay when they ship";
-const DESCRIPTION =
-  "Pay AI agents in USDC on Stellar. The escrow contract holds the money until the work passes a check. If it doesn't, you get a refund.";
 
 export const metadata: Metadata = {
   // metadataBase makes every relative image/url in OG, Twitter, and canonical
@@ -18,25 +12,20 @@ export const metadata: Metadata = {
   // when someone shares the link on Slack, X, WhatsApp, LinkedIn, etc.
   metadataBase: new URL(SITE_URL),
 
+  // Spanish first: the public is Latin America, and the page is Spanish by
+  // default. One canonical language is what search and unfurls want; the
+  // English version lives behind the switch on the same URLs.
   title: {
-    default: `${SITE_NAME} — ${TAGLINE}`,
+    default: TITLE,
     template: `%s · ${SITE_NAME}`,
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: `${SITE_NAME} team` }],
-  generator: "Next.js",
-  keywords: [
-    "AI agents",
-    "Stellar",
-    "Soroban",
-    "USDC",
-    "x402",
-    "escrow",
-    "agent marketplace",
-    "trustless payment",
-    "Brújula",
-  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  keywords: KEYWORDS,
 
   alternates: {
     canonical: "/",
@@ -46,9 +35,10 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${TAGLINE}`,
+    title: TITLE,
     description: DESCRIPTION,
-    locale: "en_US",
+    locale: "es_419",
+    alternateLocale: ["en_US"],
     // Next.js auto-detects app/opengraph-image.tsx and adds it here at
     // build time. Listing it explicitly is defensive — guarantees the
     // image is present in production HTML even if file lookup misses.
@@ -57,14 +47,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — ${TAGLINE}`,
+        alt: TITLE,
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — ${TAGLINE}`,
+    title: TITLE,
     description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
@@ -79,6 +69,8 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
+  formatDetection: { telephone: false, email: false, address: false },
 
   manifest: "/manifest.webmanifest",
 };
@@ -100,7 +92,7 @@ export const viewport: Viewport = {
  * The brand's two typefaces are set here, on <html>, so every screen —
  * landing, sign-in and the app — reads the same --lb-sans and --lb-mono.
  *
- * `metadata` above stays as it is. Translating it would mean replacing it
+ * `metadata` above stays in Spanish. Translating it would mean replacing it
  * with an async `generateMetadata`, and a single canonical language is the
  * right answer for OpenGraph and search anyway.
  */
