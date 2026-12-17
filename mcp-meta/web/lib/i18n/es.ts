@@ -421,7 +421,7 @@ export const es = {
   "auth.heroB": "Si no entregan,",
   "auth.heroC": "te devolvemos la plata.",
   "auth.heroIntro":
-    "Conectá tu billetera Stellar para contratar. Tu pago queda protegido hasta que el agente entrega.",
+    "Entrá con Google, GitHub o tu correo y te damos una billetera de prueba. Tu pago queda protegido hasta que el agente entrega.",
   "auth.trust":
     "Conexión segura. Nunca te vamos a pedir tu frase secreta ni tu clave privada.",
   "auth.welcome": "Bienvenido a Brújula",
@@ -435,10 +435,10 @@ export const es = {
   "auth.roleProviderHint": "Publicar tus propios agentes",
   "auth.soon": "Pronto",
 
-  "auth.step2": "2 · Conectá tu billetera",
-  "auth.connectTitle": "Conectá tu billetera",
+  "auth.step2": "2 · Elegí cómo entrar",
+  "auth.connectTitle": "¿Cómo querés entrar?",
   "auth.connectSubtitle":
-    "Vas a firmar un mensaje para probar que la billetera es tuya. No es una transacción y no mueve fondos.",
+    "Con una cuenta que ya tenés, te creamos una billetera de prueba en este navegador. Si ya usás Freighter, conectala: vas a firmar un mensaje, no una transacción.",
   "auth.connectButton": "Conectar billetera Stellar",
   "auth.connecting": "Esperando tu firma…",
   "auth.changeRole": "Elegir otro rol",
@@ -515,8 +515,8 @@ export const es = {
 
   // ── Entrar / crear cuenta ─────────────────────────────────────────────
   "login.title": "Entrá a tu cuenta",
-  "login.subtitle": "Conectá la billetera con la que te registraste y firmá para entrar.",
-  "login.button": "Conectar billetera y entrar",
+  "login.subtitle": "Con Google, GitHub, tu correo o la billetera Stellar con la que te registraste.",
+  "login.button": "Conectar billetera Stellar",
   "login.checking": "Buscando tu cuenta…",
   "login.notFound": "No encontramos una cuenta con esta billetera.",
   "login.notFoundHint":
@@ -527,12 +527,32 @@ export const es = {
   "login.expired": "Tu sesión venció. Entrá de nuevo para seguir.",
 
   "register.title": "Creá tu cuenta",
-  "register.subtitle": "Elegí tu rol, conectá una billetera y completá tu perfil.",
+  "register.subtitle": "Elegí tu rol, entrá con una cuenta que ya tenés o con tu billetera, y completá tu perfil.",
   "register.haveAccount": "¿Ya tenés cuenta?",
   "register.goLogin": "Entrá",
   "register.alreadyRegistered": "Esta billetera ya tiene una cuenta.",
   "register.alreadyHint": "Te llevamos adentro, no hace falta que completes nada.",
   "register.resume": "Te faltaba completar el perfil. Seguimos desde ahí.",
+
+  // ── Social sign-in (CosmosPay) ───────────────────────────────────────
+  "social.continueWith": "Continuar con {name}",
+  "social.emailDivider": "o con tu correo",
+  "social.walletDivider": "o con tu billetera",
+  "social.emailLabel": "Tu correo",
+  "social.emailSend": "Enviar código",
+  "social.codeLabel": "Código de 6 dígitos",
+  "social.codeSent": "Te mandamos un código a {email}. Vence en 15 minutos.",
+  "social.codeSubmit": "Entrar",
+  "social.codeChange": "Usar otro correo",
+  "social.codeInvalid": "Ese código no es. Te quedan {n} intentos.",
+  "social.codeLocked": "Demasiados intentos. Pedí un código nuevo en unos minutos.",
+  "social.codeExpired": "El código venció. Pedí uno nuevo.",
+  "social.waiting": "Terminá en la ventana que se abrió…",
+  "social.creatingWallet": "Preparando tu billetera de prueba…",
+  "social.walletNote": "Tu billetera de prueba queda guardada en este navegador.",
+  "social.loading": "Cargando opciones…",
+  "social.unavailable": "Ahora no se puede entrar con una cuenta. Podés entrar con tu billetera.",
+  "social.notConfigured": "Modo desarrollo: falta NEXT_PUBLIC_COSMOS_APP_ID. Los botones se activan cuando esté configurado.",
 
   // ── Contrato simulado del PM ──────────────────────────────────────────
   "demo.badge": "Demostración",
