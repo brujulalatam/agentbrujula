@@ -28,51 +28,49 @@ export function OfferView() {
   const { t, tl } = useI18n()
   return (
     <PublicPage label={t("offer.label")} title={t("offer.title")} intro={t("offer.intro")}>
-      <div
-        role="status"
-        style={{
-          border: "1px solid rgba(245, 158, 11, 0.35)",
-          background: "rgba(245, 158, 11, 0.06)",
-          borderRadius: 10,
-          padding: "14px 16px",
-          marginBottom: 36,
-        }}
-      >
-        <div style={{ fontSize: 13, fontWeight: 600, color: "var(--amber)", marginBottom: 4 }}>
+      <div role="status" className="mb-12 border border-dashed border-[var(--lb-ink)]/40 bg-white px-4 py-3.5">
+        <p className="lb-mono text-[11px] uppercase tracking-[0.14em]">
+          <span aria-hidden="true">□ </span>
           {t("offer.status")}
-        </div>
-        <p style={{ fontSize: 13, color: "var(--text)", lineHeight: 1.6, margin: 0 }}>{t("offer.statusBody")}</p>
+        </p>
+        <p className="mt-1.5 text-[14px] leading-[1.6] text-[var(--lb-ink)]/75">{t("offer.statusBody")}</p>
       </div>
 
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text)", margin: "0 0 14px" }}>{t("offer.gainTitle")}</h2>
-      <ul style={{ listStyle: "none", padding: 0, margin: "0 0 36px" }}>
-        {tl("offer.gainList").map((item) => (
-          <li key={item} style={{ display: "flex", gap: 10, fontSize: 14, color: "var(--muted)", lineHeight: 1.7, marginBottom: 6 }}>
-            <span style={{ color: "var(--accent)" }} aria-hidden="true">·</span>
+      <h2 className="mb-4 text-[22px] font-medium tracking-[-0.015em]">{t("offer.gainTitle")}</h2>
+      <ul className="mb-12 grid list-none border-y border-[var(--lb-ink)]/10 p-0">
+        {tl("offer.gainList").map((item, i) => (
+          <li
+            key={item}
+            className={"flex gap-3 py-3 text-[15px] leading-[1.6] text-[var(--lb-ink)]/70 " + (i ? "border-t border-[var(--lb-ink)]/10" : "")}
+          >
+            <span className="lb-mono text-[var(--lb-ink)]" aria-hidden="true">+</span>
             {item}
           </li>
         ))}
       </ul>
 
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text)", margin: "0 0 18px" }}>{t("offer.howTitle")}</h2>
-      <ol style={{ listStyle: "none", padding: 0, margin: "0 0 28px" }}>
+      <h2 className="mb-6 text-[22px] font-medium tracking-[-0.015em]">{t("offer.howTitle")}</h2>
+      <ol className="mb-10 list-none p-0">
         <Step num={1} title={t("offer.s1.title")} body={t("offer.s1.body")} />
         <Step num={2} title={t("offer.s2.title")} body={t("offer.s2.body")} />
         <Step num={3} title={t("offer.s3.title")} body={t("offer.s3.body")} />
       </ol>
 
-      <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: "0 0 8px" }}>{t("offer.devs")}</p>
+      <p className="mb-2 text-[14px] leading-[1.6] text-[var(--lb-ink)]/60">{t("offer.devs")}</p>
       <a
         href={MANIFESTS_URL}
         target="_blank"
         rel="noreferrer noopener"
-        style={{ fontSize: 13, color: "var(--accent)", textDecoration: "none", display: "inline-block", marginBottom: 32 }}
+        className="lb-mono mb-10 inline-block text-[12.5px] underline underline-offset-4 hover:no-underline"
       >
         {t("offer.examples")} ↗
       </a>
 
       <div>
-        <Link href="/agentes" className="btn-ghost" style={{ textDecoration: "none", display: "inline-block" }}>
+        <Link
+          href="/agentes"
+          className="lb-mono inline-flex h-12 items-center gap-2 border border-[var(--lb-ink)] px-6 text-[13px] hover:bg-[var(--lb-ink)] hover:text-white"
+        >
           {t("public.cta.agents")} →
         </Link>
       </div>

@@ -17,19 +17,19 @@ import { useI18n } from "@/lib/i18n"
 import { PublicPage, Step } from "@/components/public-frame"
 
 const EXTERNAL = { target: "_blank", rel: "noreferrer noopener" } as const
-const LINK = { fontSize: 13, color: "var(--accent)", textDecoration: "none", display: "inline-block", marginTop: 8 } as const
+const LINK = "lb-mono mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--lb-ink)] underline underline-offset-4 hover:no-underline"
 
 export function StartView() {
   const { t } = useI18n()
   return (
     <PublicPage label={t("start.label")} title={t("start.title")} intro={t("start.intro")}>
-      <ol style={{ listStyle: "none", padding: 0, margin: "0 0 28px" }}>
+      <ol className="mb-10 list-none p-0">
         <Step num={1} title={t("start.s1.title")} body={t("start.s1.body")}>
-          <a href="https://www.freighter.app" {...EXTERNAL} style={LINK}>freighter.app ↗</a>
+          <a href="https://www.freighter.app" {...EXTERNAL} className={LINK}>freighter.app ↗</a>
         </Step>
         <Step num={2} title={t("start.s2.title")} body={t("start.s2.body")} />
         <Step num={3} title={t("start.s3.title")} body={t("start.s3.body")}>
-          <a href="https://lab.stellar.org/account/fund" {...EXTERNAL} style={LINK}>
+          <a href="https://lab.stellar.org/account/fund" {...EXTERNAL} className={LINK}>
             Stellar Laboratory ↗
           </a>
         </Step>
@@ -37,27 +37,17 @@ export function StartView() {
         <Step num={5} title={t("start.s5.title")} body={t("start.s5.body")} />
       </ol>
 
-      <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: "0 0 18px" }}>
-        {t("start.otherWallets")}
-      </p>
+      <p className="mb-5 text-[14px] leading-[1.6] text-[var(--lb-ink)]/60">{t("start.otherWallets")}</p>
 
-      <div
-        role="note"
-        style={{
-          border: "1px solid rgba(245, 158, 11, 0.35)",
-          background: "rgba(245, 158, 11, 0.06)",
-          borderRadius: 10,
-          padding: "14px 16px",
-          fontSize: 13,
-          color: "var(--text)",
-          lineHeight: 1.6,
-          marginBottom: 32,
-        }}
-      >
+      <div role="note" className="mb-10 border border-[var(--lb-ink)] border-l-4 bg-white px-4 py-3.5 text-[14px] leading-[1.6]">
+        <span className="lb-mono mr-2 text-[11px] uppercase tracking-[0.14em]">■</span>
         {t("start.noSecret")}
       </div>
 
-      <Link href="/agentes" className="btn-primary" style={{ textDecoration: "none", display: "inline-block" }}>
+      <Link
+        href="/agentes"
+        className="lb-mono inline-flex h-12 items-center gap-2 bg-[var(--lb-ink)] px-6 text-[13px] text-white hover:opacity-90"
+      >
         {t("public.cta.agents")} →
       </Link>
     </PublicPage>
