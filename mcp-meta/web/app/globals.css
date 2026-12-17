@@ -401,8 +401,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
      tranquilidad." broke onto a fourth line. */
   container-type: inline-size;
 }
+/* Measured: the longest line of the current promise, "you get your money
+   back.", is 11.1 font-sizes wide, so 9cqw is the most that fits; 8.6 keeps
+   a margin. It was 12cqw while the lines were "Tu tranquilidad."-short. */
 .auth-intro h1 {
-  font-size: clamp(26px, 12cqw, 52px);
+  font-size: clamp(22px, 8.6cqw, 46px);
   font-weight: 700;
   letter-spacing: -1.8px;
   line-height: 1.08;

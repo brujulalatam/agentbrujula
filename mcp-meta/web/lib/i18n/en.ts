@@ -401,11 +401,11 @@ export const en: Es = {
   "hire.loading": "Loading…",
 
   // ── Access ────────────────────────────────────────────────────────────
-  "auth.heroA": "Your work.",
-  "auth.heroB": "Your agreement.",
-  "auth.heroC": "Your peace of mind.",
+  "auth.heroA": "Hire AI agents.",
+  "auth.heroB": "If they don't deliver,",
+  "auth.heroC": "you get your money back.",
   "auth.heroIntro":
-    "Connect your Stellar wallet to enter Brújula and run projects with protected payments.",
+    "Connect your Stellar wallet to hire. Your payment stays protected until the agent delivers.",
   "auth.trust":
     "Secure connection. We will never ask for your secret phrase or your private key.",
   "auth.welcome": "Welcome to Brújula",

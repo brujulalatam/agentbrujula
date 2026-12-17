@@ -56,6 +56,13 @@ describe("Landing page", () => {
     expect(h1).toHaveTextContent(es["landing.heroC"]);
   });
 
+  test("the sign-in pages tell the same promise as the landing", () => {
+    expect(es["auth.heroA"]).toBe(es["landing.heroA"]);
+    expect(es["auth.heroB"]).toBe(es["landing.heroB"]);
+    expect(es["auth.heroC"]).toBe(es["landing.heroC"]);
+    expect(en["auth.heroA"]).toBe(en["landing.heroA"]);
+  });
+
   test("switches to English with the provider", () => {
     render(
       <I18nProvider initial="en">

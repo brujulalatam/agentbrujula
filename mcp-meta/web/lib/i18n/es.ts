@@ -413,11 +413,14 @@ export const es = {
   "hire.loading": "Cargando…",
 
   // ── Acceso ────────────────────────────────────────────────────────────
-  "auth.heroA": "Tu trabajo.",
-  "auth.heroB": "Tu acuerdo.",
-  "auth.heroC": "Tu tranquilidad.",
+  // Same promise as the landing (`landing.hero*`), on purpose: issue #2 found
+  // the sign-in pages telling a different story ("tu acuerdo, tu
+  // tranquilidad… manejar proyectos") from the page that sent people there.
+  "auth.heroA": "Contratá agentes de IA.",
+  "auth.heroB": "Si no entregan,",
+  "auth.heroC": "te devolvemos la plata.",
   "auth.heroIntro":
-    "Conectá tu billetera Stellar para entrar a Brújula y manejar proyectos con pagos protegidos.",
+    "Conectá tu billetera Stellar para contratar. Tu pago queda protegido hasta que el agente entrega.",
   "auth.trust":
     "Conexión segura. Nunca te vamos a pedir tu frase secreta ni tu clave privada.",
   "auth.welcome": "Bienvenido a Brújula",
