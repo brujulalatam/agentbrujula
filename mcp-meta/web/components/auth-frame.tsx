@@ -1,19 +1,24 @@
 "use client"
 
 /**
- * The two-panel frame shared by /login and /register.
+ * The frame shared by /login and /register.
  *
- * Both doors look the same on the left — what Brújula is, and the sentence
- * about never asking for a secret phrase, which is the one that decides
- * whether someone connects a wallet to a site they just met. Only the right
- * panel differs, so only the right panel is a prop.
+ * The brand board, split: an ink panel on the left with the BRÚJULA
+ * lettering, the board's hairline arcs and the promise; the form on white on
+ * the right. On a phone the ink panel sits on top, short, the way the
+ * landing's hero does. Only the right panel differs between the two doors,
+ * so only the right panel is a prop.
  */
 
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { BrujulaWordmark } from "@/components/logo/BrujulaWordmark"
+import { BrandLines } from "@/components/logo/BrandLines"
 import { LangSwitch } from "@/components/lang-switch"
 import { useI18n } from "@/lib/i18n"
+
+const NETWORK =
+  (process.env.NEXT_PUBLIC_STELLAR_NETWORK || "TESTNET").toUpperCase() === "PUBLIC" ? "Mainnet" : "Testnet"
 
 export function AuthFrame({ children }: { children: ReactNode }) {
   const { t } = useI18n()
@@ -21,31 +26,45 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   return (
     <div className="auth-shell">
       <section className="auth-intro">
-        <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
-          <BrujulaWordmark height={26} />
-        </Link>
-        <div>
-          <h1>
-            {t("auth.heroA")}
-            <br />
-            {t("auth.heroB")}
-            <br />
-            {t("auth.heroC")}
-          </h1>
-          <p className="t-intro" style={{ marginTop: 18 }}>{t("auth.heroIntro")}</p>
+        <div className="hidden md:block" style={{ color: "rgba(255,255,255,.55)" }}>
+          <BrandLines corners="both" />
         </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+          <Link href="/" aria-label={t("common.home")} style={{ color: "#fff", textDecoration: "none" }}>
+            <BrujulaWordmark height={20} color="#fff" title="" />
+          </Link>
+          <span style={{ fontFamily: "var(--mono)", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--dim)" }}>
+            <span aria-hidden="true" style={{ color: "#fff" }}>■ </span>
+            {t("nav.networkLabel", { network: NETWORK })}
+          </span>
+        </div>
+
+        <div style={{ maxWidth: 520 }}>
+          <p className="section-label">
+            <span style={{ color: "#fff" }}>[ ]</span> {t("auth.welcome")}
+          </p>
+          <h1>
+            {t("auth.heroA")}{" "}
+            <span style={{ color: "var(--dim)" }}>
+              {t("auth.heroB")} {t("auth.heroC")}
+            </span>
+          </h1>
+          <p className="t-intro auth-intro-copy" style={{ marginTop: 18 }}>{t("auth.heroIntro")}</p>
+        </div>
+
         <div className="auth-trust">
-          <span aria-hidden="true" style={{ color: "var(--green)" }}>⛊</span>
+          <span aria-hidden="true" style={{ color: "#fff" }}>■</span>
           <span>{t("auth.trust")}</span>
         </div>
       </section>
 
       <section className="auth-panel">
-        {/* Inside the content column, not pinned to the panel's corner.
-            With the panel twice as wide as the intro, a switch floating at
-            the far edge reads as belonging to nothing. */}
         <div className="auth-panel-inner">
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 28 }}>
+            <Link href="/" className="back-action" style={{ margin: 0, textDecoration: "none" }}>
+              ← {t("common.home")}
+            </Link>
             <LangSwitch />
           </div>
           {children}

@@ -17,6 +17,7 @@ export const en: Es = {
   "common.copied": "Copied!",
   "common.details": "Show details",
   "common.hideDetails": "Hide details",
+  "common.home": "Home",
   "common.back": "Back",
   "common.expand": "Show",
   "common.collapse": "Hide",

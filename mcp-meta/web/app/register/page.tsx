@@ -131,7 +131,6 @@ export default function RegisterPage() {
 
       {step !== "checking" && step !== "already" && (
         <>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("register.title")}</h1>
           <p className="t-small" style={{ margin: "0 0 26px" }}>{t("register.subtitle")}</p>
         </>
@@ -194,7 +193,7 @@ export default function RegisterPage() {
             </button>
           )}
           {resumed && (
-            <p className="t-small" style={{ color: "var(--accent)", margin: "0 0 14px" }}>
+            <p className="t-small" style={{ color: "var(--text)", margin: "0 0 14px", borderLeft: "2px solid var(--text)", paddingLeft: 10 }}>
               {t("register.resume")}
             </p>
           )}
@@ -271,7 +270,6 @@ export default function RegisterPage() {
 
       {step === "already" && (
         <div>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("register.alreadyRegistered")}</h1>
           <p className="t-small" style={{ margin: "0 0 4px" }}>{t("register.alreadyHint")}</p>
           <div className="review-card">
@@ -295,7 +293,7 @@ export default function RegisterPage() {
       {step !== "checking" && step !== "already" && (
         <p className="t-small" style={{ marginTop: 22, textAlign: "center" }}>
           {t("register.haveAccount")}{" "}
-          <Link href="/login" style={{ color: "var(--accent)" }}>
+          <Link href="/login" style={{ color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
             {t("register.goLogin")}
           </Link>
         </p>

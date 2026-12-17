@@ -86,12 +86,14 @@ export default function LoginPage() {
 
       {view === "ready" && (
         <>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("login.title")}</h1>
           <p className="t-small" style={{ margin: "0 0 10px" }}>{t("login.subtitle")}</p>
 
           {expired && (
-            <p className="t-small" style={{ color: "var(--amber)", margin: "0 0 18px" }}>
+            <p
+              className="t-small"
+              style={{ color: "var(--text)", margin: "0 0 18px", borderLeft: "2px solid var(--text)", paddingLeft: 10 }}
+            >
               {t("login.expired")}
             </p>
           )}
@@ -114,7 +116,7 @@ export default function LoginPage() {
 
           <p className="t-small" style={{ marginTop: 22, textAlign: "center" }}>
             {t("login.firstTime")}{" "}
-            <Link href="/register" style={{ color: "var(--accent)" }}>
+            <Link href="/register" style={{ color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
               {t("login.goRegister")}
             </Link>
           </p>
@@ -123,7 +125,6 @@ export default function LoginPage() {
 
       {view === "no-account" && (
         <>
-          <div className="section-label" style={{ marginBottom: 8 }}>{t("auth.welcome")}</div>
           <h1 className="t-h2">{t("login.notFound")}</h1>
           <p className="t-small" style={{ margin: "0 0 18px" }}>{t("login.notFoundHint")}</p>
           <button

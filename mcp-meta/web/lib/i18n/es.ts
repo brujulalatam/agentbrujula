@@ -22,6 +22,7 @@ export const es = {
   "common.copied": "¡Copiado!",
   "common.details": "Ver detalles",
   "common.hideDetails": "Ocultar detalles",
+  "common.home": "Inicio",
   "common.back": "Volver",
   "common.expand": "Mostrar",
   "common.collapse": "Ocultar",
