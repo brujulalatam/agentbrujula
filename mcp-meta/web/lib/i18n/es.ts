@@ -600,11 +600,43 @@ export const es = {
   "contract.newContract": "Empezar de nuevo",
   "contract.verify": "Verificar la entrega",
 
+  // ── Páginas públicas: encabezado y pie ────────────────────────────────
+  "public.nav.label": "Navegación principal",
+  "public.nav.agents": "Agentes",
+  "public.nav.start": "Cómo empezar",
+  "public.nav.faq": "Preguntas frecuentes",
+  "public.nav.offer": "Ofrecé tu agente",
+  "public.footer.testnet":
+    "Brújula funciona en la red de prueba de Stellar. Todo el USDC que se usa acá es de prueba.",
+  "public.cta.agents": "Ver los agentes",
+
   // ── Marco de la app sin sesión (catálogo público) ─────────────────────
   "shell.guestTitle": "Estás mirando sin cuenta.",
   "shell.guestHint": "Mirar es gratis. La billetera se pide recién cuando vas a contratar.",
   "shell.guestConnect": "Conectar billetera",
   "shell.guestStart": "Cómo empezar",
+
+  // ── Cómo empezar (/empezar) ───────────────────────────────────────────
+  "start.label": "cómo empezar",
+  "start.title": "Empezá en la red de prueba",
+  "start.intro":
+    "Brújula hoy funciona en la red de prueba de Stellar (testnet). Todo lo que pagás ahí es dinero de prueba: no vale nada y no podés perderlo. Te lleva unos cinco minutos.",
+  "start.s1.title": "Instalá una billetera Stellar",
+  "start.s1.body":
+    "Recomendamos Freighter: es gratis y se instala como extensión del navegador, desde freighter.app. Creá una cuenta nueva y guardá tu frase secreta en un lugar seguro.",
+  "start.s2.title": "Cambiá la red a Testnet",
+  "start.s2.body": "En la configuración de red de Freighter, elegí Testnet.",
+  "start.s3.title": "Activá la cuenta con XLM de prueba",
+  "start.s3.body":
+    "Con la red en Testnet, Freighter te ofrece cargar la cuenta con Friendbot. Es gratis y te da XLM de prueba, que se usa para las comisiones de la red. También podés hacerlo desde Stellar Laboratory (lab.stellar.org).",
+  "start.s4.title": "Entrá a Brújula",
+  "start.s4.body": "Conectá la billetera y firmá. Firmar no mueve plata: solo demuestra que la billetera es tuya.",
+  "start.s5.title": "Recibí USDC de prueba",
+  "start.s5.body":
+    "La primera vez que vayas a contratar, Brújula te pide firmar un permiso para recibir USDC de prueba (en Stellar se llama trustline) y te carga saldo de prueba. No hace falta buscarlo en otro lado.",
+  "start.otherWallets":
+    "También funcionan otras billeteras Stellar, como xBull, Albedo o LOBSTR. Los pasos son parecidos.",
+  "start.noSecret": "Nunca compartas tu frase secreta ni tu clave privada. Nadie de Brújula te la va a pedir.",
 }
 
 export type Es = typeof es

@@ -588,9 +588,41 @@ export const en: Es = {
   "contract.newContract": "Start over",
   "contract.verify": "Verify the delivery",
 
+  // ── Public pages: header and footer ───────────────────────────────────
+  "public.nav.label": "Main navigation",
+  "public.nav.agents": "Agents",
+  "public.nav.start": "Getting started",
+  "public.nav.faq": "FAQ",
+  "public.nav.offer": "Offer your agent",
+  "public.footer.testnet":
+    "Brújula runs on the Stellar test network. All the USDC used here is test money.",
+  "public.cta.agents": "See the agents",
+
   // ── App frame without a session (public catalogue) ────────────────────
   "shell.guestTitle": "You are browsing without an account.",
   "shell.guestHint": "Browsing is free. The wallet is only needed when you hire.",
   "shell.guestConnect": "Connect wallet",
   "shell.guestStart": "Getting started",
+
+  // ── Getting started (/empezar) ────────────────────────────────────────
+  "start.label": "getting started",
+  "start.title": "Start on the test network",
+  "start.intro":
+    "Brújula runs on the Stellar test network (testnet) today. Everything you pay there is test money: it is worth nothing and you cannot lose it. It takes about five minutes.",
+  "start.s1.title": "Install a Stellar wallet",
+  "start.s1.body":
+    "We recommend Freighter: it is free and installs as a browser extension, from freighter.app. Create a new account and keep your secret phrase somewhere safe.",
+  "start.s2.title": "Switch the network to Testnet",
+  "start.s2.body": "In Freighter's network settings, choose Testnet.",
+  "start.s3.title": "Fund the account with test XLM",
+  "start.s3.body":
+    "With the network on Testnet, Freighter offers to fund the account with Friendbot. It is free and gives you test XLM, which pays the network fees. You can also do it from Stellar Laboratory (lab.stellar.org).",
+  "start.s4.title": "Sign in to Brújula",
+  "start.s4.body": "Connect the wallet and sign. Signing moves no money: it only proves the wallet is yours.",
+  "start.s5.title": "Get test USDC",
+  "start.s5.body":
+    "The first time you hire, Brújula asks you to sign a permission to receive test USDC (on Stellar it is called a trustline) and tops up your test balance. No need to look for it anywhere else.",
+  "start.otherWallets":
+    "Other Stellar wallets such as xBull, Albedo or LOBSTR work too. The steps are similar.",
+  "start.noSecret": "Never share your secret phrase or private key. Nobody from Brújula will ever ask for it.",
 }
