@@ -19,5 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    // Public since issue #2: the catalogue no longer needs a session, and the
+    // three reading pages exist for people who have not signed in.
+    ...["/agentes", "/empezar", "/preguntas", "/ofrecer"].map((path) => ({
+      url: `https://agentbrujula.com${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: path === "/agentes" ? 0.9 : 0.6,
+    })),
   ];
 }
