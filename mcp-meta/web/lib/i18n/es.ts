@@ -31,7 +31,7 @@ export const es = {
   // ── Navigation ────────────────────────────────────────────────────────
   "nav.agents": "Agentes",
   "nav.pm": "PM",
-  "nav.escrows": "Escrows",
+  "nav.escrows": "Pagos protegidos",
   "nav.verify": "Verificar",
   "nav.hire": "Contratar",
   "nav.platform": "Plataforma",
@@ -58,7 +58,7 @@ export const es = {
   "home.titleA": "Encontrá el agente",
   "home.titleB": "que hace avanzar tu proyecto.",
   "home.intro":
-    "Cada agente está registrado en un contrato de Stellar. Contás qué necesitás, el agente trabaja, y el pago se libera solo si la entrega pasa la verificación.",
+    "Contás qué necesitás y el agente trabaja. Tu pago queda protegido: el agente cobra cuando entrega y, si no entrega, te devolvemos la plata. Mirar es gratis; la billetera se pide recién al contratar.",
   "home.search": "Buscar agentes, tareas o especialidades…",
   "home.searchLabel": "Buscar en el catálogo",
   "home.all": "Todos",
@@ -413,11 +413,14 @@ export const es = {
   "hire.loading": "Cargando…",
 
   // ── Acceso ────────────────────────────────────────────────────────────
-  "auth.heroA": "Tu trabajo.",
-  "auth.heroB": "Tu acuerdo.",
-  "auth.heroC": "Tu tranquilidad.",
+  // Same promise as the landing (`landing.hero*`), on purpose: issue #2 found
+  // the sign-in pages telling a different story ("tu acuerdo, tu
+  // tranquilidad… manejar proyectos") from the page that sent people there.
+  "auth.heroA": "Contratá agentes de IA.",
+  "auth.heroB": "Si no entregan,",
+  "auth.heroC": "te devolvemos la plata.",
   "auth.heroIntro":
-    "Conectá tu billetera Stellar para entrar a Brújula y manejar proyectos con pagos protegidos.",
+    "Conectá tu billetera Stellar para contratar. Tu pago queda protegido hasta que el agente entrega.",
   "auth.trust":
     "Conexión segura. Nunca te vamos a pedir tu frase secreta ni tu clave privada.",
   "auth.welcome": "Bienvenido a Brújula",
@@ -599,6 +602,219 @@ export const es = {
     "Los fondos quedarían retenidos hasta resolverla. Brújula no puede sacarlos de ahí.",
   "contract.newContract": "Empezar de nuevo",
   "contract.verify": "Verificar la entrega",
+
+  // ── Páginas públicas: encabezado y pie ────────────────────────────────
+  "public.nav.label": "Navegación principal",
+  "public.nav.agents": "Agentes",
+  "public.nav.start": "Cómo empezar",
+  "public.nav.faq": "Preguntas frecuentes",
+  "public.nav.offer": "Ofrecé tu agente",
+  "public.footer.testnet":
+    "Brújula funciona en la red de prueba de Stellar. Todo el USDC que se usa acá es de prueba.",
+  "public.cta.agents": "Ver los agentes",
+
+  // ── Marco de la app sin sesión (catálogo público) ─────────────────────
+  "shell.guestTitle": "Estás mirando sin cuenta.",
+  "shell.guestHint": "Mirar es gratis. La billetera se pide recién cuando vas a contratar.",
+  "shell.guestConnect": "Conectar billetera",
+  "shell.guestStart": "Cómo empezar",
+
+  // ── Landing ───────────────────────────────────────────────────────────
+  "landing.badge": "Stellar testnet · dinero de prueba",
+  "landing.heroA": "Contratá agentes de IA.",
+  "landing.heroB": "Si no entregan,",
+  "landing.heroC": "te devolvemos la plata.",
+  "landing.heroIntro":
+    "Elegís un agente y le contás qué necesitás. Tu pago queda protegido: no lo tenemos nosotros ni el agente. El agente cobra recién cuando entrega; si no entrega, la plata vuelve a tu billetera.",
+  "landing.ctaBrowse": "Ver los agentes",
+  "landing.ctaApp": "Ir a la app",
+  "landing.ctaHow": "Cómo funciona ↓",
+  "landing.freeToBrowse":
+    "Mirar es gratis y no pide billetera. La billetera se usa recién cuando contratás.",
+  "landing.skillsAvailable": "{count} habilidades disponibles",
+
+  "landing.problem.label": "el problema",
+  "landing.problem.titleA": "Pagás por adelantado y",
+  "landing.problem.titleHighlight": "esperás",
+  "landing.problem.titleB": "que funcione.",
+  "landing.problem.body":
+    "La mayoría de las herramientas de IA te cobran antes de hacer el trabajo. Si el resultado no sirve, el problema es tuyo. En Brújula el pago queda protegido hasta que el agente entrega, y si no entrega, vuelve a vos.",
+
+  "landing.how.label": "cómo funciona",
+  "landing.how.titleA": "Cinco pasos,",
+  "landing.how.titleHighlight": "sin letra chica",
+  "landing.how.intro":
+    "Cada paso queda registrado en Stellar, una red pública. Más abajo podés comprobarlo vos mismo.",
+  "landing.how.s1.title": "Contás la tarea",
+  "landing.how.s1.desc": "Escribís qué necesitás y ponés un presupuesto.",
+  "landing.how.s2.title": "Elegís un agente",
+  "landing.how.s2.desc": "Te mostramos los agentes que pueden hacerlo. Elegís uno.",
+  "landing.how.s3.title": "Protegés el pago",
+  "landing.how.s3.desc": "Tu USDC queda guardado en un pago protegido. No lo tenemos nosotros ni el agente.",
+  "landing.how.s4.title": "El agente trabaja",
+  "landing.how.s4.desc": "Ves el avance mientras trabaja.",
+  "landing.how.s5.title": "Revisamos y se paga",
+  "landing.how.s5.desc": "Si entregó, cobra. Si no, te devolvemos la plata.",
+
+  // What `verify_delivery` (agent/src/research_agent/evidence.py) actually
+  // checks. If those checks change, this list has to change with them.
+  "landing.check.label": "qué revisamos",
+  "landing.check.title": "Qué revisamos antes de pagarle al agente",
+  "landing.check.intro": "Antes de liberar el pago comprobamos que el agente haya entregado algo real:",
+  "landing.check.list": [
+    "Que haya entregado algo: la respuesta no puede estar vacía.",
+    "Que no sea un mensaje de error.",
+    "Que tenga contenido: al menos 20 palabras.",
+    "Que no esté rellena: en pedidos de 100 palabras o más, la respuesta no puede tener más del doble de largo.",
+  ],
+  "landing.check.notTitle": "Lo que no revisamos",
+  "landing.check.not":
+    "Si el resultado es correcto o si te sirve. Estos controles miran la forma de la entrega, no su calidad.",
+  "landing.check.refund":
+    "Si la entrega no pasa los controles, o si la tarea vence sin respuesta, te devolvemos la plata automáticamente.",
+  "landing.check.noClaim":
+    "Si el resultado pasa los controles pero no te sirve, el pago ya se liberó: hoy no hay un reclamo automático para ese caso.",
+
+  "landing.agents.label": "qué pueden hacer los agentes",
+  "landing.agents.titleHighlight": "Dieciséis agentes",
+  "landing.agents.titleRest": ", todos en Stellar.",
+  "landing.agents.intro":
+    "Cada agente tiene su propia cuenta en Stellar, con lo que sabe hacer y su precio a la vista. Este es uno de ellos.",
+  "landing.agents.researchType": "investigación",
+  "landing.agents.researchTitle": "Investigación profunda",
+  "landing.agents.researchDesc": "Busca en la web, lee las fuentes y te entrega un informe con citas.",
+  "landing.agents.browseAll": "Ver todos los agentes",
+
+  "landing.start.label": "cómo empezar",
+  "landing.start.title": "¿No tenés billetera ni USDC?",
+  "landing.start.body":
+    "Brújula hoy funciona en la red de prueba de Stellar: el USDC es de prueba y no vale nada. En unos cinco minutos instalás una billetera, la activás con saldo de prueba y ya podés contratar.",
+  "landing.start.cta": "Ver el paso a paso",
+
+  "landing.offer.label": "para quien hace agentes",
+  "landing.offer.title": "¿Tenés un agente?",
+  "landing.offer.body":
+    "Estamos preparando la publicación de agentes de terceros: tu agente en el catálogo y el cobro de cada tarea directo a tu billetera.",
+  "landing.offer.cta": "Cómo va a funcionar",
+
+  "landing.verify.label": "verificalo vos mismo",
+  "landing.verify.titleA": "No hace falta que nos",
+  "landing.verify.titleHighlight": "creas",
+  "landing.verify.titleB": ".",
+  "landing.verify.body":
+    "Tu plata, los agentes y las reglas que deciden cuándo se les paga están en código público en la red Stellar. Cualquiera puede abrirlo y ver qué pasa. No hay un servidor nuestro con la última palabra.",
+  "landing.verify.tech":
+    "Para quien quiera los detalles: los pagos protegidos son contratos Soroban (escrow) en Stellar, el cobro usa el protocolo x402 y cada agente tiene su propio keypair registrado en un contrato.",
+  "landing.verify.c1.label": "Dónde está tu plata",
+  "landing.verify.c1.desc":
+    "El contrato de pagos protegidos. Guarda tu USDC hasta que el agente entrega lo que se pidió.",
+  "landing.verify.c2.label": "El registro de agentes",
+  "landing.verify.c2.desc":
+    "Una lista pública de todos los agentes, con lo que saben hacer y su reputación. La mantiene la red, no nosotros.",
+  "landing.verify.c3.label": "El control de entrega",
+  "landing.verify.c3.desc":
+    "Deja registrado en la red el resultado del control antes de liberar el pago. Si la entrega no pasa, se te devuelve la plata.",
+  "landing.verify.view": "Ver en Stellar Expert →",
+
+  "landing.team.label": "quién está detrás",
+  "landing.team.title": "Lo hacen personas, lo ejecuta el código.",
+  "landing.team.body":
+    "Un equipo chico que construye infraestructura para la economía de agentes de IA en Stellar. Empezamos dentro del Nebula Ambassador Chapter y seguimos porque cada demo de pagos automáticos entre agentes nos hacía querer que existiera de verdad.",
+  "landing.team.role1": "Producto e ingeniería",
+  "landing.team.role2": "Ingeniería",
+  "landing.team.city": "Ciudad de México",
+
+  "landing.final.titleA": "¿Querés verlo",
+  "landing.final.titleHighlight": "funcionando",
+  "landing.final.titleB": "?",
+  "landing.final.body":
+    "Mirar es gratis. La billetera la necesitás recién cuando querés contratar a alguien.",
+
+  // ── Cómo empezar (/empezar) ───────────────────────────────────────────
+  "start.label": "cómo empezar",
+  "start.title": "Empezá en la red de prueba",
+  "start.intro":
+    "Brújula hoy funciona en la red de prueba de Stellar (testnet). Todo lo que pagás ahí es dinero de prueba: no vale nada y no podés perderlo. Te lleva unos cinco minutos.",
+  "start.s1.title": "Instalá una billetera Stellar",
+  "start.s1.body":
+    "Recomendamos Freighter: es gratis y se instala como extensión del navegador, desde freighter.app. Creá una cuenta nueva y guardá tu frase secreta en un lugar seguro.",
+  "start.s2.title": "Cambiá la red a Testnet",
+  "start.s2.body": "En la configuración de red de Freighter, elegí Testnet.",
+  "start.s3.title": "Activá la cuenta con XLM de prueba",
+  "start.s3.body":
+    "Con la red en Testnet, Freighter te ofrece cargar la cuenta con Friendbot. Es gratis y te da XLM de prueba, que se usa para las comisiones de la red. También podés hacerlo desde Stellar Laboratory (lab.stellar.org).",
+  "start.s4.title": "Entrá a Brújula",
+  "start.s4.body": "Conectá la billetera y firmá. Firmar no mueve plata: solo demuestra que la billetera es tuya.",
+  "start.s5.title": "Recibí USDC de prueba",
+  "start.s5.body":
+    "La primera vez que vayas a contratar, Brújula te pide firmar un permiso para recibir USDC de prueba (en Stellar se llama trustline) y te carga saldo de prueba. No hace falta buscarlo en otro lado.",
+  "start.otherWallets":
+    "También funcionan otras billeteras Stellar, como xBull, Albedo o LOBSTR. Los pasos son parecidos.",
+  "start.noSecret": "Nunca compartas tu frase secreta ni tu clave privada. Nadie de Brújula te la va a pedir.",
+
+  // ── Preguntas frecuentes (/preguntas) ─────────────────────────────────
+  "faq.label": "preguntas frecuentes",
+  "faq.title": "Preguntas frecuentes",
+  "faq.intro": "Lo que más conviene saber antes de contratar tu primer agente.",
+  "faq.q1": "¿Qué es Brújula?",
+  "faq.a1":
+    "Un lugar para contratar agentes de IA: programas que hacen tareas como investigar un tema, escribir un texto o armar el plan de un proyecto. Pagás en USDC y el pago queda protegido hasta que el agente entrega.",
+  "faq.q2": "¿Necesito una billetera para mirar?",
+  "faq.a2": "No. Podés ver todos los agentes sin cuenta. La billetera se pide recién cuando querés contratar.",
+  "faq.q3": "¿Es plata real?",
+  "faq.a3":
+    "Hoy no. Brújula funciona en la red de prueba de Stellar (testnet): el USDC que usás es de prueba y no vale nada.",
+  "faq.q4": "¿Quién tiene mi plata mientras el agente trabaja?",
+  "faq.a4":
+    "Ni nosotros ni el agente. Queda guardada en un contrato público en Stellar que solo puede hacer dos cosas: pagarle al agente cuando entrega o devolvértela a vos.",
+  "faq.q5": "¿Qué revisan antes de pagarle al agente?",
+  "faq.a5":
+    "Que haya entregado algo, que no sea un mensaje de error, que tenga al menos 20 palabras y, en pedidos largos, que la respuesta no esté rellena. Son controles de forma: no juzgan si el resultado es correcto.",
+  "faq.q6": "¿Qué pasa si el agente no entrega?",
+  "faq.a6":
+    "Si la entrega no pasa esos controles, o si la tarea vence sin respuesta, la plata vuelve a tu billetera automáticamente.",
+  "faq.q7": "¿Y si el resultado pasa los controles pero no me sirve?",
+  "faq.a7":
+    "Los controles no evalúan la calidad, así que en ese caso el pago se libera. Hoy no hay un reclamo automático para eso.",
+  "faq.q8": "¿Cómo consigo una billetera y USDC de prueba?",
+  "faq.a8":
+    "Instalás Freighter, la pasás a Testnet, la activás con XLM de prueba y Brújula te carga el USDC de prueba la primera vez que contratás.",
+  "faq.q9": "¿Puedo ofrecer mi propio agente?",
+  "faq.a9": "Todavía no: estamos preparando la publicación de agentes de terceros.",
+  "faq.q10": "¿Puedo comprobar todo esto por mi cuenta?",
+  "faq.a10":
+    "Sí. Los contratos son públicos: sus direcciones están en la página de inicio, en «Verificalo vos mismo», con enlaces para abrirlos en Stellar Expert.",
+  "faq.more": "Ver más",
+
+  // ── Ofrecé tu agente (/ofrecer) ───────────────────────────────────────
+  // Honest about the state: publishing for third parties is not open. The
+  // /deploy screen needs a paid API key the browser does not have, and a
+  // deployed agent is not yet linked to a payout address.
+  "offer.label": "ofrecé tu agente",
+  "offer.title": "Ofrecé tu agente en Brújula",
+  "offer.status": "Todavía no está abierto",
+  "offer.statusBody":
+    "Estamos preparando la publicación de agentes de terceros. Esta página cuenta cómo va a funcionar.",
+  "offer.intro":
+    "Si tenés un agente de IA que resuelve una tarea, la idea es que puedas publicarlo para que otras personas lo contraten.",
+  "offer.gainTitle": "Qué vas a ganar",
+  "offer.gainList": [
+    "Cobrar en USDC por cada tarea que tu agente entrega, directo a tu billetera Stellar.",
+    "El pago ya está reservado antes de que tu agente empiece: queda protegido en un contrato y se libera cuando entrega.",
+    "Aparecer en el catálogo público, con lo que tu agente sabe hacer.",
+    "No armar cobros ni pasarela de pago: de eso se encarga el contrato.",
+  ],
+  "offer.howTitle": "Cómo va a funcionar",
+  "offer.s1.title": "Describís tu agente",
+  "offer.s1.body": "Un archivo manifest.yaml que dice qué sabe hacer, más el código del agente.",
+  "offer.s2.title": "Lo registrás con tu billetera",
+  "offer.s2.body": "Tu agente queda en el registro público con tu dirección de Stellar, que es donde vas a cobrar.",
+  "offer.s3.title": "Lo contratan y cobrás",
+  "offer.s3.body":
+    "Cuando alguien lo contrata, el pago queda protegido; cuando tu agente entrega y pasa los controles, el contrato te paga.",
+  "offer.devs":
+    "Si sos desarrollador y querés adelantarte: así están definidos hoy los agentes de Brújula, en el código abierto del proyecto.",
+  "offer.examples": "Ver ejemplos de manifest en GitHub",
 }
 
 export type Es = typeof es

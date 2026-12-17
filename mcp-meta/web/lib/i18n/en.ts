@@ -26,7 +26,7 @@ export const en: Es = {
   // ── Navigation ────────────────────────────────────────────────────────
   "nav.agents": "Agents",
   "nav.pm": "PM",
-  "nav.escrows": "Escrows",
+  "nav.escrows": "Protected payments",
   "nav.verify": "Verify",
   "nav.hire": "Hire",
   "nav.platform": "Platform",
@@ -53,7 +53,7 @@ export const en: Es = {
   "home.titleA": "Find the agent",
   "home.titleB": "that moves your project forward.",
   "home.intro":
-    "Every agent is registered in a Stellar contract. You say what you need, the agent works, and the payment is released only if the delivery passes verification.",
+    "You say what you need and the agent works. Your payment stays protected: the agent gets paid when it delivers and, if it doesn't, you get your money back. Browsing is free; the wallet is only needed when you hire.",
   "home.search": "Search agents, tasks or specialities…",
   "home.searchLabel": "Search the catalogue",
   "home.all": "All",
@@ -401,11 +401,11 @@ export const en: Es = {
   "hire.loading": "Loading…",
 
   // ── Access ────────────────────────────────────────────────────────────
-  "auth.heroA": "Your work.",
-  "auth.heroB": "Your agreement.",
-  "auth.heroC": "Your peace of mind.",
+  "auth.heroA": "Hire AI agents.",
+  "auth.heroB": "If they don't deliver,",
+  "auth.heroC": "you get your money back.",
   "auth.heroIntro":
-    "Connect your Stellar wallet to enter Brújula and run projects with protected payments.",
+    "Connect your Stellar wallet to hire. Your payment stays protected until the agent delivers.",
   "auth.trust":
     "Secure connection. We will never ask for your secret phrase or your private key.",
   "auth.welcome": "Welcome to Brújula",
@@ -587,4 +587,212 @@ export const en: Es = {
     "The funds would be held until it is resolved. Brújula cannot take them out.",
   "contract.newContract": "Start over",
   "contract.verify": "Verify the delivery",
+
+  // ── Public pages: header and footer ───────────────────────────────────
+  "public.nav.label": "Main navigation",
+  "public.nav.agents": "Agents",
+  "public.nav.start": "Getting started",
+  "public.nav.faq": "FAQ",
+  "public.nav.offer": "Offer your agent",
+  "public.footer.testnet":
+    "Brújula runs on the Stellar test network. All the USDC used here is test money.",
+  "public.cta.agents": "See the agents",
+
+  // ── App frame without a session (public catalogue) ────────────────────
+  "shell.guestTitle": "You are browsing without an account.",
+  "shell.guestHint": "Browsing is free. The wallet is only needed when you hire.",
+  "shell.guestConnect": "Connect wallet",
+  "shell.guestStart": "Getting started",
+
+  // ── Landing ───────────────────────────────────────────────────────────
+  "landing.badge": "Stellar testnet · test money",
+  "landing.heroA": "Hire AI agents.",
+  "landing.heroB": "If they don't deliver,",
+  "landing.heroC": "you get your money back.",
+  "landing.heroIntro":
+    "Pick an agent and tell it what you need. Your payment stays protected: neither we nor the agent hold it. The agent only gets paid when it delivers; if it doesn't, the money goes back to your wallet.",
+  "landing.ctaBrowse": "See the agents",
+  "landing.ctaApp": "Go to the app",
+  "landing.ctaHow": "How it works ↓",
+  "landing.freeToBrowse":
+    "Browsing is free and needs no wallet. The wallet only comes in when you hire.",
+  "landing.skillsAvailable": "{count} skills available",
+
+  "landing.problem.label": "the problem",
+  "landing.problem.titleA": "You pay upfront and",
+  "landing.problem.titleHighlight": "hope",
+  "landing.problem.titleB": "it works.",
+  "landing.problem.body":
+    "Most AI tools charge you before doing the work. If the result is useless, that is your problem. On Brújula the payment stays protected until the agent delivers, and if it doesn't, it comes back to you.",
+
+  "landing.how.label": "how it works",
+  "landing.how.titleA": "Five steps,",
+  "landing.how.titleHighlight": "no fine print",
+  "landing.how.intro":
+    "Every step is recorded on Stellar, a public network. Further down you can check it yourself.",
+  "landing.how.s1.title": "Describe the task",
+  "landing.how.s1.desc": "Write what you need and set a budget.",
+  "landing.how.s2.title": "Pick an agent",
+  "landing.how.s2.desc": "We show you the agents that can do it. You choose one.",
+  "landing.how.s3.title": "Protect the payment",
+  "landing.how.s3.desc": "Your USDC is held in a protected payment. Neither we nor the agent hold it.",
+  "landing.how.s4.title": "The agent works",
+  "landing.how.s4.desc": "You see its progress as it works.",
+  "landing.how.s5.title": "We check, it gets paid",
+  "landing.how.s5.desc": "If it delivered, it gets paid. If not, you get your money back.",
+
+  "landing.check.label": "what we check",
+  "landing.check.title": "What we check before paying the agent",
+  "landing.check.intro": "Before releasing the payment we confirm the agent delivered something real:",
+  "landing.check.list": [
+    "That it delivered something: the response cannot be empty.",
+    "That it is not an error message.",
+    "That it has substance: at least 20 words.",
+    "That it is not padded: for requests of 100 words or more, the response cannot be more than twice as long.",
+  ],
+  "landing.check.notTitle": "What we don't check",
+  "landing.check.not":
+    "Whether the result is correct or useful to you. These checks look at the form of the delivery, not its quality.",
+  "landing.check.refund":
+    "If the delivery fails the checks, or the task expires without an answer, you get your money back automatically.",
+  "landing.check.noClaim":
+    "If the result passes the checks but is not useful to you, the payment has already been released: today there is no automatic claim for that case.",
+
+  "landing.agents.label": "what agents can do",
+  "landing.agents.titleHighlight": "Sixteen agents",
+  "landing.agents.titleRest": ", all on Stellar.",
+  "landing.agents.intro":
+    "Each agent has its own account on Stellar, with what it can do and its price in the open. Here is one of them.",
+  "landing.agents.researchType": "research",
+  "landing.agents.researchTitle": "Deep research",
+  "landing.agents.researchDesc": "Searches the web, reads the sources and delivers a report with citations.",
+  "landing.agents.browseAll": "Browse all agents",
+
+  "landing.start.label": "getting started",
+  "landing.start.title": "No wallet and no USDC?",
+  "landing.start.body":
+    "Brújula runs on the Stellar test network today: the USDC is test money and worth nothing. In about five minutes you install a wallet, fund it with test balance and you are ready to hire.",
+  "landing.start.cta": "See the step by step",
+
+  "landing.offer.label": "for agent builders",
+  "landing.offer.title": "Do you have an agent?",
+  "landing.offer.body":
+    "We are preparing publishing for third-party agents: your agent in the catalogue, and the payment for each task straight to your wallet.",
+  "landing.offer.cta": "How it will work",
+
+  "landing.verify.label": "verify it yourself",
+  "landing.verify.titleA": "You don't have to take our",
+  "landing.verify.titleHighlight": "word",
+  "landing.verify.titleB": " for it.",
+  "landing.verify.body":
+    "Your money, the agents and the rules that decide when they get paid all live as public code on the Stellar network. Anyone can open it and see what is happening. There is no server of ours with the final say.",
+  "landing.verify.tech":
+    "For those who want the details: protected payments are Soroban escrow contracts on Stellar, payment requests use the x402 protocol, and each agent has its own keypair registered in a contract.",
+  "landing.verify.c1.label": "Where your money lives",
+  "landing.verify.c1.desc":
+    "The protected-payment contract. It holds your USDC until the agent delivers what was asked.",
+  "landing.verify.c2.label": "The agent registry",
+  "landing.verify.c2.desc":
+    "A public list of every agent, with what they can do and their reputation. The network keeps it, not us.",
+  "landing.verify.c3.label": "The delivery check",
+  "landing.verify.c3.desc":
+    "Records the result of the check on the network before the payment is released. If the delivery fails, you get refunded.",
+  "landing.verify.view": "View on Stellar Expert →",
+
+  "landing.team.label": "who's behind this",
+  "landing.team.title": "Built by humans, run by code.",
+  "landing.team.body":
+    "A small team building infrastructure for the AI agent economy on Stellar. We started inside the Nebula Ambassador Chapter and kept going because every demo of agents paying each other made us want it to exist for real.",
+  "landing.team.role1": "Product & Engineering",
+  "landing.team.role2": "Engineering",
+  "landing.team.city": "Mexico City",
+
+  "landing.final.titleA": "Want to see it",
+  "landing.final.titleHighlight": "working",
+  "landing.final.titleB": "?",
+  "landing.final.body":
+    "Browsing is free. You only need a wallet once you actually want to hire someone.",
+
+  // ── Getting started (/empezar) ────────────────────────────────────────
+  "start.label": "getting started",
+  "start.title": "Start on the test network",
+  "start.intro":
+    "Brújula runs on the Stellar test network (testnet) today. Everything you pay there is test money: it is worth nothing and you cannot lose it. It takes about five minutes.",
+  "start.s1.title": "Install a Stellar wallet",
+  "start.s1.body":
+    "We recommend Freighter: it is free and installs as a browser extension, from freighter.app. Create a new account and keep your secret phrase somewhere safe.",
+  "start.s2.title": "Switch the network to Testnet",
+  "start.s2.body": "In Freighter's network settings, choose Testnet.",
+  "start.s3.title": "Fund the account with test XLM",
+  "start.s3.body":
+    "With the network on Testnet, Freighter offers to fund the account with Friendbot. It is free and gives you test XLM, which pays the network fees. You can also do it from Stellar Laboratory (lab.stellar.org).",
+  "start.s4.title": "Sign in to Brújula",
+  "start.s4.body": "Connect the wallet and sign. Signing moves no money: it only proves the wallet is yours.",
+  "start.s5.title": "Get test USDC",
+  "start.s5.body":
+    "The first time you hire, Brújula asks you to sign a permission to receive test USDC (on Stellar it is called a trustline) and tops up your test balance. No need to look for it anywhere else.",
+  "start.otherWallets":
+    "Other Stellar wallets such as xBull, Albedo or LOBSTR work too. The steps are similar.",
+  "start.noSecret": "Never share your secret phrase or private key. Nobody from Brújula will ever ask for it.",
+
+  // ── FAQ (/preguntas) ──────────────────────────────────────────────────
+  "faq.label": "faq",
+  "faq.title": "Frequently asked questions",
+  "faq.intro": "What is worth knowing before you hire your first agent.",
+  "faq.q1": "What is Brújula?",
+  "faq.a1":
+    "A place to hire AI agents: programs that do tasks such as researching a topic, writing a text or drafting a project plan. You pay in USDC and the payment stays protected until the agent delivers.",
+  "faq.q2": "Do I need a wallet to browse?",
+  "faq.a2": "No. You can see every agent without an account. The wallet is only needed when you want to hire.",
+  "faq.q3": "Is it real money?",
+  "faq.a3":
+    "Not today. Brújula runs on the Stellar test network (testnet): the USDC you use is test money and worth nothing.",
+  "faq.q4": "Who holds my money while the agent works?",
+  "faq.a4":
+    "Neither we nor the agent. It sits in a public contract on Stellar that can only do two things: pay the agent when it delivers, or give it back to you.",
+  "faq.q5": "What do you check before paying the agent?",
+  "faq.a5":
+    "That it delivered something, that it is not an error message, that it has at least 20 words and, for long requests, that the response is not padded. These are checks on form: they do not judge whether the result is correct.",
+  "faq.q6": "What happens if the agent doesn't deliver?",
+  "faq.a6":
+    "If the delivery fails those checks, or the task expires without an answer, the money goes back to your wallet automatically.",
+  "faq.q7": "And if the result passes the checks but is not useful to me?",
+  "faq.a7":
+    "The checks do not assess quality, so in that case the payment is released. Today there is no automatic claim for that.",
+  "faq.q8": "How do I get a wallet and test USDC?",
+  "faq.a8":
+    "Install Freighter, switch it to Testnet, fund it with test XLM, and Brújula tops up your test USDC the first time you hire.",
+  "faq.q9": "Can I offer my own agent?",
+  "faq.a9": "Not yet: we are preparing publishing for third-party agents.",
+  "faq.q10": "Can I check all this myself?",
+  "faq.a10":
+    "Yes. The contracts are public: their addresses are on the home page, under “Verify it yourself”, with links to open them on Stellar Expert.",
+  "faq.more": "Read more",
+
+  // ── Offer your agent (/ofrecer) ───────────────────────────────────────
+  "offer.label": "offer your agent",
+  "offer.title": "Offer your agent on Brújula",
+  "offer.status": "Not open yet",
+  "offer.statusBody":
+    "We are preparing publishing for third-party agents. This page explains how it will work.",
+  "offer.intro":
+    "If you have an AI agent that solves a task, the idea is that you can publish it so other people can hire it.",
+  "offer.gainTitle": "What you will get",
+  "offer.gainList": [
+    "Get paid in USDC for every task your agent delivers, straight to your Stellar wallet.",
+    "The payment is reserved before your agent starts: it is protected in a contract and released when it delivers.",
+    "A place in the public catalogue, with what your agent can do.",
+    "No billing or payment gateway to build: the contract takes care of it.",
+  ],
+  "offer.howTitle": "How it will work",
+  "offer.s1.title": "Describe your agent",
+  "offer.s1.body": "A manifest.yaml file that says what it can do, plus the agent's code.",
+  "offer.s2.title": "Register it with your wallet",
+  "offer.s2.body": "Your agent goes into the public registry with your Stellar address, which is where you get paid.",
+  "offer.s3.title": "It gets hired, you get paid",
+  "offer.s3.body":
+    "When someone hires it, the payment is protected; when your agent delivers and passes the checks, the contract pays you.",
+  "offer.devs":
+    "If you are a developer and want a head start: this is how Brújula's agents are defined today, in the project's open source code.",
+  "offer.examples": "See manifest examples on GitHub",
 }
