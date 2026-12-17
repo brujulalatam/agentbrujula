@@ -1,9 +1,26 @@
 /**
  * Stellar Wallet Kit — with localStorage persistence.
  * Wallet address persists across page loads. User explicitly disconnects.
+ *
+ * Two kinds of wallet sign through here:
+ *   - an extension (Freighter and the other Stellar Wallets Kit modules),
+ *   - the in-browser wallet that social sign-in creates (lib/local-wallet.ts).
+ * When the in-browser one is active it answers every call below, so the
+ * session challenge and the hire flow need no second code path.
  */
 
 import { STELLAR_NETWORK } from "./stellar-env";
+import {
+  deactivateLocalWallet,
+  getActiveLocalAddress,
+  signMessageLocal,
+  signTransactionLocal,
+} from "./local-wallet";
+
+const PASSPHRASE = {
+  PUBLIC: "Public Global Stellar Network ; September 2015",
+  TESTNET: "Test SDF Network ; September 2015",
+} as const;
 
 const STORAGE_KEY = "wallet_public_key";
 
@@ -27,13 +44,15 @@ async function ensureInit(): Promise<void> {
  */
 export function getSavedWallet(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(STORAGE_KEY);
+  return getActiveLocalAddress() ?? localStorage.getItem(STORAGE_KEY);
 }
 
 /**
  * Connect wallet via modal. Saves address to localStorage for persistence.
  */
 export async function connectWallet(): Promise<{ publicKey: string }> {
+  // Choosing an extension means the in-browser wallet stops answering.
+  deactivateLocalWallet();
   await ensureInit();
   const { StellarWalletsKit } = await import("@creit.tech/stellar-wallets-kit");
   const { address } = await StellarWalletsKit.authModal();
@@ -77,6 +96,9 @@ export async function assertWalletOnExpectedNetwork(): Promise<void> {
 }
 
 export async function signTransaction(xdr: string): Promise<string> {
+  if (getActiveLocalAddress()) {
+    return signTransactionLocal(xdr, STELLAR_NETWORK === "PUBLIC" ? PASSPHRASE.PUBLIC : PASSPHRASE.TESTNET);
+  }
   await ensureInit();
   await assertWalletOnExpectedNetwork();
   const { StellarWalletsKit, Networks } = await import("@creit.tech/stellar-wallets-kit");
@@ -100,6 +122,7 @@ export async function signTransaction(xdr: string): Promise<string> {
  * server accepts both.
  */
 export async function signMessage(message: string): Promise<string> {
+  if (getActiveLocalAddress()) return signMessageLocal(message);
   await ensureInit();
   await assertWalletOnExpectedNetwork();
   const { StellarWalletsKit, Networks } = await import("@creit.tech/stellar-wallets-kit");
@@ -113,6 +136,8 @@ export async function signMessage(message: string): Promise<string> {
 }
 
 export async function getPublicKey(): Promise<string> {
+  const local = getActiveLocalAddress();
+  if (local) return local;
   await ensureInit();
   const { StellarWalletsKit } = await import("@creit.tech/stellar-wallets-kit");
   const { address } = await StellarWalletsKit.getAddress();
@@ -123,6 +148,8 @@ export async function getPublicKey(): Promise<string> {
  * Disconnect wallet and clear persistence.
  */
 export async function disconnect(): Promise<void> {
+  // The in-browser key stays stored for next time; it just stops being used.
+  deactivateLocalWallet();
   const { StellarWalletsKit } = await import("@creit.tech/stellar-wallets-kit");
   await StellarWalletsKit.disconnect();
   localStorage.removeItem(STORAGE_KEY);
