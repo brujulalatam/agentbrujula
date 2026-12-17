@@ -31,7 +31,7 @@ export const es = {
   // ── Navigation ────────────────────────────────────────────────────────
   "nav.agents": "Agentes",
   "nav.pm": "PM",
-  "nav.escrows": "Escrows",
+  "nav.escrows": "Pagos protegidos",
   "nav.verify": "Verificar",
   "nav.hire": "Contratar",
   "nav.platform": "Plataforma",

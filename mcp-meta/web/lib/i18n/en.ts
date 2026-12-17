@@ -26,7 +26,7 @@ export const en: Es = {
   // ── Navigation ────────────────────────────────────────────────────────
   "nav.agents": "Agents",
   "nav.pm": "PM",
-  "nav.escrows": "Escrows",
+  "nav.escrows": "Protected payments",
   "nav.verify": "Verify",
   "nav.hire": "Hire",
   "nav.platform": "Platform",
