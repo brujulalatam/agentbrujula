@@ -1,0 +1,21 @@
+---
+/* A numbered step, for the two how-to pages: a square number, a hairline. */
+interface Props {
+  num: number;
+  title: string;
+  body: string;
+}
+
+const { num, title, body } = Astro.props;
+---
+
+<li class="grid grid-cols-[40px_1fr] gap-4 border-t border-[var(--lb-ink)]/10 py-6 first:border-t-0 first:pt-0">
+  <span aria-hidden="true" class="lb-mono grid size-10 place-items-center bg-[var(--lb-ink)] text-[13px] tabular-nums text-white">
+    {String(num).padStart(2, '0')}
+  </span>
+  <div>
+    <h2 class="text-[18px] font-medium leading-snug tracking-[-0.01em] text-[var(--lb-ink)]">{title}</h2>
+    <p class="mt-2 text-[15px] leading-[1.65] text-[var(--lb-ink)]/65">{body}</p>
+    <slot />
+  </div>
+</li>

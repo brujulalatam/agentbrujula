@@ -1,0 +1,67 @@
+---
+/**
+ * Frequently asked questions: the questions whose answers are facts about
+ * the system today. Answers about the check mirror the delivery verification
+ * of the research agent; if that changes, so must these.
+ */
+import PublicPage from '@/components/public/PublicPage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { translator, type Key } from '@/i18n';
+import { langStaticPaths, type Lang } from '@/i18n/lang';
+import { PAGE_META } from '@/i18n/pages';
+import { siteLink } from '@/lib/links';
+
+export const getStaticPaths = langStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const QUESTIONS: { q: Key; a: Key; more?: string }[] = [
+  { q: 'faq.q1', a: 'faq.a1' },
+  { q: 'faq.q2', a: 'faq.a2', more: '/agentes' },
+  { q: 'faq.q3', a: 'faq.a3', more: '/empezar' },
+  { q: 'faq.q4', a: 'faq.a4' },
+  { q: 'faq.q5', a: 'faq.a5', more: '/#que-revisamos' },
+  { q: 'faq.q6', a: 'faq.a6' },
+  { q: 'faq.q7', a: 'faq.a7' },
+  { q: 'faq.q8', a: 'faq.a8', more: '/empezar' },
+  { q: 'faq.q9', a: 'faq.a9', more: '/ofrecer' },
+  { q: 'faq.q10', a: 'faq.a10', more: '/#verificar' },
+];
+
+const { lang } = Astro.props;
+const { t } = translator(lang);
+const meta = PAGE_META.preguntas[lang];
+---
+
+<BaseLayout lang={lang} path="/preguntas" title={meta.title} description={meta.description}>
+  <PublicPage lang={lang} path="/preguntas" label={t('faq.label')} title={t('faq.title')} intro={t('faq.intro')}>
+    <div class="border-b border-[var(--lb-ink)]/10">
+      {
+        QUESTIONS.map(({ q, a, more }, i) => (
+          <details class="group border-t border-[var(--lb-ink)]/10" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <span class="lb-mono mt-1 w-7 shrink-0 text-[11px] tabular-nums text-[var(--lb-ink)]/40">{String(i + 1).padStart(2, '0')}</span>
+              <h2 class="flex-1 text-[17px] font-medium leading-snug tracking-[-0.01em]">{t(q)}</h2>
+              <span class="lb-mono mt-0.5 text-[16px] leading-none text-[var(--lb-ink)]/50 group-open:hidden" aria-hidden="true">
+                +
+              </span>
+              <span class="lb-mono mt-0.5 hidden text-[16px] leading-none text-[var(--lb-ink)]/50 group-open:inline" aria-hidden="true">
+                −
+              </span>
+            </summary>
+            <div class="pb-6 pl-11 pr-8">
+              <p class="text-[15px] leading-[1.7] text-[var(--lb-ink)]/70">{t(a)}</p>
+              {more && (
+                <a href={siteLink(more, lang)} class="lb-mono mt-3 inline-block text-[12.5px] underline underline-offset-4 hover:no-underline">
+                  {t('faq.more')} →
+                </a>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </PublicPage>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+/**
+ * Getting started on testnet: a wallet, the test network, test XLM, sign in
+ * and test USDC.
+ *
+ * Note what this does NOT tell people to do: get USDC from a public faucet.
+ * Brújula's test USDC is its own asset; the marketplace adds the trustline
+ * and mints it the first time someone hires.
+ */
+import PublicPage from '@/components/public/PublicPage.astro';
+import Step from '@/components/public/Step.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { translator } from '@/i18n';
+import { langStaticPaths, type Lang } from '@/i18n/lang';
+import { PAGE_META } from '@/i18n/pages';
+import { siteLink } from '@/lib/links';
+
+export const getStaticPaths = langStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t } = translator(lang);
+const meta = PAGE_META.empezar[lang];
+const LINK = 'lb-mono mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--lb-ink)] underline underline-offset-4 hover:no-underline';
+---
+
+<BaseLayout lang={lang} path="/empezar" title={meta.title} description={meta.description}>
+  <PublicPage lang={lang} path="/empezar" label={t('start.label')} title={t('start.title')} intro={t('start.intro')}>
+    <ol class="mb-10 list-none p-0">
+      <Step num={1} title={t('start.s1.title')} body={t('start.s1.body')}>
+        <a href="https://www.freighter.app" target="_blank" rel="noreferrer noopener" class={LINK}>freighter.app ↗</a>
+      </Step>
+      <Step num={2} title={t('start.s2.title')} body={t('start.s2.body')} />
+      <Step num={3} title={t('start.s3.title')} body={t('start.s3.body')}>
+        <a href="https://lab.stellar.org/account/fund" target="_blank" rel="noreferrer noopener" class={LINK}>Stellar Laboratory ↗</a>
+      </Step>
+      <Step num={4} title={t('start.s4.title')} body={t('start.s4.body')} />
+      <Step num={5} title={t('start.s5.title')} body={t('start.s5.body')} />
+    </ol>
+
+    <p class="mb-5 text-[14px] leading-[1.6] text-[var(--lb-ink)]/60">{t('start.otherWallets')}</p>
+
+    <div role="note" class="mb-10 border border-[var(--lb-ink)] border-l-4 bg-white px-4 py-3.5 text-[14px] leading-[1.6]">
+      <span class="lb-mono mr-2 text-[11px] uppercase tracking-[0.14em]">■</span>{t('start.noSecret')}
+    </div>
+
+    <a href={siteLink('/agentes', lang)} class="lb-mono inline-flex h-12 items-center gap-2 bg-[var(--lb-ink)] px-6 text-[13px] text-white hover:opacity-90">
+      {t('public.cta.agents')} →
+    </a>
+  </PublicPage>
+</BaseLayout>
