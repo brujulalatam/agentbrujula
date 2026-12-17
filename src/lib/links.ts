@@ -2,7 +2,7 @@
  * Where a link goes.
  *
  * This site serves a handful of public pages. Every other screen (the agent
- * catalogue, sign-in, sign-up, payment verification...)
+ * catalogue, sign-in, sign-up, payment verification, Lyzard's code review...)
  * lives on the dashboard, on its own origin. Links are written with the same
  * paths the single Next.js app used, and this module turns each into its
  * final URL, so a page never has to know which side of the split a path is on.
@@ -12,7 +12,7 @@ import { DASHBOARD_URL } from '@/config/env';
 import { localePath, type Lang } from '@/i18n/lang';
 
 /** The paths this site serves itself, in both languages. */
-export const LANDING_PATHS: readonly string[] = ['/', '/empezar', '/preguntas', '/ofrecer'];
+export const LANDING_PATHS: readonly string[] = ['/', '/empezar', '/preguntas', '/ofrecer', '/lyzard'];
 
 type Query = Record<string, string | number | null | undefined>;
 

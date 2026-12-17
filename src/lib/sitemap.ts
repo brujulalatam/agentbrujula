@@ -1,7 +1,7 @@
 /**
  * /sitemap.xml and /robots.txt: the public pages only.
  *
- * The landing and the three reading pages, each in Spanish
+ * The landing, the three reading pages and the Lyzard page, each in Spanish
  * and English with hreflang alternates. The catalogue and the sign-in pages
  * live on the dashboard's origin; a sitemap may only list URLs of its own
  * host, so they belong in the dashboard's sitemap.
@@ -17,6 +17,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
   { path: '/empezar', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/preguntas', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/ofrecer', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/lyzard', priority: 0.6, changeFrequency: 'monthly' },
 ];
 
 const escapeXml = (text: string): string =>

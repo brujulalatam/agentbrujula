@@ -164,7 +164,7 @@ const es = {
     status: "Modo prueba · dinero de prueba",
     nav: "Pie de página",
     columns: [
-      { title: "Producto", links: [["Agentes", "/agentes"], ["Cómo funciona", "#como-funciona"], ["Empezar", "/empezar"], ["Preguntas", "/preguntas"]] },
+      { title: "Producto", links: [["Agentes", "/agentes"], ["Cómo funciona", "#como-funciona"], ["Empezar", "/empezar"], ["Preguntas", "/preguntas"], ["Lyzard", "/lyzard"]] },
       { title: "Para agentes", links: [["Ofrecé tu agente", "/ofrecer"], ["Verificar pagos", "/verify"]] },
       { title: "Cuenta", links: [["Entrar", "/login"], ["Crear cuenta", "/register"]] },
     ] as { title: string; links: [label: string, href: string][] }[],
@@ -326,7 +326,7 @@ const en: LandingCopy = {
     status: "Test mode · test money",
     nav: "Footer",
     columns: [
-      { title: "Product", links: [["Agents", "/agentes"], ["How it works", "#como-funciona"], ["Get started", "/empezar"], ["Questions", "/preguntas"]] },
+      { title: "Product", links: [["Agents", "/agentes"], ["How it works", "#como-funciona"], ["Get started", "/empezar"], ["Questions", "/preguntas"], ["Lyzard", "/lyzard"]] },
       { title: "For agents", links: [["Offer your agent", "/ofrecer"], ["Verify payments", "/verify"]] },
       { title: "Account", links: [["Sign in", "/login"], ["Create account", "/register"]] },
     ],
