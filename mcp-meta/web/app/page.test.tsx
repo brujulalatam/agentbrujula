@@ -97,6 +97,17 @@ describe("Landing page", () => {
     }
   });
 
+  test("says what the check before payment looks at, and what it does not", () => {
+    render(<HomePage />);
+    const section = document.getElementById("que-revisamos") as HTMLElement;
+    expect(section).toBeTruthy();
+    for (const item of es["landing.check.list"]) {
+      expect(within(section).getByText(item)).toBeInTheDocument();
+    }
+    expect(within(section).getByText(es["landing.check.not"])).toBeInTheDocument();
+    expect(within(section).getByText(es["landing.check.refund"])).toBeInTheDocument();
+  });
+
   test("technical vocabulary stays out of the hero and lives in 'verify it yourself'", () => {
     render(<HomePage />);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section") as HTMLElement;

@@ -653,6 +653,25 @@ export const es = {
   "landing.how.s5.title": "Revisamos y se paga",
   "landing.how.s5.desc": "Si entregó, cobra. Si no, te devolvemos la plata.",
 
+  // What `verify_delivery` (agent/src/research_agent/evidence.py) actually
+  // checks. If those checks change, this list has to change with them.
+  "landing.check.label": "qué revisamos",
+  "landing.check.title": "Qué revisamos antes de pagarle al agente",
+  "landing.check.intro": "Antes de liberar el pago comprobamos que el agente haya entregado algo real:",
+  "landing.check.list": [
+    "Que haya entregado algo: la respuesta no puede estar vacía.",
+    "Que no sea un mensaje de error.",
+    "Que tenga contenido: al menos 20 palabras.",
+    "Que no esté rellena: en pedidos de 100 palabras o más, la respuesta no puede tener más del doble de largo.",
+  ],
+  "landing.check.notTitle": "Lo que no revisamos",
+  "landing.check.not":
+    "Si el resultado es correcto o si te sirve. Estos controles miran la forma de la entrega, no su calidad.",
+  "landing.check.refund":
+    "Si la entrega no pasa los controles, o si la tarea vence sin respuesta, te devolvemos la plata automáticamente.",
+  "landing.check.noClaim":
+    "Si el resultado pasa los controles pero no te sirve, el pago ya se liberó: hoy no hay un reclamo automático para ese caso.",
+
   "landing.agents.label": "qué pueden hacer los agentes",
   "landing.agents.titleHighlight": "Dieciséis agentes",
   "landing.agents.titleRest": ", todos en Stellar.",

@@ -86,7 +86,7 @@ const CARD = {
 } as const;
 
 export default function HomePage() {
-  const { t } = useI18n();
+  const { t, tl } = useI18n();
   const [signedIn, setSignedIn] = useState(false);
   const [skillCount, setSkillCount] = useState(0);
 
@@ -313,6 +313,37 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* WHAT WE CHECK — what the check before payment looks at, and what it
+            does not. Mirrors `verify_delivery` in
+            agent/src/research_agent/evidence.py. */}
+        <section id="que-revisamos" style={{ paddingTop: 88, paddingBottom: 88, scrollMarginTop: 80 }}>
+          <div className="section-label">{`// ${t("landing.check.label")}`}</div>
+          <h2 style={{ ...H2, marginBottom: 18 }}>{t("landing.check.title")}</h2>
+          <p style={{ ...BODY, marginBottom: 14 }}>{t("landing.check.intro")}</p>
+          <ul style={{ listStyle: "none", padding: 0, margin: "0 0 24px", maxWidth: 620 }}>
+            {tl("landing.check.list").map((item) => (
+              <li key={item} style={{ display: "flex", gap: 10, fontSize: 14, color: "var(--text)", lineHeight: 1.7 }}>
+                <span style={{ color: "var(--green)" }} aria-hidden="true">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div style={{ ...CARD, maxWidth: 620 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", marginBottom: 6 }}>
+              {t("landing.check.notTitle")}
+            </div>
+            <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: "0 0 10px" }}>
+              {t("landing.check.not")}
+            </p>
+            <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: "0 0 10px" }}>
+              {t("landing.check.refund")}
+            </p>
+            <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>
+              {t("landing.check.noClaim")}
+            </p>
           </div>
         </section>
 
