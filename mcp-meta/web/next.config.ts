@@ -7,6 +7,8 @@ const horizonUrl = process.env.NEXT_PUBLIC_HORIZON_URL || "https://horizon-testn
 // and a new test-network wallet is funded through Friendbot.
 const cosmosOrigin = new URL(process.env.NEXT_PUBLIC_COSMOS_API || "https://api.cosmospay.lat/cosmos-api").origin;
 const friendbotUrl = "https://friendbot.stellar.org";
+// La Bóveda (/boveda) reads and calls its contract through Soroban RPC.
+const sorobanRpcUrl = process.env.NEXT_PUBLIC_SOROBAN_RPC_URL || "https://soroban-testnet.stellar.org";
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -26,7 +28,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              `connect-src 'self' ${apiUrl} ${marketplaceUrl} ${horizonUrl} ${cosmosOrigin} ${friendbotUrl}`.trim(),
+              `connect-src 'self' ${apiUrl} ${marketplaceUrl} ${horizonUrl} ${cosmosOrigin} ${friendbotUrl} ${sorobanRpcUrl}`.trim(),
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               // Geist is self-hosted by next/font; these two stay for any
               // stylesheet that still pulls from Google Fonts.
