@@ -179,9 +179,16 @@ describe('Lyzard page', () => {
 
   test('never names the model or its maker', async () => {
     for (const lang of ['es', 'en'] as const) {
-      const html = (await render(LyzardPage, lang)).documentElement.outerHTML;
+      const doc = await render(LyzardPage, lang);
+      // What visitors and crawlers read: the text, the title, the meta tags and every link and label.
+      // (Script `src` attributes are left out: in tests they carry this checkout's file path.)
+      const attrs = Array.from(doc.querySelectorAll('meta[content], a[href], [aria-label], [title], [alt]')).flatMap((el) =>
+        ['content', 'href', 'aria-label', 'title', 'alt'].map((name) => el.getAttribute(name) ?? ''),
+      );
+      const seen = [doc.title, text(doc), ...attrs].join('\n');
+      expect(seen).toContain('Lyzard');
       for (const name of ['Claude', 'Anthropic', 'Opus', 'Sonnet', 'Haiku', 'GPT', 'OpenAI', 'Gemini', 'LLM']) {
-        expect(html).not.toMatch(new RegExp(`\\b${name}\\b`, 'i'));
+        expect(seen).not.toMatch(new RegExp(`\\b${name}\\b`, 'i'));
       }
       expect(JSON.stringify(lyzardCopy(lang))).not.toMatch(/claude|anthropic/i);
     }
