@@ -15,5 +15,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-menu]')) {
   };
 
   toggle.addEventListener('click', () => set(Boolean(panel.hidden)));
+  root.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || panel.hidden || event.defaultPrevented) return;
+    set(false);
+    toggle.focus();
+  });
   for (const link of panel.querySelectorAll('[data-menu-link]')) link.addEventListener('click', () => set(false));
 }
+
+export {};
