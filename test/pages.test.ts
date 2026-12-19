@@ -105,6 +105,25 @@ describe('landing page', () => {
     expect(doc.querySelectorAll('[data-composer="card"] [data-chip]')).toHaveLength(4);
   });
 
+  test.each(['es', 'en'] as const)('shows the delivery and cost before sign-in in %s', async (lang) => {
+    const doc = await render(Home, lang);
+    const { example, chips } = landingCopy(lang);
+    expect(doc.querySelector('a[href="#example"]')?.textContent).toContain(example.link);
+    const card = doc.querySelector('#example');
+    expect(card?.textContent).toContain(example.request);
+    expect(card?.querySelector('blockquote')?.textContent).toBe(example.result);
+    expect(card?.textContent).toContain(example.time);
+    expect(card?.textContent).toContain(example.note);
+    const values = Array.from(card!.querySelectorAll('dd'), (el) => el.textContent);
+    expect(values).toEqual(lang === 'es'
+      ? ['0,45 USDC', '0,35 USDC', '0,10 USDC']
+      : ['0.45 USDC', '0.35 USDC', '0.10 USDC']);
+    const link = new URL(card!.querySelector('a')!.getAttribute('href')!);
+    expect(link.origin + link.pathname).toBe(DASHBOARD + '/agentes');
+    expect(link.searchParams.get('prompt')).toBe(example.request);
+    expect(link.searchParams.get('chip')).toBe(chips.write);
+  });
+
   test('renders every step of how it works', async () => {
     const c = landingCopy('es');
     const body = text(await render(Home, 'es'));

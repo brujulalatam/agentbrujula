@@ -1,6 +1,7 @@
 ---
 /* [01] The six agents live in the catalogue today, by what they do, with
    filters that count and narrow the grid (from the 21st "Agent Roster"). */
+import DeliveryExample from '@/components/landing/DeliveryExample.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Label from '@/components/ui/Label.astro';
 import OrbitIcon from '@/components/landing/OrbitIcon.astro';
@@ -109,6 +110,7 @@ const catalogue = siteLink('/agentes', lang);
         ))
       }
     </ul>
+    <DeliveryExample lang={lang} />
   </div>
 </section>
 
