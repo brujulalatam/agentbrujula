@@ -28,10 +28,10 @@ const CONTRACTS = [
 
 /* Four facts, each a rule the contracts follow rather than a statistic. */
 const FACTS: { n?: number; suffix?: string; h: string; hi?: boolean }[] = [
-  { n: 0, h: 'h-[56px] md:h-[110px]' },
-  { n: 4, h: 'h-[84px] md:h-[170px]' },
-  { n: 100, suffix: '%', h: 'h-[112px] md:h-[230px]' },
-  { h: 'h-[140px] md:h-[290px]', hi: true },
+  { n: 0, h: 'h-[56px] md:h-[45px]' },
+  { n: 4, h: 'h-[84px] md:h-[76px]' },
+  { n: 100, suffix: '%', h: 'h-[112px] md:h-[107px]' },
+  { h: 'h-[140px] md:h-[138px]', hi: true },
 ];
 const contractLabel = (n: 1 | 2 | 3) => t(`landing.verify.c${n}.label`);
 const contractDesc = (n: 1 | 2 | 3) => t(`landing.verify.c${n}.desc`);
@@ -59,7 +59,7 @@ const contractDesc = (n: 1 | 2 | 3) => t(`landing.verify.c${n}.desc`);
                 <Px name="check" size={40} class="text-white" />
               ) : (
                 <>
-                  <span data-count-to={f.n}>0</span>
+                  <span data-count-to={f.n}>{f.n}</span>
                   {f.suffix}
                 </>
               )}

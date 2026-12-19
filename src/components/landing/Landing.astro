@@ -1,10 +1,6 @@
 ---
-/* The landing. Mobile first: a black panel with a dot globe, a terminal
-   prompt, chips, light cards and a bar pinned to the bottom; from md up a
-   framed grid with numbered sections, a light band with pixel seams and the
-   lettering set large. Brand black #00000B, white, the B, the BRÚJULA
-   lettering and the hairline arcs. Every corner is square. The copy lives,
-   in Spanish and English, in @/i18n/landing. */
+/* Mobile keeps its pinned composer. Desktop uses the card inside the hero. */
+import '@/styles/orbit.css';
 import Agents from '@/components/landing/Agents.astro';
 import Close from '@/components/landing/Close.astro';
 import ComposerBar from '@/components/landing/ComposerBar.astro';
@@ -26,7 +22,7 @@ const { lang } = Astro.props;
 const chips = chipsOf(landingCopy(lang));
 ---
 
-<div class="lb-root min-h-screen bg-[var(--lb-paper)] text-[var(--lb-ink)]" style="font-family:var(--lb-sans)">
+<div class="lb-root orbit-home min-h-screen bg-[var(--lb-paper)] text-[var(--lb-ink)]" style="font-family:var(--lb-sans)">
   <Hero lang={lang} chips={chips} />
   <Agents lang={lang} />
   <How lang={lang} />

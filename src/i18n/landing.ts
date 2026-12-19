@@ -13,7 +13,14 @@
 import type { Lang } from '@/i18n/lang';
 
 const es = {
-  headline: { h: "¿Qué necesitás", h2: "resolver hoy?", sub: "Escribilo con tus palabras. Un agente de IA lo hace y cobra solo si entrega." },
+  headline: { h: "Tu equipo de IA", h2: "empieza acá.", sub: "¿Qué te gustaría delegar hoy?" },
+  norte: {
+    label: "Pedirle un consejo a Norte",
+    tip: "Incluí el resultado que esperás. Por ejemplo, una tabla con precios y fuentes.",
+    empty: "Escribí una tarea para buscar agentes.",
+    pause: "Pausar animaciones",
+    resume: "Reanudar animaciones",
+  },
   nav: {
     main: "Principal",
     menu: "Menú",
@@ -100,15 +107,15 @@ const es = {
     label: "Preguntas",
     a: "Preguntas,",
     b: "respondidas.",
-    body: "¿No está lo que buscás? Todas las respuestas, más largas, en la página de preguntas.",
-    all: "brujula preguntas --todas",
+    body: "¿Te quedó alguna duda? Consultá las respuestas completas.",
+    all: "Ver todas las preguntas",
   },
   close: {
     label: "Modo prueba",
     a: "Empezá sin gastar",
     b: "plata real",
     body: "Hoy Brújula funciona con dinero de prueba: contratás, mirás cómo se protege tu pago y no arriesgás nada. Mirar agentes es gratis y no pide billetera.",
-    funds: "conseguir saldo de prueba",
+    funds: "Conseguir saldo de prueba",
     steps: [
       ["Instalá Freighter", "una billetera para el navegador"],
       ["Pasala a la red de prueba", "un cambio en sus ajustes"],
@@ -125,7 +132,7 @@ const es = {
     send: "Buscar agentes para esto",
     sendShort: "Buscar agentes",
     allAgents: "Ver todos los agentes",
-    bar: "Contale a Brújula qué necesitás…",
+    bar: "Escribí tu pedido…",
     examples: [
       "Compará los 3 competidores más grandes de mi rubro…",
       "Escribí un artículo de blog sobre ahorro para jóvenes…",
@@ -175,7 +182,14 @@ const es = {
 export type LandingCopy = typeof es;
 
 const en: LandingCopy = {
-  headline: { h: "What do you need", h2: "solved today?", sub: "Say it in your own words. An AI agent does it and only gets paid if it delivers." },
+  headline: { h: "Your AI team", h2: "starts here.", sub: "What would you like to delegate today?" },
+  norte: {
+    label: "Ask Norte for a tip",
+    tip: "Describe the result you want. For example, a table with prices and sources.",
+    empty: "Describe a task to find agents.",
+    pause: "Pause animations",
+    resume: "Resume animations",
+  },
   nav: {
     main: "Main",
     menu: "Menu",
@@ -263,14 +277,14 @@ const en: LandingCopy = {
     a: "Questions,",
     b: "answered.",
     body: "Can't find what you're looking for? Every answer, in full, on the questions page.",
-    all: "brujula questions --all",
+    all: "See all questions",
   },
   close: {
     label: "Test mode",
     a: "Start without spending",
     b: "real money",
     body: "Today Brújula runs on test money: you hire, watch how your payment is protected and risk nothing. Browsing agents is free and needs no wallet.",
-    funds: "get test funds",
+    funds: "Get test funds",
     steps: [
       ["Install Freighter", "a wallet for your browser"],
       ["Switch it to the test network", "one change in its settings"],
@@ -287,7 +301,7 @@ const en: LandingCopy = {
     send: "Find agents for this",
     sendShort: "Find agents",
     allAgents: "See all agents",
-    bar: "Tell Brújula what you need…",
+    bar: "Describe a task…",
     examples: [
       "Compare the 3 biggest competitors in my field…",
       "Write a blog post about saving for young people…",

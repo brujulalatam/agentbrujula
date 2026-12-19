@@ -1,0 +1,31 @@
+---
+/* The orbital paths and four-point guide stars echo the brand mark. */
+const stars = [[12,29,13],[26,16,8],[83,37,10],[92,15,6],[7,57,6],[73,9,6],[19,47,5],[94,64,13]];
+---
+<div class="sky" aria-hidden="true">
+  <div class="limb"></div>
+  {stars.map(([x,y,w]) => <i style={`left:${x}%;top:${y}%;width:${w}px`}></i>)}
+</div>
+<style>
+  .sky { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .limb {
+    position:absolute;
+    width:150%;
+    height:90%;
+    left:-25%;
+    top:67%;
+    border-radius:50%;
+    border-top:1px solid #bccfff;
+    background:linear-gradient(#24367099, #00000b 36%);
+    box-shadow:0 -2px 7px #829dff,0 -9px 34px #637aff99,0 -30px 100px #3b56cd8c,0 -60px 180px #5939ac45, inset 0 9px 26px #678cff45;
+    mask-image:linear-gradient(to right,black 28%,#0004 44% 56%,black 72%);
+  }
+  .limb::before,.limb::after {
+    content:""; position:absolute; inset:-5% 1%; border-radius:50%;
+    border-top:1px solid #c9dbff4a;
+    transform:rotate(-6deg);
+  }
+  .limb::after { transform:rotate(8deg); opacity:.52; }
+  i { position:absolute; aspect-ratio:1; background:#dee6ff; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+  @media(max-width:767px) { .limb { top:64%; height:54%; width:185%; left:-42.5%; } }
+</style>

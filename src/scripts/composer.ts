@@ -10,7 +10,9 @@ const reducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce
 
 function go(form: HTMLFormElement, prompt: string, chip?: string): void {
   const target = form.dataset.target;
-  if (target) location.assign(composerTarget(target, prompt, chip));
+  if (!target) return;
+  form.dispatchEvent(new Event('composer:open', { bubbles: true }));
+  location.assign(composerTarget(target, prompt, chip));
 }
 
 /* Types the examples into the placeholder, one after another, and erases
@@ -67,7 +69,7 @@ function setupCard(form: HTMLFormElement): void {
     const empty = input.value === '';
     placeholder.hidden = !empty;
     send.classList.toggle('opacity-70', input.value.length === 0);
-    const animate = empty && !focused && !reducedMotion();
+    const animate = empty && !focused && !reducedMotion() && !form.closest('[data-paused]');
     if (animate && !stop) stop = typeExamples(typed, examples);
     if (!animate && stop) {
       stop();
@@ -87,6 +89,7 @@ function setupCard(form: HTMLFormElement): void {
     render();
   });
   input.addEventListener('input', render);
+  form.addEventListener('composer:motion', render);
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -104,6 +107,7 @@ function setupCard(form: HTMLFormElement): void {
       form.classList.add('lb-nudge');
       window.setTimeout(() => form.classList.remove('lb-nudge'), 450);
       input.focus();
+      form.dispatchEvent(new Event('composer:empty', { bubbles: true }));
       return;
     }
     const chip = chips.find((c) => c.getAttribute('aria-checked') === 'true')?.dataset.chip;
