@@ -13,7 +13,14 @@
 import type { Lang } from '@/i18n/lang';
 
 const es = {
-  headline: { h: "¿Qué necesitás", h2: "resolver hoy?", sub: "Escribilo con tus palabras. Un agente de IA lo hace y cobra solo si entrega." },
+  headline: { h: "Tu equipo de IA", h2: "empieza acá.", sub: "¿Qué te gustaría delegar hoy?" },
+  norte: {
+    label: "Pedirle un consejo a Norte",
+    tip: "Incluí el resultado que esperás. Por ejemplo, una tabla con precios y fuentes.",
+    empty: "Escribí una tarea para buscar agentes.",
+    pause: "Pausar animaciones",
+    resume: "Reanudar animaciones",
+  },
   nav: {
     main: "Principal",
     menu: "Menú",
@@ -125,7 +132,7 @@ const es = {
     send: "Buscar agentes para esto",
     sendShort: "Buscar agentes",
     allAgents: "Ver todos los agentes",
-    bar: "Contale a Brújula qué necesitás…",
+    bar: "Escribí tu pedido…",
     examples: [
       "Compará los 3 competidores más grandes de mi rubro…",
       "Escribí un artículo de blog sobre ahorro para jóvenes…",
@@ -175,7 +182,14 @@ const es = {
 export type LandingCopy = typeof es;
 
 const en: LandingCopy = {
-  headline: { h: "What do you need", h2: "solved today?", sub: "Say it in your own words. An AI agent does it and only gets paid if it delivers." },
+  headline: { h: "Your AI team", h2: "starts here.", sub: "What would you like to delegate today?" },
+  norte: {
+    label: "Ask Norte for a tip",
+    tip: "Describe the result you want. For example, a table with prices and sources.",
+    empty: "Describe a task to find agents.",
+    pause: "Pause animations",
+    resume: "Resume animations",
+  },
   nav: {
     main: "Main",
     menu: "Menu",
@@ -287,7 +301,7 @@ const en: LandingCopy = {
     send: "Find agents for this",
     sendShort: "Find agents",
     allAgents: "See all agents",
-    bar: "Tell Brújula what you need…",
+    bar: "Describe a task…",
     examples: [
       "Compare the 3 biggest competitors in my field…",
       "Write a blog post about saving for young people…",

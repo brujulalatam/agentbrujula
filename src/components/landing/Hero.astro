@@ -1,13 +1,9 @@
 ---
-/* The first band: on phones a top bar with a menu, the globe, the prompt
-   and chips that open the catalogue; from md up the nav, the words with the
-   request box, the globe and the three promises. */
-import BrandLines from '@/components/logo/BrandLines.astro';
+import Horizon from '@/components/landing/Horizon.astro';
 import BrujulaMark from '@/components/logo/BrujulaMark.astro';
 import BrujulaWordmark from '@/components/logo/BrujulaWordmark.astro';
-import HalftoneGlobe from '@/components/ui/HalftoneGlobe.astro';
-import Noise from '@/components/ui/Noise.astro';
-import Px from '@/components/ui/Px.astro';
+import Norte from '@/components/landing/Norte.astro';
+import OrbitIcon from '@/components/landing/OrbitIcon.astro';
 import type { IconName } from '@/components/ui/icons';
 import ComposerCard from '@/components/landing/ComposerCard.astro';
 import Dark from '@/components/landing/Dark.astro';
@@ -42,9 +38,9 @@ const MENU: [string, string][] = [
 const PROMISES: IconName[] = ['lock', 'back', 'globe'];
 ---
 
-<Dark first>
-  {/* phones: the top bar */}
-  <div class="relative z-10 flex items-center justify-between gap-2 px-4 pt-4 md:hidden" data-menu>
+<Dark first class="launch">
+  {/* Compact navigation */}
+  <div class="relative z-10 flex items-center justify-between gap-2 px-4 pt-4 lg:hidden" data-menu>
     <button
       type="button"
       aria-label={c.nav.menu}
@@ -53,8 +49,8 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
       data-menu-toggle
       class="grid size-12 place-items-center border border-white/10 bg-white/[0.05] text-white"
     >
-      <span data-menu-icon="menu"><Px name="menu" size={14} /></span>
-      <span data-menu-icon="cross" hidden><Px name="cross" size={14} /></span>
+      <span data-menu-icon="menu"><OrbitIcon name="menu" size={18} /></span>
+      <span data-menu-icon="cross" hidden><OrbitIcon name="cross" size={18} /></span>
     </button>
     <a href={home} aria-label={c.nav.home} class="flex h-12 items-center gap-3 border border-white/10 bg-white/[0.05] pl-1.5 pr-4">
       <span class="grid size-9 place-items-center bg-white text-[var(--lb-ink)]">
@@ -69,7 +65,7 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
       </span>
     </a>
     <a href={account[1]} aria-label={account[0]} class="grid size-12 place-items-center border border-white/10 bg-white/[0.05] text-white">
-      <Px name="user" size={14} />
+      <OrbitIcon name="user" size={18} />
     </a>
     <nav id="lb-menu" aria-label={c.nav.menu} hidden data-menu-panel class="lb-in absolute inset-x-4 top-[72px] z-30 grid border border-white/12 bg-[var(--lb-card)]">
       {
@@ -79,7 +75,7 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
             data-menu-link
             class={'lb-mono flex h-12 items-center justify-between px-4 text-[13px] text-white/85 hover:bg-white/[0.06] ' + (i ? 'border-t border-white/[0.07]' : '')}
           >
-            {l} <Px name="right" size={10} class="text-white/35" />
+            {l} <OrbitIcon name="right" size={15} class="text-white/35" />
           </a>
         ))
       }
@@ -90,12 +86,13 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
     </nav>
   </div>
 
-  {/* md up: the nav */}
-  <nav aria-label={c.nav.main} class="relative z-10 hidden h-16 items-center justify-between gap-6 border-b border-white/[0.07] px-10 md:flex">
-    <a href={home} aria-label={c.nav.home} class="text-white">
-      <BrujulaWordmark height={24} title="" />
+  {/* Desktop navigation */}
+  <nav aria-label={c.nav.main} class="masthead relative z-10 mx-auto max-w-[1440px] hidden h-20 items-center justify-between gap-4 whitespace-nowrap px-6 xl:px-10 lg:flex">
+    <a href={home} aria-label={c.nav.home} class="flex items-center gap-4 text-white">
+      <BrujulaWordmark height={38} title="" />
+      <span class="hidden items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs text-[#c1ceff] xl:flex"><i class="size-1.5 rounded-full bg-[#b2c5ff]"></i>{c.nav.testMode}</span>
     </a>
-    <div class="lb-mono hidden items-center gap-7 text-[11px] uppercase tracking-[0.16em] text-white/55 lg:flex">
+    <div class="hidden items-center gap-4 xl:gap-7 text-[14px] text-white/75 lg:flex">
       <a href="#agentes" class="hover:text-white">{c.nav.agents}</a>
       <a href="#como-funciona" class="hover:text-white">{c.nav.how}</a>
       <a href="#preguntas" class="hover:text-white">{c.nav.faq}</a>
@@ -103,60 +100,52 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
     </div>
     <div class="flex items-center gap-2">
       <LangToggle lang={lang} path="/" class="mr-2" />
-      <a href={account[1]} class={BTN + ' h-9 px-3.5 text-[12px] text-white/70 hover:text-white'}>{account[0]}</a>
-      <a href={link('/agentes')} class={BTN_SOLID + ' h-9 px-4 text-[12px]'}>{c.nav.browse}</a>
+      <a href={account[1]} class={BTN + ' h-10 px-2 text-[14px] text-white/70 hover:text-white'}>{account[0]}</a>
+      <a href={link('/agentes')} class={BTN_SOLID + ' h-10 px-5 text-[14px]'}>{c.nav.browse} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
     </div>
   </nav>
 
-  <div class="relative grid md:min-h-[600px] md:grid-cols-12">
-    {/* the board's lines, kept off the words: top-left on phones, bottom-right from md up */}
-    <BrandLines corners="tl" class="text-white opacity-60 md:hidden" />
-    <BrandLines corners="br" class="hidden text-white opacity-60 md:block" />
-
-    {/* the globe */}
-    <div class="relative flex items-center justify-center px-6 pb-2 pt-6 md:col-span-5 md:order-2 md:border-l md:border-white/[0.07] md:p-10">
-      <Noise seed={3} lines={11} class="absolute left-3 top-6 md:left-8 md:top-10" />
-      <Noise seed={9} lines={11} class="absolute right-3 top-12 text-right md:right-8" />
-      <HalftoneGlobe class="relative w-[78%] max-w-[300px] text-white md:w-full md:max-w-[400px]" dots={24} />
-    </div>
-
-    {/* the words */}
-    <div class="relative px-5 pb-7 md:col-span-7 md:order-1 md:flex md:flex-col md:justify-end md:px-10 md:pb-12 md:pt-16">
-      <p class="lb-mono text-[13px] uppercase tracking-[0.08em] text-white/50">
-        &gt; {c.hero.hello}<span class="lb-caret">_</span>
-      </p>
-      <h1 class="lb-h1 mt-3 text-[33px] leading-[1.1] tracking-[-0.035em] md:mt-5 md:text-[60px] md:leading-[1.02]" style="text-wrap:balance">
-        {H.h} <span class="text-white/45 md:block">{H.h2}</span>
-      </h1>
-      <p class="mt-4 max-w-[520px] text-[15px] leading-[1.55] text-white/60 md:mt-6 md:text-[17px]">{H.sub}</p>
+  <div class="cosmos relative overflow-hidden text-center" data-cosmos>
+    <Horizon />
+    <div class="relative">
+      <Norte lang={lang} />
+      <h1>{H.h} <span>{H.h2}</span></h1>
+      <p role="status" data-norte-message data-tip={c.norte.tip} data-empty={c.norte.empty}>{H.sub}</p>
 
       {/* phones: chips that open the catalogue */}
-      <div class="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:hidden">
+      <div class="mx-auto mt-6 grid max-w-[330px] grid-cols-2 gap-2 md:hidden">
         {
           chips.map((chip) => (
             <a
               href={link('/agentes')}
-              class="lb-mono inline-flex h-11 shrink-0 items-center gap-2 border border-white/12 bg-white/[0.04] px-4 text-[13px] text-white/85"
+              class="lb-mono inline-flex h-11 justify-center shrink-0 items-center gap-2 border border-white/12 bg-white/[0.04] px-4 text-[13px] text-white/85"
             >
-              <Px name={chip.icon} size={12} /> {chip.label}
+              <OrbitIcon name={chip.icon} size={12} /> {chip.label}
             </a>
           ))
         }
       </div>
 
       {/* md up: the request box */}
-      <div class="mt-8 hidden max-w-[620px] md:block">
+      <div class="mx-auto mt-7 hidden max-w-[740px] text-left md:block">
         <ComposerCard lang={lang} chips={chips} />
       </div>
     </div>
+    <button type="button" data-motion aria-label={c.norte.pause} data-pause={c.norte.pause} data-resume={c.norte.resume}
+      class="absolute bottom-1 right-2 grid size-11 place-items-center text-white/70 hover:text-white">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M4 2h2v12H4zM10 2h2v12h-2z" />
+        <path d="M4 2l10 6-10 6z" />
+      </svg>
+    </button>
   </div>
 
   {/* md up: the three promises under the hero */}
-  <div class="lb-mono relative hidden grid-cols-3 border-t border-white/[0.07] text-[12px] text-white/55 md:grid">
+  <div class="promises relative mx-auto hidden max-w-[1140px] grid-cols-3 text-[14px] text-white/75 md:grid">
     {
       PROMISES.map((icon, i) => (
-        <p class={'flex items-center gap-3 px-10 py-5 ' + (i ? 'border-l border-white/[0.07]' : '')}>
-          <Px name={icon} size={13} class="shrink-0 text-white" /> {c.hero.promises[i]}
+        <p class="flex items-center gap-4 px-6 py-5">
+          <OrbitIcon name={icon} size={18} class="shrink-0 text-[#adbefb]" /> {c.hero.promises[i]}
         </p>
       ))
     }
@@ -165,4 +154,49 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
 
 <script>
   import '@/scripts/menu';
+  import '@/scripts/norte';
 </script>
+
+<style>
+  .cosmos {
+    --text: white;
+    padding: clamp(22px, 4svh, 56px) 20px clamp(36px, 7svh, 84px);
+    background: radial-gradient(ellipse 40% 30% at 50% 26%, #26397799, transparent);
+  }
+  .cosmos::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url('/norte-sky.svg') center / 660px 420px;
+    mask-image: linear-gradient(transparent,black 13% 72%,transparent);
+  }
+  h1 {
+    margin: 18px auto;
+    font: 530 clamp(54px, min(7.1vw, 10svh), 104px)/1.02 var(--lb-sans);
+    letter-spacing: -.064em;
+  }
+  h1 span {
+    display:block;
+    padding-bottom:.09em;
+    background: linear-gradient(102deg, #91aaff 22%, #e8edff 49%, #af9eff 78%);
+    background-clip:text;
+    color:transparent;
+  }
+  [data-norte-message] { color:#d6dcef; font-size:clamp(17px, 1.5vw, 21px); max-width: 680px; margin:auto; text-wrap:balance; }
+  .cosmos a { border-radius:2rem; font: 500 14px var(--lb-sans); background:#12172bdd; }
+  .cosmos :global([data-norte]) { width:clamp(148px, 21svh, 206px); filter: drop-shadow(0 0 28px #a8bdf84d); }
+  .promises { padding-bottom: 32px; text-wrap:balance; }
+  .promises p { justify-content:center; }
+  .cosmos[data-paused] :global(*) { animation: none !important; transition: none !important; }
+  .cosmos:not([data-paused]) [data-motion] path:last-child,
+  .cosmos[data-paused] [data-motion] path:first-child { display:none; }
+  @media (prefers-reduced-motion: reduce) { [data-motion] { display: none; } }
+  @media (max-width: 767px) {
+    .cosmos { min-height: calc(100svh - 64px); padding: 5svh 16px 112px; display:grid; align-content:center; }
+    .cosmos :global([data-norte]) { width:clamp(140px, 22svh, 194px); }
+    .cosmos a { padding: 0 12px; }
+    [data-motion] { bottom: 76px; }
+    h1 { font-size:clamp(36px, 11.5vw, 64px); }
+  }
+</style>

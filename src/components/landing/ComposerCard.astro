@@ -4,7 +4,7 @@
    that types example requests, the chips as a radio group, Enter to send and
    Shift + Enter for a new line, the shake when it is sent empty. Sending
    opens the catalogue on the dashboard with the request (see @/lib/composer). */
-import Px from '@/components/ui/Px.astro';
+import OrbitIcon from '@/components/landing/OrbitIcon.astro';
 import { uid } from '@/components/ui/geometry';
 import { CHIP_BASE, CHIP_OFF, CHIP_ON, cx } from '@/components/landing/classes';
 import type { Chip } from '@/components/landing/types';
@@ -44,11 +44,11 @@ const words = { examples: c.composer.examples, focused: c.composer.focused };
       class="lb-mono pointer-events-none absolute inset-0 line-clamp-2 text-[15px] leading-[1.55] text-white/35"
       ><span data-composer-typed>{c.composer.examples[0]}</span><i
         data-composer-caret
-        class="lb-caret ml-0.5 inline-block h-[1.05em] w-[0.55em] translate-y-[3px] bg-white/70"></i></span
+        class="lb-caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] bg-white/70"></i></span
     >
   </div>
-  <div class="mt-4 flex items-end justify-between gap-3">
-    <div role="radiogroup" aria-label={c.composer.kind} class="flex flex-wrap gap-1.5">
+  <div class="mt-4 flex items-center justify-between gap-3">
+    <div role="radiogroup" aria-label={c.composer.kind} class="flex flex-wrap gap-2">
       {
         chips.map((chip, i) => (
           <button
@@ -58,7 +58,7 @@ const words = { examples: c.composer.examples, focused: c.composer.focused };
             data-chip={chip.label}
             class={cx(CHIP_BASE, i === 0 ? CHIP_ON : CHIP_OFF)}
           >
-            <Px name={chip.icon} size={11} />
+            <OrbitIcon name={chip.icon} size={18} />
             {chip.label}
           </button>
         ))
@@ -70,7 +70,7 @@ const words = { examples: c.composer.examples, focused: c.composer.focused };
       data-composer-send
       class="grid size-10 shrink-0 place-items-center bg-white text-[var(--lb-ink)] transition-opacity hover:opacity-90 active:opacity-75 opacity-70"
     >
-      <Px name="up" size={14} />
+      <OrbitIcon name="up" size={18} />
     </button>
   </div>
 </form>

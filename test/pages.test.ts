@@ -93,6 +93,18 @@ describe('landing page', () => {
     for (const card of cards) expect(card.getAttribute('data-target')).toBe(`${DASHBOARD}/agentes`);
   });
 
+  test.each(['es', 'en'] as const)('Norte guides both composer layouts in %s', async (lang) => {
+    const doc = await render(Home, lang);
+    const copy = landingCopy(lang);
+    const guide = doc.querySelector('button[data-norte]');
+    expect(guide?.getAttribute('aria-label')).toBe(copy.norte.label);
+    expect(guide?.querySelectorAll('[data-face]')).toHaveLength(6);
+    expect(doc.querySelector('[data-norte-message]')?.getAttribute('data-tip')).toBe(copy.norte.tip);
+    expect(doc.querySelector('[data-motion]')?.getAttribute('aria-label')).toBe(copy.norte.pause);
+    expect(doc.querySelector('[data-composer="bar"]')?.getAttribute('data-target')).toBe(`${DASHBOARD}/agentes`);
+    expect(doc.querySelectorAll('[data-composer="card"] [data-chip]')).toHaveLength(4);
+  });
+
   test('renders every step of how it works', async () => {
     const c = landingCopy('es');
     const body = text(await render(Home, 'es'));

@@ -1,6 +1,5 @@
 ---
-/* Section frame: a black band. From md up it keeps thin vertical rules on
-   both sides of the content. */
+/* Section frame: allow the first section to extend to both screen edges. */
 interface Props {
   id?: string;
   class?: string;
@@ -11,5 +10,5 @@ const { id, class: className = '', first = false } = Astro.props;
 ---
 
 <section id={id} class={'lb-dark relative bg-[var(--lb-ink)] text-white ' + (first ? '' : 'border-t border-white/[0.07] ') + className}>
-  <div class="relative mx-auto max-w-[1200px] md:border-x md:border-white/[0.07]"><slot /></div>
+  <div class:list={["relative mx-auto", !first && "max-w-[1320px]"]}><slot /></div>
 </section>
