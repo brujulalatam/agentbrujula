@@ -1,0 +1,97 @@
+---
+/* [05] Questions, answered, on the light band.
+   Adapted from the 21st "Accordion" (ddoemonn): one panel open at a time,
+   arrow keys / Home / End move between questions, closed panels are inert.
+   The answers are the real ones from /preguntas, so nothing is invented. */
+
+import Heading from '@/components/ui/Heading.astro';
+import Label from '@/components/ui/Label.astro';
+import OrbitIcon from '@/components/landing/OrbitIcon.astro';
+import { uid } from '@/components/ui/geometry';
+import { translator } from '@/i18n';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+import { FAQ_IDS } from '@/lib/json-ld';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = landingCopy(lang);
+const { t } = translator(lang);
+const base = uid('faq');
+const OPEN = 1;
+---
+
+<section id="preguntas" class="relative">
+  <div class="mx-auto max-w-[1320px] px-4 py-12 md:px-10 md:py-24">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-12">
+      <div class="md:col-span-4">
+        <Label n="05" tone="light">{c.faq.label}</Label>
+        <Heading a={c.faq.a} b={c.faq.b} tone="light" class="mt-4" />
+        <div class="faq-more"><p>{c.faq.body}</p>
+        <a
+          href={siteLink('/preguntas', lang)}
+          class="lb-mono mt-6 inline-flex h-9 items-center gap-2 border border-black/15 bg-white px-3.5 text-[12px] text-black/75 hover:border-[var(--lb-ink)]"
+        >
+          {c.faq.all}
+          <OrbitIcon name="right" size={15} />
+        </a></div>
+      </div>
+
+      <div class="grid content-start gap-3 md:col-span-8" data-accordion>
+        {
+          FAQ_IDS.map((n) => {
+            const on = n === OPEN;
+            const hid = `${base}-h${n}`;
+            const pid = `${base}-p${n}`;
+            return (
+              <div data-accordion-item>
+                <h3>
+                  <button
+                    id={hid}
+                    type="button"
+                    aria-expanded={on ? 'true' : 'false'}
+                    aria-controls={pid}
+                    data-accordion-head
+                    class="flex w-full items-center gap-4 px-4 py-4 text-left outline-none transition-colors hover:bg-black/[0.025] focus-visible:bg-black/[0.05] md:px-5"
+                  >
+                    <span class="lb-mono w-6 shrink-0 text-[11px] tabular-nums text-black/35">{String(n).padStart(2, '0')}</span>
+                    <span
+                      data-accordion-q
+                      class={'min-w-0 flex-1 text-[16px] font-medium leading-snug ' + (on ? 'text-[var(--lb-ink)]' : 'text-black/75')}
+                      style="font-family:var(--lb-sans);font-weight:500"
+                    >
+                      {t(`faq.q${n}`)}
+                    </span>
+                    <span
+                      data-accordion-plus
+                      class={'grid size-6 shrink-0 place-items-center text-black/50 transition-transform duration-300 ' + (on ? 'rotate-45' : '')}
+                    >
+                      <OrbitIcon name="plus" size={11} />
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  data-accordion-rows
+                  class="grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(.23,1,.32,1)]"
+                  style={`grid-template-rows:${on ? '1fr' : '0fr'}`}
+                >
+                  <div id={pid} role="region" aria-labelledby={hid} inert={!on} class="overflow-hidden" data-accordion-panel>
+                    <p class="px-4 pb-5 pl-14 text-[15px] leading-[1.65] text-black/60 md:px-5 md:pl-[60px]">{t(`faq.a${n}`)}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/accordion';
+</script>

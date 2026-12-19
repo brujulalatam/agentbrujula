@@ -1,0 +1,146 @@
+---
+/* An order, run end to end, that the visitor plays.
+   Adapted from two 21st components: "AI Automation Agency Hero with
+   Interactive Agent Pipeline" (nodes, travelling packet, execution log, run
+   button) and "Interactive AI Agent Workflow Node Card" (the "make the last
+   step fail" switch and the error state). Brand board colours only: white on
+   brand black, square corners; state is told by fill, line and words.
+   Rendered here in its waiting state; @/scripts/pipeline plays it. */
+import Px from '@/components/ui/Px.astro';
+import type { IconName } from '@/components/ui/icons';
+import {
+  LOG_EMPTY,
+  NODE_BADGE,
+  NODE_BADGE_BASE,
+  NODE_BOX_BASE,
+  NODE_TONE,
+  OUTCOME,
+  OUTCOME_BASE,
+  RUN_DOT,
+  RUN_DOT_BASE,
+  RUN_PILL,
+  RUN_PILL_BASE,
+  cx,
+} from '@/components/landing/classes';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+import { count } from '@/lib/text';
+import { NODE_WIDTH, type PipelineWords } from '@/scripts/pipeline-model';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = landingCopy(lang).pipeline;
+
+/* The four steps; their words come from the language file. */
+const STEP_ICONS: IconName[] = ['doc', 'lock', 'search', 'shield'];
+const steps = p.steps.map((s, i) => ({ ...s, icon: STEP_ICONS[i] ?? 'doc' }));
+
+const words: PipelineWords = {
+  steps: p.steps,
+  node: p.node,
+  run: p.run,
+  status: p.status,
+  received: p.received,
+  refund: p.refund,
+  pay: p.pay,
+  events: p.events,
+  empty: p.empty,
+  button: p.button,
+};
+---
+
+<div class="border border-white/10 bg-[var(--lb-card)] p-4 md:p-6" data-pipeline data-words={JSON.stringify(words)}>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex min-w-0 items-center gap-2">
+      <span class="grid size-8 shrink-0 place-items-center bg-white text-[var(--lb-ink)]">
+        <Px name="bars" size={14} />
+      </span>
+      <p class="lb-mono truncate text-[13px] text-white">{p.title}</p>
+    </div>
+    <span class={cx(RUN_PILL_BASE, RUN_PILL.idle)} data-run-pill>
+      <span class={cx(RUN_DOT_BASE, RUN_DOT.idle)} data-run-dot></span>
+      <span data-run-word>{p.run.idle}</span>
+    </span>
+  </div>
+
+  {/* nodes, wires and the packet */}
+  <div class="relative mt-6 flex items-start px-0.5">
+    {
+      steps.map((s, i) => (
+        <>
+          <div style={`width:${NODE_WIDTH}px`} class="flex shrink-0 flex-col items-center gap-2 text-center" data-node={i}>
+            <div class="relative size-12 md:size-14">
+              <span aria-hidden="true" class="lb-ring absolute inset-0 border border-white" data-node-ring hidden />
+              <div class={cx(NODE_BOX_BASE, NODE_TONE.pending)} data-node-box>
+                <Px name={s.icon} size={18} />
+              </div>
+              <span class={cx(NODE_BADGE_BASE, NODE_BADGE.done)} data-node-badge="done" hidden>
+                <Px name="check" size={10} />
+              </span>
+              <span class={cx(NODE_BADGE_BASE, NODE_BADGE.error)} data-node-badge="error" hidden>
+                <Px name="cross" size={10} />
+              </span>
+            </div>
+            <div>
+              <p class="lb-mono text-[11px] font-medium leading-4 text-white/90">{s.label}</p>
+              <p class="lb-mono mt-0.5 text-[10px] text-white/40" data-node-word>{p.node.pending}</p>
+            </div>
+          </div>
+          {i < steps.length - 1 && (
+            <svg class="mt-[23px] h-2 min-w-5 flex-1 md:mt-[27px]" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" data-wire={i}>
+              <line x1="0" y1="2" x2="100" y2="2" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" stroke="rgba(255,255,255,.14)" />
+              <line class="lb-dash" x1="0" y1="2" x2="100" y2="2" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" stroke="#fff" display="none" data-wire-travel />
+              <line x1="0" y1="2" x2="100" y2="2" stroke-width="1" vector-effect="non-scaling-stroke" stroke="#fff" display="none" data-wire-done />
+            </svg>
+          )}
+        </>
+      ))
+    }
+    <span
+      aria-hidden="true"
+      data-packet
+      class="pointer-events-none absolute top-[21px] -ml-1.5 size-3 bg-white md:top-[25px]"
+      style={`left:calc(${NODE_WIDTH / 2}px + (100% - ${NODE_WIDTH}px) * 0);opacity:0;box-shadow:0 0 0 4px rgba(255,255,255,.12);transition:left .9s cubic-bezier(.65,0,.35,1), opacity .25s`}
+    ></span>
+  </div>
+
+  {/* the outcome, in words */}
+  <div role="status" aria-live="polite" class={cx(OUTCOME_BASE, OUTCOME.idle)} data-outcome>
+    <span data-outcome-icon><Px name="eye" size={13} /></span>
+    <span data-outcome-text>{p.status.idle}</span>
+  </div>
+
+  {/* execution log */}
+  <div class="mt-3 overflow-hidden border border-white/10 bg-[var(--lb-ink)]">
+    <div class="lb-mono flex items-center justify-between border-b border-white/10 px-3 py-2 text-[10.5px] uppercase tracking-[0.12em] text-white/40">
+      <span>{p.log}</span>
+      <span class="tabular-nums" data-log-count>{count(p.events, 0)}</span>
+    </div>
+    <div role="log" aria-label={p.logLabel} class="lb-mono h-36 overflow-y-auto px-3 py-2.5 text-[11.5px] leading-5" data-log>
+      <p class={LOG_EMPTY}>{p.empty}</p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <button
+      type="button"
+      data-run
+      class="lb-mono inline-flex h-11 flex-1 items-center justify-center gap-2 bg-white text-[13px] font-medium text-[var(--lb-ink)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
+    >
+      <span data-run-icon="right"><Px name="right" size={12} /></span>
+      <span data-run-icon="back" hidden><Px name="back" size={12} /></span>
+      <span data-run-label>{p.button.idle}</span>
+    </button>
+    <label class="lb-mono flex min-h-11 cursor-pointer items-center gap-2.5 text-[12px] text-white/55">
+      <input type="checkbox" data-fail class="size-4 accent-white" />
+      {p.fail}
+    </label>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/pipeline';
+</script>

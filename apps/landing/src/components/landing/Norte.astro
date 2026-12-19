@@ -1,0 +1,66 @@
+---
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { norte } = landingCopy(lang);
+const faces = [
+  ['idle', 'M52 57v10M76 57v10', 'M60 69Q64 73 68 69'],
+  ['attentive', 'M52 60v7M76 55v13', 'M62 71h4'],
+  ['thinking', 'M47 62h9M72 62h9', 'M62 71h6'],
+  ['ready', 'M46 64Q52 54 58 64M70 64Q76 54 82 64', 'M58 69Q64 77 70 69'],
+  ['error', 'M48 63l8 -4M72 59l8 4', 'M60 72Q64 67 68 72'],
+  ['wink', 'M47 58l9 5 -9 3M76 56v11', 'M60 70Q65 74 70 68'],
+] as const;
+---
+
+<button type="button" data-norte data-state="idle" aria-label={norte.label} title={norte.label}>
+  <svg viewBox="-24 -10 176 148" aria-hidden="true">
+    <path transform="rotate(-18 64 68)" d="M-15 68a79 23 0 0 1 158 0" fill="none" stroke="#A8BDF8" stroke-width="1.55" />
+    <g class="star">
+      <path fill="#FAFBFF" d="M60 10 Q64 -1 68 10 C77 43 84 50 117 59 Q131 64 117 69 C84 78 77 85 68 118 Q64 129 60 118 C51 85 44 78 11 69 Q-3 64 11 59 C44 50 51 43 60 10Z" />
+      <g class="gaze" stroke="#080C20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        {faces.map(([name, eyes, mouth], i) => (
+          <g data-face={name} transform="rotate(-6 64 64)">
+            <path class="eyes" stroke-width={i < 2 ? 7.6 : name === 'wink' ? 6.4 : 5.6} d={eyes} />
+            <path stroke-width="2.7" d={mouth} />
+          </g>
+        ))}
+      </g>
+    </g>
+    <g transform="rotate(-18 64 68)">
+      <path d="M-15 68a79 23 0 0 0 158 0" fill="none" stroke="#A8BDF8" stroke-width="1.55" />
+      <circle class="satellite" cx="22" cy="87.48" r="4.4" fill="#A8BDF8" />
+    </g>
+  </svg>
+</button>
+
+<style>
+  button { display:block; margin:auto; width:clamp(155px, 25svh, 232px); }
+  svg { width:100%; overflow:visible; }
+  .star { transform-origin:64px 64px; rotate:10deg; transition:rotate .32s; }
+  .gaze { transition:translate .17s; }
+  [data-face] { display:none; }
+  [data-state="idle"] [data-face="idle"],
+  [data-state="attentive"] [data-face="attentive"],
+  [data-state="thinking"] [data-face="thinking"],
+  [data-state="ready"] [data-face="ready"],
+  [data-state="error"] [data-face="error"],
+  [data-state="wink"] [data-face="wink"] { display:inline; }
+  [data-state="attentive"] .star { rotate:-7deg; animation:nod 2.5s ease-in-out infinite; }
+  [data-state="thinking"] .star { rotate:2deg; animation:nod 2.2s ease-in-out infinite; }
+  [data-state="ready"] .star { animation:jump .75s ease-out; }
+  [data-state="wink"] .star { rotate:15deg; animation:jump .6s ease-out; }
+  [data-state="error"] .star { rotate:-4deg; animation:shake .6s; }
+  [data-state="idle"] .star { animation:float 4s ease-in-out infinite; }
+  [data-state="idle"] .eyes { transform-origin:64px 63px; animation:blink 3.4s infinite; }
+  .satellite { animation:glide 5s ease-in-out infinite; }
+  [data-state="thinking"] .satellite { animation-duration:1.2s; }
+  @keyframes glide { 50% { transform:translate(20px,2.6px); } }
+  @keyframes blink { 42%,48% { transform:scaleY(1); } 45% { transform:scaleY(.08); } }
+  @keyframes float { 50% { transform:translateY(-5px) rotate(-4deg); } }
+  @keyframes nod { 50% { transform:translateY(4px) rotate(-6deg); } }
+  @keyframes jump { 40% { transform:translateY(-10px) rotate(7deg); } }
+  @keyframes shake { 25%,75% { transform:translateX(-5px); } 50% { transform:translateX(5px); } }
+</style>

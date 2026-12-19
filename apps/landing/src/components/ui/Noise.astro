@@ -1,0 +1,17 @@
+---
+/* Columns of terminal noise at the sides of the globe. Static text. */
+import { noiseRows } from '@/components/ui/geometry';
+
+interface Props {
+  seed: number;
+  lines?: number;
+  class?: string;
+}
+
+const { seed, lines = 14, class: className = '' } = Astro.props;
+const text = noiseRows(seed, lines).join('\n');
+---
+
+<pre
+  aria-hidden="true"
+  class={'lb-mono pointer-events-none select-none text-[11px] leading-[1.45] text-white/20 ' + className}>{text}</pre>

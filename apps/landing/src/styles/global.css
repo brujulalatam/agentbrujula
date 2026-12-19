@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════════════
+   Brújula: the brand scheme.
+
+   One palette: ink (#00000b), white and paper. Soft corners on the composer,
+   hairline borders instead of shadows, Geist for text and Geist Mono for
+   labels, figures and anything a machine wrote. States are told apart by
+   fill, line style and words, never by hue.
+
+   The fonts are registered in astro.config.mjs and exposed as --lb-sans and
+   --lb-mono; the shared tokens read them through --sans and --mono.
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ink: #00000b;
+  --paper: #ececef;
+
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --surface2: #f4f4f6;
+  --border: rgba(0, 0, 11, 0.1);
+  --border2: rgba(0, 0, 11, 0.2);
+  --text: var(--ink);
+  --muted: rgba(0, 0, 11, 0.64);
+  --dim: rgba(0, 0, 11, 0.46);
+  --accent: var(--ink);
+  --accent-dim: #1d1d2b;
+  --on-accent: #ffffff;
+
+  --mono: var(--lb-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: var(--lb-sans), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+}
+
+/* A dark panel anywhere. Same tokens, inverted, so whatever sits inside it
+   needs no dark variant. */
+.is-dark {
+  --bg: var(--ink);
+  --surface: #07071a;
+  --surface2: #0e0e22;
+  --border: rgba(255, 255, 255, 0.1);
+  --border2: rgba(255, 255, 255, 0.2);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.66);
+  --dim: rgba(255, 255, 255, 0.45);
+  --accent: #ffffff;
+  --accent-dim: #e4e4ea;
+  --on-accent: var(--ink);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+::selection { background: var(--ink); color: #fff; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────
+   Square, mono, 44px tall: the landing's buttons. */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover { background: var(--accent-dim); border-color: var(--accent-dim); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border2);
+}
+.btn-ghost:hover { border-color: var(--text); }
+
+/* Section labels: the landing's "[01] LABEL" line. */
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+
+/* Nothing may push the page wider than the viewport. `min-width: 0` is the
+   fix for flex and grid children, whose default `auto` minimum refuses to
+   shrink below their content. */
+* { min-width: 0; }
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* ── Type scale ────────────────────────────────────────────────────────── */
+.t-h2 {
+  font-size: clamp(22px, 4.6vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.t-intro {
+  font-size: clamp(14px, 3.6vw, 16px);
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* ── Focus ─────────────────────────────────────────────────────────────── */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .btn-primary, .btn-ghost { width: 100%; }
+  .btn-inline { width: auto; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   The landing's own tokens and motion (were an inline <style> in the
+   Next.js landing). Accent is white on black bands and brand black on light
+   ones.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.lb-root { --lb-ink: #00000b; --lb-card: #07071a; --lb-paper: #ececef; --lb-accent: #00000b; --lb-on-accent: #fff; -webkit-font-smoothing: antialiased; }
+.lb-dark { --lb-accent: #fff; --lb-on-accent: #00000b; }
+.lb-mono { font-family: var(--lb-mono), ui-monospace, monospace; }
+.lb-h1 { font-family: var(--lb-mono), ui-monospace, monospace; font-weight: 400; }
+@media (min-width: 768px) { .lb-h1 { font-family: var(--lb-sans), system-ui, sans-serif; font-weight: 400; } }
+.lb-caret { animation: lb-blink 1.1s steps(1) infinite; }
+@keyframes lb-blink { 50% { opacity: 0; } }
+.lb-ring { animation: lb-ring 1.1s ease-out infinite; }
+@keyframes lb-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
+.lb-dash { animation: lb-dash .6s linear infinite; }
+@keyframes lb-dash { to { stroke-dashoffset: -16; } }
+.lb-pulse { animation: lb-pulse 1.2s ease-in-out infinite; }
+@keyframes lb-pulse { 50% { opacity: .35; } }
+.lb-in { animation: lb-in .35s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes lb-in { from { opacity: 0; transform: translateY(6px); } }
+.lb-nudge { animation: lb-nudge .45s cubic-bezier(.36, .07, .19, .97); }
+@keyframes lb-nudge { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .lb-root * { animation: none !important; transition-duration: .01ms !important; } }

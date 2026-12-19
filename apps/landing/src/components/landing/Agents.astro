@@ -1,0 +1,119 @@
+---
+/* [01] The six agents live in the catalogue today, by what they do, with
+   filters that count and narrow the grid (from the 21st "Agent Roster"). */
+import DeliveryExample from '@/components/landing/DeliveryExample.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Label from '@/components/ui/Label.astro';
+import OrbitIcon from '@/components/landing/OrbitIcon.astro';
+import type { IconName } from '@/components/ui/icons';
+import { FILTER_BASE, FILTER_COUNT_BASE, FILTER_COUNT_OFF, FILTER_COUNT_ON, FILTER_OFF, FILTER_ON, cx } from '@/components/landing/classes';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy, type LandingCopy } from '@/i18n/landing';
+import { count } from '@/lib/text';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+}
+
+type Cat = 'research' | 'write' | 'decide' | 'organize';
+type AgentId = keyof LandingCopy['agents']['list'];
+type Agent = { n: string; id: AgentId; icon: IconName; cat: Cat; tag?: 'start' | 'experimental'; featured?: boolean };
+
+const AGENTS: Agent[] = [
+  { n: '01', id: 'research', icon: 'search', cat: 'research', featured: true, tag: 'start' },
+  { n: '02', id: 'rivals', icon: 'eye', cat: 'research' },
+  { n: '03', id: 'writing', icon: 'pen', cat: 'write' },
+  { n: '04', id: 'trends', icon: 'bars', cat: 'research' },
+  { n: '05', id: 'decisions', icon: 'scale', cat: 'decide' },
+  { n: '06', id: 'memory', icon: 'brain', cat: 'organize', tag: 'experimental' },
+];
+const FILTERS: ('all' | Cat)[] = ['all', 'research', 'write', 'decide', 'organize'];
+
+const { lang } = Astro.props;
+const c = landingCopy(lang);
+const catalogue = siteLink('/agentes', lang);
+---
+
+<section id="agentes" class="px-4 pb-8 pt-9 md:px-0 md:py-20" data-agents data-shown={c.agents.shown}>
+  <div class="mx-auto max-w-[1320px] md:px-10">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <Label n="01" tone="light">{c.agents.label}</Label>
+        <Heading a={c.agents.a} b={c.agents.b} tone="light" class="mt-3 hidden md:block" />
+        <p class="lb-mono mt-2 text-[15px] font-medium text-[var(--lb-ink)] md:hidden">{c.agents.quick}</p>
+      </div>
+      <a href={catalogue} class="inline-flex shrink-0 items-center gap-1.5 text-[14px] text-black/70 hover:text-black">
+        {c.agents.all} <OrbitIcon name="right" size={15} />
+      </a>
+    </div>
+
+    <div role="group" aria-label={c.agents.filterLabel} class="agent-tabs -mx-4 mt-5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:mt-8 md:px-0">
+      {
+        FILTERS.map((f) => {
+          const n = f === 'all' ? AGENTS.length : AGENTS.filter((a) => a.cat === f).length;
+          const on = f === 'all';
+          return (
+            <button type="button" aria-pressed={on ? 'true' : 'false'} data-filter={f} class={cx(FILTER_BASE, on ? FILTER_ON : FILTER_OFF)}>
+              {c.agents.filters[f]} <span data-filter-count class={cx(FILTER_COUNT_BASE, on ? FILTER_COUNT_ON : FILTER_COUNT_OFF)}>{n}</span>
+            </button>
+          );
+        })
+      }
+    </div>
+    <p aria-live="polite" class="sr-only" data-agents-live>{count(c.agents.shown, AGENTS.length)}</p>
+
+    <ul class="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:grid-cols-3 md:gap-5">
+      {
+        AGENTS.map((a) => (
+          <li data-cat={a.cat}>
+            <a
+              href={catalogue}
+              data-agent={a.id}
+              class={
+                'lb-in group flex h-full min-h-[132px] flex-col justify-between border p-4 transition-colors md:min-h-[214px] md:p-7 ' +
+                (a.featured ? 'border-[var(--lb-ink)] bg-[var(--lb-ink)] text-white' : 'border-black/[0.08] bg-white text-[var(--lb-ink)] hover:border-black/25')
+              }
+            >
+              <span class="flex items-start justify-between gap-2">
+                <span class={'grid size-10 place-items-center ' + (a.featured ? 'bg-white text-[var(--lb-ink)]' : 'bg-[var(--lb-ink)] text-white')}>
+                  <OrbitIcon name={a.icon} size={20} />
+                </span>
+                {a.tag ? (
+                  <span class={'lb-mono px-1.5 py-0.5 text-[9.5px] tracking-[0.06em] ' + (a.featured ? 'bg-white text-[var(--lb-ink)]' : 'bg-black/[0.06] text-black/55')}>
+                    {a.tag === 'start' ? c.agents.start : c.agents.experimental}
+                  </span>
+                ) : (
+                  <span class={'lb-mono text-[11px] ' + (a.featured ? 'text-white/40' : 'text-black/55')}>{a.n}</span>
+                )}
+              </span>
+              <svg viewBox="0 0 200 132" fill="none" stroke="currentColor" aria-hidden="true">
+                {Array.from({ length: 11 }, (_, i) => {
+                  switch (a.id) {
+                    case 'research': return <circle cx="108" cy="66" r={10+i*6} />;
+                    case 'rivals': return <ellipse cx={64+i*8} cy="68" rx="32" ry="50" transform="rotate(30 105 66)" />;
+                    case 'writing': return <path d={`M10 ${52+i*5} Q65 ${-20+i*12} 96 ${55+i*6} T200 ${45+i*4}`} />;
+                    case 'trends': return <path d={`M15 ${110+i*4} L65 ${50+i*4} L100 ${75+i*4} L177 ${i*4}`} />;
+                    case 'decisions': return <rect x="64" y="28" width="78" height="78" rx="14" transform={`rotate(${i*8} 103 67)`} />;
+                    case 'memory': return <ellipse cx="105" cy="67" rx="61" ry="21" transform={`rotate(${i*16} 105 67)`} />;
+                  }
+                })}
+              </svg>
+              <span class="mt-6 block">
+                <span class="block text-[16px] font-medium md:text-[23px]">{c.agents.list[a.id][0]}</span>
+                <span class={'mt-1 block text-[13px] leading-snug md:text-[15px] ' + (a.featured ? 'text-white/80' : 'text-black/65')}>
+                  {c.agents.list[a.id][1]}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <DeliveryExample lang={lang} />
+  </div>
+</section>
+
+<script>
+  import '@/scripts/agents-filter';
+</script>

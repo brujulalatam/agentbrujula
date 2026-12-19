@@ -1,0 +1,44 @@
+---
+/* Halftone globe with a dotted orbit and one dot on it. Static on purpose. */
+import { globeDots } from '@/components/ui/geometry';
+
+interface Props {
+  class?: string;
+  dots?: number;
+}
+
+const { class: className = '', dots = 25 } = Astro.props;
+const circles = globeDots(dots);
+const rx = 1.32;
+const ry = 0.3;
+const sat = { x: rx * Math.cos(0.42), y: ry * Math.sin(0.42) };
+---
+
+<svg viewBox="-1.45 -1.12 2.9 2.24" class={className} aria-hidden="true">
+  <g transform="rotate(-9)">
+    {/* back half of the orbit, behind the sphere */}
+    <path
+      d={`M${rx} 0A${rx} ${ry} 0 0 0 ${-rx} 0`}
+      fill="none"
+      stroke="currentColor"
+      stroke-opacity={0.35}
+      stroke-width={0.012}
+      stroke-dasharray="0.004 0.035"
+      stroke-linecap="round"
+    />
+  </g>
+  {circles.map((c) => <circle cx={c.x} cy={c.y} r={c.r} fill="currentColor" opacity={c.o} />)}
+  <g transform="rotate(-9)">
+    {/* front half, over the sphere, and the one dot travelling on it */}
+    <path
+      d={`M${rx} 0A${rx} ${ry} 0 0 1 ${-rx} 0`}
+      fill="none"
+      stroke="currentColor"
+      stroke-opacity={0.6}
+      stroke-width={0.012}
+      stroke-dasharray="0.004 0.035"
+      stroke-linecap="round"
+    />
+    <circle cx={sat.x} cy={sat.y} r={0.045} fill="currentColor" />
+  </g>
+</svg>

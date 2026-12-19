@@ -1,0 +1,10 @@
+---
+/* The English 404, served by nginx for any missing path under /en. */
+import NotFound from '@/components/NotFound.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { NOT_FOUND_TITLE } from '@/i18n/pages';
+---
+
+<BaseLayout lang="en" path={null} title={NOT_FOUND_TITLE.en} indexable={false}>
+  <NotFound lang="en" />
+</BaseLayout>

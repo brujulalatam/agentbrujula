@@ -1,0 +1,66 @@
+---
+/* [06] Test mode: start without real money, three steps, and the door for
+   people who have an agent. */
+import BrandLines from '@/components/logo/BrandLines.astro';
+import Label from '@/components/ui/Label.astro';
+import Px from '@/components/ui/Px.astro';
+import Dark from '@/components/landing/Dark.astro';
+import { BTN_LINE, BTN_SOLID } from '@/components/landing/classes';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = landingCopy(lang);
+const link = (target: string): string => siteLink(target, lang);
+---
+
+<Dark>
+  <BrandLines corners="br" class="text-white opacity-50" />
+  <div class="relative grid gap-10 px-5 py-14 md:grid-cols-12 md:px-10 md:py-28">
+    <div class="md:col-span-7">
+      <Label n="06">{c.close.label}</Label>
+      <h2 class="mt-4 text-[34px] leading-[1.04] tracking-[-0.035em] md:text-[64px]" style="font-family:var(--lb-sans);font-weight:400">
+        {c.close.a}{' '}
+        <span class="whitespace-nowrap">
+          {c.close.b}<span class="ml-1.5 inline-block size-[0.5em] bg-white align-baseline" aria-hidden="true"></span>
+        </span>
+      </h2>
+      <p class="mt-5 max-w-md text-[15px] leading-[1.6] text-white/55">{c.close.body}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-2">
+        <a href={link('/agentes')} class={BTN_SOLID + ' h-12 px-6 text-[13px]'}>
+          {c.nav.browse} <Px name="right" size={11} />
+        </a>
+        <a href={link('/empezar')} class={BTN_LINE + ' h-12 px-5 text-[13px]'}>
+          {c.close.funds}
+        </a>
+      </div>
+    </div>
+    <ol class="grid gap-2 self-end md:col-span-5">
+      {
+        c.close.steps.map(([title, sub], i) => (
+          <li class="flex items-center gap-4 border border-white/10 bg-[var(--lb-card)] px-4 py-3.5">
+            <span class="lb-mono text-[12px] text-white/35">0{i + 1}</span>
+            <span>
+              <span class="block text-[14px] text-white/90">{title}</span>
+              <span class="lb-mono block text-[11.5px] text-white/40">{sub}</span>
+            </span>
+          </li>
+        ))
+      }
+      <li class="flex items-center justify-between gap-4 border border-dashed border-white/20 bg-[var(--lb-ink)] px-4 py-3.5">
+        <span>
+          <span class="block text-[14px] text-white/90">{c.close.agentQ}</span>
+          <span class="lb-mono block text-[11.5px] text-white/40">{c.close.agentSub}</span>
+        </span>
+        <a href={link('/ofrecer')} class="lb-mono shrink-0 text-[12px] text-white underline-offset-4 hover:underline">
+          {c.nav.offer} →
+        </a>
+      </li>
+    </ol>
+  </div>
+</Dark>

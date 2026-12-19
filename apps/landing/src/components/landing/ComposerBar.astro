@@ -1,0 +1,42 @@
+---
+/* The bottom bar, pinned to the bottom of the phone. Keep the catalogue shortcut in reach. */
+import OrbitIcon from '@/components/landing/OrbitIcon.astro';
+import { uid } from '@/components/ui/geometry';
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+import { composerBase } from '@/lib/composer';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = landingCopy(lang);
+const id = uid('composer-bar');
+---
+
+<form
+  data-composer="bar"
+  data-target={composerBase()}
+  class="fixed inset-x-3 bottom-3 z-40 flex h-[60px] items-center gap-2 border border-white/12 bg-[var(--lb-ink)] px-2 shadow-[0_12px_32px_rgba(0,0,11,.3)] md:hidden"
+  style="bottom:max(12px,env(safe-area-inset-bottom))"
+>
+  <a
+    href={siteLink('/agentes', lang)}
+    aria-label={c.composer.allAgents}
+    class="grid size-11 shrink-0 place-items-center border border-white/10 bg-white/[0.05] text-white"
+  >
+    <OrbitIcon name="plus" size={18} />
+  </a>
+  <label for={id} class="sr-only">{c.composer.form}</label>
+  <input
+    id={id}
+    data-composer-input
+    placeholder={c.composer.bar}
+    class="min-w-0 flex-1 bg-transparent text-[16px] text-white outline-none placeholder:text-white/70"
+  />
+  <button type="submit" aria-label={c.composer.sendShort} class="grid size-11 shrink-0 place-items-center bg-white text-[var(--lb-ink)]">
+    <OrbitIcon name="up" size={18} />
+  </button>
+</form>

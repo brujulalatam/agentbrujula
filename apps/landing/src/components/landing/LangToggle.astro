@@ -1,0 +1,38 @@
+---
+/* ES / EN, square, in the brand's two colours. Each side is a link to the
+   same page in that language; the choice is remembered in a cookie. */
+import { LANGS, localePath, type Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+
+interface Props {
+  lang: Lang;
+  /** Language-free path of the current page. */
+  path: string;
+  class?: string;
+}
+
+const { lang, path, class: className = '' } = Astro.props;
+const c = landingCopy(lang);
+const LANG_NAME: Record<Lang, string> = { es: 'Español', en: 'English' };
+---
+
+<div role="group" aria-label={c.nav.language} class={'lb-mono flex border border-white/15 ' + className}>
+  {
+    LANGS.map((l) => (
+      <a
+        href={localePath(l, path)}
+        lang={l}
+        hreflang={l}
+        aria-label={LANG_NAME[l]}
+        aria-current={l === lang ? 'true' : undefined}
+        data-lang-switch={l}
+        class={
+          'flex h-8 items-center px-2.5 text-[11px] uppercase transition-colors ' +
+          (l === lang ? 'bg-white text-[var(--lb-ink)]' : 'text-white/55 hover:text-white')
+        }
+      >
+        {l}
+      </a>
+    ))
+  }
+</div>

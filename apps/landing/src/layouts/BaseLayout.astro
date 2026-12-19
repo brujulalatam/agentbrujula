@@ -1,0 +1,101 @@
+---
+/**
+ * The document every page shares: `<html lang>`, the head (title, canonical,
+ * hreflang, OpenGraph, Twitter, icons, fonts) and nothing else.
+ *
+ * No chrome here on purpose: the landing has its own header, the reading
+ * pages have the public header, and the 404 carries its own. Each page
+ * supplies its frame.
+ */
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+import { SITE_URL } from '@/config/env';
+import { LANG_COOKIE, localePath, type Lang } from '@/i18n/lang';
+import { APPLE_ICON_PATH, SITE_NAME, THEME_COLOR, pageMeta } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+  /** The language-free path of the page (`/preguntas`), or null for the 404. */
+  path: string | null;
+  title?: string;
+  description?: string;
+  indexable?: boolean;
+  /** Serialized JSON-LD for the page, if any. */
+  jsonLd?: string;
+}
+
+const { lang, path, title, description, indexable = true, jsonLd } = Astro.props;
+const meta = pageMeta({ lang, path, title, description, indexable });
+const siteHost = new URL(SITE_URL).hostname;
+const altEs = path === null ? undefined : localePath('es', path);
+const altEn = path === null ? undefined : localePath('en', path);
+---
+
+<!doctype html>
+<html lang={lang} data-site-host={siteHost} data-alt-es={altEs} data-alt-en={altEn}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      path !== null && (
+        <script is:inline define:vars={{ cookie: LANG_COOKIE }}>
+          // A returning visitor who picked the other language goes straight to it.
+          try {
+            const m = document.cookie.match(new RegExp('(?:^|; )' + cookie + '=(es|en)'));
+            const root = document.documentElement;
+            const want = m && m[1];
+            const to = want === 'en' ? root.dataset.altEn : want === 'es' ? root.dataset.altEs : null;
+            if (want && want !== root.lang && to && to !== location.pathname) location.replace(to + location.search + location.hash);
+          } catch {
+            // Cookies blocked: stay on the page that was asked for.
+          }
+        </script>
+      )
+    }
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="keywords" content={meta.keywords.join(', ')} />
+    <meta name="application-name" content={SITE_NAME} />
+    <meta name="author" content={SITE_NAME} />
+    <meta name="creator" content={SITE_NAME} />
+    <meta name="publisher" content={SITE_NAME} />
+    <meta name="category" content="technology" />
+    <meta name="robots" content={meta.robots} />
+    <meta name="googlebot" content={meta.robots} />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <meta name="theme-color" content={THEME_COLOR} />
+    {meta.canonical && <link rel="canonical" href={meta.canonical} />}
+    {meta.alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+
+    <meta property="og:type" content={meta.openGraph.type} />
+    <meta property="og:url" content={meta.openGraph.url} />
+    <meta property="og:site_name" content={meta.openGraph.siteName} />
+    <meta property="og:title" content={meta.openGraph.title} />
+    <meta property="og:description" content={meta.openGraph.description} />
+    <meta property="og:locale" content={meta.openGraph.locale} />
+    {meta.openGraph.alternateLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
+    <meta property="og:image" content={meta.openGraph.image.url} />
+    <meta property="og:image:width" content={String(meta.openGraph.image.width)} />
+    <meta property="og:image:height" content={String(meta.openGraph.image.height)} />
+    <meta property="og:image:alt" content={meta.openGraph.image.alt} />
+    <meta name="twitter:card" content={meta.twitter.card} />
+    <meta name="twitter:title" content={meta.twitter.title} />
+    <meta name="twitter:description" content={meta.twitter.description} />
+    <meta name="twitter:image" content={meta.twitter.image} />
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={APPLE_ICON_PATH} sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <Font cssVariable="--lb-sans" preload />
+    <Font cssVariable="--lb-mono" preload />
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '@/scripts/lang';
+    </script>
+  </body>
+</html>
