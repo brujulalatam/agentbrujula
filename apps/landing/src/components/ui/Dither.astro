@@ -1,0 +1,26 @@
+---
+/* The pixel seam between a dark band and a light one. */
+import { ditherPath } from '@/components/ui/geometry';
+
+interface Props {
+  color: string;
+  toward?: 'top' | 'bottom';
+  seed?: number;
+  class?: string;
+}
+
+const { color, toward = 'bottom', seed = 7, class: className = '' } = Astro.props;
+const cols = 144;
+const rows = 10;
+const d = ditherPath(toward, seed, cols, rows);
+---
+
+<svg
+  viewBox={`0 0 ${cols} ${rows}`}
+  preserveAspectRatio="none"
+  class={'block h-[44px] w-full ' + className}
+  aria-hidden="true"
+  shape-rendering="crispEdges"
+>
+  <path d={d} fill={color} />
+</svg>

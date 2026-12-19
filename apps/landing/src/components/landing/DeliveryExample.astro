@@ -1,0 +1,54 @@
+---
+import type { Lang } from '@/i18n/lang';
+import { landingCopy } from '@/i18n/landing';
+import { composerBase, composerTarget } from '@/lib/composer';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { example, chips } = landingCopy(lang);
+const target = composerTarget(composerBase(), example.request, chips.write);
+// One recorded local run, in hundredths of a test USDC. This is not a quote.
+const reserved = 45;
+const charged = 10;
+const format = new Intl.NumberFormat(lang, { minimumFractionDigits: 2 });
+const rows = [
+  [example.reserved, reserved],
+  [example.returned, reserved - charged],
+  [example.charged, charged],
+] as const;
+---
+
+<article id="example" aria-labelledby="example-title" class="mt-6 grid scroll-mt-5 overflow-hidden rounded-3xl border border-black/10 bg-white md:mt-10 md:grid-cols-[1.4fr_1fr]">
+  <div class="p-5 md:p-9">
+    <p class="lb-mono text-xs uppercase tracking-wider text-[#116971]">{example.label}</p>
+    <h2 id="example-title" class="mt-3 text-2xl font-medium tracking-tight md:text-3xl">{example.title}</h2>
+    <p class="mt-4 leading-relaxed">{example.request}</p>
+    <div class="my-5 border-l-2 border-[#749caa] pl-4">
+      <p class="text-sm font-medium text-[#116971]">{example.excerpt}</p>
+      <blockquote class="mt-1 max-w-xl leading-relaxed text-slate-700">{example.result}</blockquote>
+    </div>
+    <p class="text-sm text-slate-600">{example.time}</p>
+  </div>
+  <div class="receipt flex flex-col justify-center p-5 text-white md:p-9">
+    <h3 class="text-xl font-medium">{example.receipt}</h3>
+    <dl class="my-4">
+      {rows.map(([label, cents]) => (
+        <div class="flex flex-wrap justify-between gap-x-3 gap-y-1 py-1 text-sm text-white/85 last:mt-2 last:border-t last:border-white/20 last:pt-3 last:text-lg last:font-medium last:text-white">
+          <dt>{label}</dt>
+          <dd class="tabular-nums">{format.format(cents / 100)} USDC</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="text-sm text-white/80">{example.note}</p>
+    <a href={target} class="mt-6 self-start rounded-full bg-white px-5 py-3 text-sm font-medium text-[#080c20] hover:bg-[#cddaff]">
+      {example.action} <span aria-hidden="true">→</span>
+    </a>
+    <p class="mt-3 text-xs leading-relaxed text-white/80">{example.hint}</p>
+  </div>
+</article>
+
+<style>
+  .receipt {
+    background: url('/norte-sky.svg') center / cover, linear-gradient(130deg, #06091a, #1c2e6a);
+  }
+</style>

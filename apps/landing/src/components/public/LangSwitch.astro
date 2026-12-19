@@ -1,0 +1,51 @@
+---
+/* ES / EN, as a square two-state switch, for the reading pages and the 404.
+   The active one is filled; on a dark panel the tokens invert, so it needs
+   no dark variant. Each side links to the same page in that language. */
+import { translator } from '@/i18n';
+import { LANGS, localePath, type Lang } from '@/i18n/lang';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const { t } = translator(lang);
+const NAMES: Record<Lang, string> = { es: 'ES', en: 'EN' };
+const FULL: Record<Lang, string> = { es: 'Español', en: 'English' };
+---
+
+<div role="group" aria-label={t('common.language')} style="display:flex;border:1px solid var(--border2);flex-shrink:0">
+  {
+    LANGS.map((l) => {
+      const active = l === lang;
+      return (
+        <a
+          href={localePath(l, path)}
+          lang={l}
+          hreflang={l}
+          aria-current={active ? 'true' : undefined}
+          aria-label={FULL[l]}
+          title={FULL[l]}
+          data-lang-switch={l}
+          style={[
+            'font-family:var(--mono)',
+            'font-size:11px',
+            'letter-spacing:.06em',
+            'padding:5px 9px',
+            'border:none',
+            'border-radius:0',
+            'cursor:pointer',
+            'text-decoration:none',
+            `background:${active ? 'var(--text)' : 'transparent'}`,
+            `color:${active ? 'var(--surface)' : 'var(--dim)'}`,
+            'transition:color .15s, background-color .15s',
+          ].join(';')}
+        >
+          {NAMES[l]}
+        </a>
+      );
+    })
+  }
+</div>

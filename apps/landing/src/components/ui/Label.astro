@@ -1,0 +1,13 @@
+---
+/* Section label: "[01] CÓMO FUNCIONA". */
+interface Props {
+  n: string;
+  tone?: 'dark' | 'light';
+}
+
+const { n, tone = 'dark' } = Astro.props;
+---
+
+<p class={'lb-mono text-[11px] uppercase tracking-[0.16em] ' + (tone === 'dark' ? 'text-white/45' : 'text-black/45')}>
+  <span class={tone === 'dark' ? 'text-white' : 'text-[var(--lb-ink)]'}>[{n}]</span> <slot />
+</p>

@@ -1,0 +1,17 @@
+---
+/* A pixel icon (see icons.ts). Filled with currentColor. */
+import { iconCells, type IconName } from '@/components/ui/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 14, class: className } = Astro.props;
+const cells = iconCells(name);
+---
+
+<svg width={size} height={size} viewBox="0 0 7 7" fill="currentColor" aria-hidden="true" class={className} style="flex:none">
+  {cells.map(([x, y]) => <rect x={x + 0.08} y={y + 0.08} width={0.84} height={0.84} />)}
+</svg>

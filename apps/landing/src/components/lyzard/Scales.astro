@@ -1,0 +1,27 @@
+---
+/* One scale per finding, most severe first: Lyzard's signature, drawn in the
+   landing's system. Severity is told by fill, never by hue: solid, two
+   dimmer fills, and an outline for the nits. */
+import type { Severity } from '@/i18n/lyzard';
+
+interface Props {
+  severities: readonly Severity[];
+  size?: 'lg' | 'sm';
+  class?: string;
+}
+
+const RANK: Record<Severity, number> = { critical: 3, major: 2, minor: 1, nit: 0 };
+const { severities, size = 'lg', class: className = '' } = Astro.props;
+const sorted = [...severities].sort((a, b) => RANK[b] - RANK[a]);
+---
+
+<div class={'flex flex-wrap gap-1 ' + className} aria-hidden="true">
+  {sorted.map((severity) => <span class:list={[size === 'lg' ? 'h-9 w-6' : 'h-3 w-2.5', `lz-${severity}`]} />)}
+</div>
+
+<style is:global>
+  .lz-critical { background: #fff; }
+  .lz-major { background: rgba(255, 255, 255, 0.62); }
+  .lz-minor { background: rgba(255, 255, 255, 0.3); }
+  .lz-nit { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); }
+</style>

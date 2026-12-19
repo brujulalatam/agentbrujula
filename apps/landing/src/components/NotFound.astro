@@ -1,0 +1,46 @@
+---
+/* The 404. It renders outside every frame, so it carries its own: the brand
+   board's ink panel, the lettering, the hairline lines, and two ways back. */
+import BrandLines from '@/components/logo/BrandLines.astro';
+import BrujulaWordmark from '@/components/logo/BrujulaWordmark.astro';
+import LangSwitch from '@/components/public/LangSwitch.astro';
+import { translator } from '@/i18n';
+import type { Lang } from '@/i18n/lang';
+import { siteLink } from '@/lib/links';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { t } = translator(lang);
+---
+
+<div class="is-dark" style="position:relative;min-height:100vh;background:var(--ink);color:#fff;overflow:hidden">
+  <div style="color:rgba(255,255,255,.55)">
+    <BrandLines corners="both" />
+  </div>
+
+  <header
+    style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 clamp(20px, 4vw, 40px);border-bottom:1px solid rgba(255,255,255,.07)"
+  >
+    <a href={siteLink('/', lang)} aria-label="Brújula" style="color:#fff;text-decoration:none">
+      <BrujulaWordmark height={20} color="#fff" title="" />
+    </a>
+    <LangSwitch lang={lang} path="/404" />
+  </header>
+
+  <main style="position:relative;max-width:760px;padding:clamp(64px, 14vh, 140px) clamp(20px, 4vw, 40px) 96px">
+    <p class="section-label">
+      <span style="color:#fff">[ ]</span> {t('notFound.kicker')}
+    </p>
+    <p aria-hidden="true" style="font-family:var(--mono);font-size:clamp(64px, 14vw, 140px);line-height:1;margin:18px 0 8px;letter-spacing:-0.04em">404</p>
+    <h1 class="t-h2" style="font-weight:400;font-size:clamp(26px, 4vw, 40px)">{t('notFound.title')}</h1>
+    <p class="t-intro" style="margin-bottom:32px;max-width:520px">{t('notFound.intro')}</p>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href={siteLink('/', lang)} class="btn-primary btn-inline" style="text-decoration:none">{t('notFound.home')}</a>
+      <a href={siteLink('/agentes', lang)} class="btn-ghost btn-inline" style="text-decoration:none">{t('notFound.agents')}</a>
+    </div>
+  </main>
+</div>
