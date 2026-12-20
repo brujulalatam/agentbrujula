@@ -51,6 +51,16 @@ const es = {
     filters: { all: "Todos", research: "Investigar", write: "Escribir", decide: "Decidir", organize: "Organizar" },
     start: "EMPEZÁ ACÁ",
     experimental: "EXPERIMENTAL",
+    preview: "Ver ejemplo",
+    useRequest: "Usar este pedido",
+    requests: {
+      research: "Buscá tres ferias de diseño en Buenos Aires para vender mi cerámica. Incluí fechas y enlaces de inscripción.",
+      rivals: "Compará los precios y las opciones de envío de tres cafeterías de Córdoba que vendan café en grano.",
+      writing: "Escribí un post para Instagram para anunciar que mi librería abre los domingos de 10 a 14.",
+      trends: "Resumí tres tendencias de consumo de ropa de segunda mano en Argentina y citá las fuentes.",
+      decisions: "Compará alquilar un taller con trabajar desde casa para un negocio de velas que recién empieza.",
+      memory: "Organizá estas preferencias de mi marca para futuros pedidos. Usamos voseo, frases cortas y un tono cálido.",
+    },
     list: {
       research: ["Investigación", "Informe con fuentes"],
       rivals: ["Competencia", "Qué hace tu competencia"],
@@ -236,6 +246,16 @@ const en: LandingCopy = {
     filters: { all: "All", research: "Research", write: "Write", decide: "Decide", organize: "Organize" },
     start: "START HERE",
     experimental: "EXPERIMENTAL",
+    preview: "See example",
+    useRequest: "Use this request",
+    requests: {
+      research: "Find three design fairs in Buenos Aires where I could sell my ceramics. Include dates and registration links.",
+      rivals: "Compare prices and shipping options at three coffee shops in Córdoba that sell whole beans.",
+      writing: "Write an Instagram post announcing that my bookstore now opens on Sundays from 10 am to 2 pm.",
+      trends: "Summarize three trends in secondhand clothing in Argentina and cite your sources.",
+      decisions: "Compare renting a workshop with working from home for a new candle business.",
+      memory: "Organize these brand preferences for future requests. We use short sentences and a warm, conversational tone.",
+    },
     list: {
       research: ["Research", "A report with sources"],
       rivals: ["Competitors", "What your competitors are doing"],
