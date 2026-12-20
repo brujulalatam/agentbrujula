@@ -49,6 +49,13 @@ const catalogue = siteLink('/agentes', lang);
       </a>
     </div>
 
+    <div data-search-controls hidden class="mt-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <input type="search" data-search aria-label={c.agents.search} placeholder={c.agents.search}
+          class="min-w-0 grow rounded-full border border-black/20 bg-white px-5 py-3 text-base text-[var(--lb-ink)] placeholder:text-black/60 focus:outline-2" />
+        <button type="button" data-reset class="rounded-full px-3 py-2 text-sm underline underline-offset-4">{c.agents.reset}</button>
+      </div>
+    </div>
     <div role="group" aria-label={c.agents.filterLabel} class="agent-tabs -mx-4 mt-5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:mt-8 md:px-0">
       {
         FILTERS.map((f) => {
@@ -64,10 +71,11 @@ const catalogue = siteLink('/agentes', lang);
     </div>
     <p aria-live="polite" class="sr-only" data-agents-live>{count(c.agents.shown, AGENTS.length)}</p>
 
+    <p hidden data-empty class="py-6 text-center text-sm">{c.agents.empty}</p>
     <ul class="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:grid-cols-3 md:gap-5">
       {
         AGENTS.map((a) => (
-          <li data-cat={a.cat} class="flex flex-col [&[hidden]]:!hidden">
+          <li data-cat={a.cat} data-terms={[...c.agents.list[a.id], c.agents.requests[a.id]].join(" ")} class="flex flex-col [&[hidden]]:!hidden">
             <a
               href={catalogue}
               data-agent={a.id}
