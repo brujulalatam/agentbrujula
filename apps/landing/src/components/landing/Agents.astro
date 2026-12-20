@@ -1,6 +1,7 @@
 ---
 /* [01] The six agents live in the catalogue today, by what they do, with
    filters that count and narrow the grid (from the 21st "Agent Roster"). */
+import { composerTarget } from '@/lib/composer';
 import DeliveryExample from '@/components/landing/DeliveryExample.astro';
 import Heading from '@/components/ui/Heading.astro';
 import Label from '@/components/ui/Label.astro';
@@ -48,6 +49,13 @@ const catalogue = siteLink('/agentes', lang);
       </a>
     </div>
 
+    <div data-search-controls hidden class="mt-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <input type="search" data-search aria-label={c.agents.search} placeholder={c.agents.search}
+          class="min-w-0 grow rounded-full border border-black/20 bg-white px-5 py-3 text-base text-[var(--lb-ink)] placeholder:text-black/60 focus:outline-2" />
+        <button type="button" data-reset class="rounded-full px-3 py-2 text-sm underline underline-offset-4">{c.agents.reset}</button>
+      </div>
+    </div>
     <div role="group" aria-label={c.agents.filterLabel} class="agent-tabs -mx-4 mt-5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:mt-8 md:px-0">
       {
         FILTERS.map((f) => {
@@ -63,15 +71,16 @@ const catalogue = siteLink('/agentes', lang);
     </div>
     <p aria-live="polite" class="sr-only" data-agents-live>{count(c.agents.shown, AGENTS.length)}</p>
 
+    <p hidden data-empty class="py-6 text-center text-sm">{c.agents.empty}</p>
     <ul class="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:grid-cols-3 md:gap-5">
       {
         AGENTS.map((a) => (
-          <li data-cat={a.cat}>
+          <li data-cat={a.cat} data-terms={[...c.agents.list[a.id], c.agents.requests[a.id]].join(" ")} class="flex flex-col [&[hidden]]:!hidden">
             <a
               href={catalogue}
               data-agent={a.id}
               class={
-                'lb-in group flex h-full min-h-[132px] flex-col justify-between border p-4 transition-colors md:min-h-[214px] md:p-7 ' +
+                'lb-in group flex grow min-h-[132px] flex-col justify-between border p-4 transition-colors md:min-h-[214px] md:p-7 ' +
                 (a.featured ? 'border-[var(--lb-ink)] bg-[var(--lb-ink)] text-white' : 'border-black/[0.08] bg-white text-[var(--lb-ink)] hover:border-black/25')
               }
             >
@@ -106,6 +115,18 @@ const catalogue = siteLink('/agentes', lang);
                 </span>
               </span>
             </a>
+            <details class="mt-1 text-sm text-[var(--lb-ink)]">
+              <summary class="cursor-pointer rounded-lg px-2 py-3 hover:bg-black/5">
+                {c.agents.preview}<span class="sr-only"> · {c.agents.list[a.id][0]}</span>
+              </summary>
+              <div class="rounded-2xl bg-white p-3 leading-relaxed md:p-5">
+                <p>{c.agents.requests[a.id]}</p>
+                <a class="mt-3 inline-block font-medium underline underline-offset-4" data-request={a.id}
+                  href={composerTarget(catalogue, c.agents.requests[a.id])}>
+                  {c.agents.useRequest} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </details>
           </li>
         ))
       }

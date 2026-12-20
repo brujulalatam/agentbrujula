@@ -48,6 +48,19 @@ const hrefs = (doc: Document): string[] => Array.from(doc.querySelectorAll('a'))
 const text = (doc: Document): string => doc.body.textContent?.replace(/\s+/g, ' ') ?? '';
 
 describe('landing page', () => {
+  test.each(['es', 'en'] as const)('previews each task before opening the catalogue in %s', async (lang) => {
+    const doc = await render(Home, lang);
+    const { requests } = landingCopy(lang).agents;
+    expect(doc.querySelectorAll('[data-request]')).toHaveLength(6);
+    for (const [id, request] of Object.entries(requests)) {
+      const link = doc.querySelector(`[data-request="${id}"]`);
+      expect(link?.closest('details')?.querySelector('p')?.textContent).toBe(request);
+      const url = new URL(link!.getAttribute('href')!);
+      expect(url.origin + url.pathname).toBe(DASHBOARD + '/agentes');
+      expect(url.searchParams.get('prompt')).toBe(request);
+    }
+  });
+
   test('opens with the headline, in Spanish by default', async () => {
     const c = landingCopy('es');
     const doc = await render(Home, 'es');
