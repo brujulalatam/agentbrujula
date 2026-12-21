@@ -1,0 +1,12 @@
+[submodule "dashboard"]
+	path = dashboard
+	url = https://github.com/brujulalatam/dashboard.git
+[submodule "backend"]
+	path = backend
+	url = https://github.com/brujulalatam/backend.git
+[submodule "landing"]
+	path = landing
+	url = https://github.com/brujulalatam/landing.git
+[submodule "bot"]
+	path = bot
+	url = https://github.com/brujulalatam/bot.git
